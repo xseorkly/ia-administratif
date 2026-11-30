@@ -195,3 +195,36 @@ aside#sommaire{transition:transform .25s ease,visibility .25s}
 .etape h4,.box h4{font:700 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--vert);margin:18px 0 6px}
 .menu-btn{white-space:nowrap}
 @media(max-width:520px){.topbar{gap:10px;padding:0 12px}.menu-btn{padding:7px 10px;letter-spacing:.1em}}
+
+/* ===================== THÈME CLAIR (30/11/2026) ===================== */
+:root{--nuit:#1F4A6B;--fond-clair:#F3F8F8;--encre:#1B2430}
+.topbar{background:#fff;color:var(--encre);border-bottom:3px solid var(--vert);box-shadow:0 2px 12px #1f4a6b14}
+.menu-btn{color:var(--encre);border-color:#1b243040}.menu-btn:hover{border-color:var(--vert);color:var(--vert)}
+.tb-title{color:var(--encre)}.tb-links a{color:#3c4a59}.tb-links a:hover{color:var(--vert)}
+aside#sommaire{background:#F3F8F8;color:var(--encre);border-right:1px solid var(--filet)}
+aside .brand{color:var(--encre)}aside small{color:#5f6470}
+aside nav a{color:#24303d}aside nav a:hover,aside nav a.active{background:#dcefea;color:var(--vert)}
+aside nav strong{color:var(--vert)}.nav-close{color:var(--encre)}
+.nav-veil{background:#1b243040}
+.cover{color:var(--encre);background-color:#eef6f6}
+.cover::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.80) 45%,rgba(255,255,255,.15) 75%,rgba(255,255,255,0) 100%)}
+.cover h1{color:var(--encre)}.cover .kicker{color:var(--vert)}.cover .chapo{color:#33404d}
+.cover .logos img{box-shadow:0 2px 10px #1f4a6b22}
+.fil{border-color:#0A7D6680;background:#e3f3ee;color:#0b5c4c}
+.cover .people{border-top-color:#1b243026}.cover .people p{color:#33404d}.cover .people b{color:var(--encre)}.cover .people .lbl{color:var(--vert)}
+.facts{border-top-color:#1b243026}.facts span{color:var(--vert)}.facts b{color:var(--encre)}
+.btn.light{background:var(--vert);color:#fff}.btn.light:hover{background:var(--nuit)}
+.btn.ghost{color:var(--encre);border-color:#1b243066;background:#ffffffb3}.btn.ghost:hover{background:#fff;border-color:var(--vert);color:var(--vert)}
+.cover form .btn,.cover form button{background:var(--vert);color:#fff}.cover form label{color:var(--encre)}
+.box.dark{background:#e6f3f0;color:var(--encre);border-color:#bfe0d6}.box.dark h2,.box.dark h3{color:var(--encre)}
+.box.dark .kicker{color:var(--vert)!important}.box.dark h2[style]{color:var(--encre)!important}
+.rule{background:#e6f3f0;color:var(--encre);border-left-color:var(--vert)}.rule b{color:var(--vert)}.rule a{color:var(--vert)!important}
+.trame{background:#F3F8F8;color:#1b2430;border:1px solid #cfe3e0;border-left:4px solid var(--vert)}
+.bandeau{color:var(--encre);background-color:#eef6f6}
+.bandeau::after{background:linear-gradient(90deg,rgba(255,255,255,.93),rgba(255,255,255,.3))}
+.bandeau p{color:var(--vert)}
+.at .vis{background-color:#eef6f6}.at .vis span{background:var(--vert);color:#fff}
+footer.site{background:#F3F8F8;color:#4a5562;border-top:1px solid var(--filet)}
+footer.site .credits{border-bottom-color:var(--filet)}footer.site .credits p{color:#33404d}footer.site a{color:var(--vert)}
+footer.site .credits img{box-shadow:0 1px 6px #1f4a6b1a}
+.btn{background:var(--nuit)}.timer button{background:var(--nuit)}
