@@ -1,474 +1,93 @@
-<!doctype html>
-<html lang='fr'>
-<head>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true"></script>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Atelier 08 · Grand défi · Horizon 2030 – IA administrative 2.0</title>
-<meta name='description' content="L'Espace Horizon doit ouvrir le 9 novembre. Devis, bons de commande, factures, PV de la commission de sécurité, budget, planning, photo de tableau blanc et quinze courriels : trois équipes, trois agents, un seul rapport.">
-<style>
-:root{--navy:#101c31;--mint:#cafd70;--light:#f4f7f5;--gray:#5d6b7b;--teal:#078879;--line:#dce4e4;--warn:#fff7e0;--warnb:#c49317;--ok:#e7f6ec;--okb:#2f8a52;--stop:#fdeceb;--stopb:#b23a2a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}button{cursor:pointer;font:inherit}.wrap{max-width:1100px;margin:auto;padding:0 25px}
-header{position:sticky;top:0;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid #dae1e4;z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px;gap:18px}
-nav{display:flex;flex-wrap:wrap;gap:19px;font-size:13px;font-weight:700}nav a{text-decoration:none}
-.brand{font-size:16px;font-weight:900;text-decoration:none}.brand span{color:var(--teal)}
-.hero{background:var(--navy);color:white;padding:80px 0 70px}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#008f7f}.hero .eyebrow{color:var(--mint)}
-h1,h2,h3{line-height:1.13;letter-spacing:-.04em}h1{font-size:clamp(43px,6vw,76px);max-width:850px;margin:18px 0}
-h2{font-size:clamp(30px,4vw,46px);margin:12px 0 18px}h3{font-size:22px;margin:8px 0}h4{font-size:15px;margin:18px 0 6px}
-p{max-width:820px}.lead{font-size:19px;color:#c6d3e2;max-width:780px}
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;background:var(--mint);color:var(--navy);margin:8px 8px 0 0}
-.ghost{background:transparent;color:white;border:1px solid #75879e}.btn.dark{background:var(--navy);color:#fff}
-.section{padding:75px 0}.alt{background:var(--light)}.intro{color:var(--gray);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}.card p,.card li{font-size:14.5px;color:var(--gray)}
-.card .num{font-size:11px;font-weight:900;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
-.crumbs{font-size:13px;margin-bottom:10px}.crumbs a{color:var(--mint)}
-.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#2b3a52;border-radius:14px;overflow:hidden;margin-top:38px}
-.summary div{background:#16243c;padding:16px}.summary b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:4px}.summary span{font-size:14.5px;color:#e4ecf3}
-.note{background:var(--warn);border-left:4px solid var(--warnb);padding:14px 18px;border-radius:6px;font-size:15px;margin:18px 0;max-width:900px}
-.note.ok{background:var(--ok);border-color:var(--okb)}.note.stop{background:var(--stop);border-color:var(--stopb)}
-.who{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}.who td,.who th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}.who th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 0}.tabs button{border:1px solid #dbe3e4;border-radius:10px 10px 0 0;padding:11px 16px;background:white;font-weight:800;font-size:14px}.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
-.panel{border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:22px 24px;background:#fff}.panel[hidden]{display:none}.panel ol li,.panel ul li{margin:6px 0}
-.levels .card h3{font-size:20px}.lvl-bronze{border-top:5px solid #b07a4a}.lvl-argent{border-top:5px solid #98a4ad}.lvl-or{border-top:5px solid #d4a514}
-.levels .card ul{padding-left:18px;margin:8px 0}.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 9px;background:#efe2d4;color:#7b4f25;margin-left:6px}
-.step{border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:18px 0;background:#fff;position:relative}
-.step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.step-num{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--teal)}.step h3{margin:4px 0 2px}
-.step .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}.step .cols h4{margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.step ul{padding-left:18px;margin:6px 0}.step li{margin:5px 0;font-size:15px}.step.done{opacity:.6}
-.timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.timer button{border:1px solid var(--line);background:var(--light);border-radius:8px;padding:6px 12px;font-weight:800;font-size:13px}
-.timer .t{font-weight:900;font-size:18px;min-width:56px;text-align:right}.timer .t.over{color:var(--stopb)}
-.success{background:var(--ok);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}.success b{color:var(--okb)}
-pre.prompt,pre.tpl{white-space:pre-wrap;background:var(--navy);color:#e1fbe7;padding:18px;border-radius:10px;font-size:13.5px;margin:10px 0 6px}
-pre.tpl{background:#f0f4f2;color:var(--navy);border:1px dashed #9fb1b3}
-.copy{border:0;background:var(--mint);border-radius:8px;padding:8px 13px;font-weight:800;font-size:13px}
-details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;background:#fff}details summary{font-weight:800;cursor:pointer}
-details details{margin:8px 0 0;background:var(--light)}details details summary{font-weight:700;font-size:14.5px}details p{margin:8px 0;font-size:15px}
-dl.glos{display:grid;grid-template-columns:220px 1fr;gap:0;border-top:1px solid var(--line)}dl.glos dt,dl.glos dd{margin:0;padding:11px 8px;border-bottom:1px solid var(--line)}dl.glos dt{font-weight:800}dl.glos dd{color:var(--gray);font-size:15px}
-.cols-table{width:100%;border-collapse:collapse;font-size:14.5px}.cols-table td,.cols-table th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}.cols-table th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}.cols-table td:first-child{font-weight:800;white-space:nowrap}
-.check label{display:flex;gap:10px;align-items:flex-start;padding:11px 6px;border-bottom:1px solid var(--line);font-size:15px}.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal);flex:none}
-.progress{height:9px;background:#e6eded;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{background:var(--teal);height:100%;display:block;transition:width .2s}
-.files{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.files td,.files th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}.files th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.files .t{font-size:11px;font-weight:900;color:#fff;background:#5b6670;border-radius:4px;padding:2px 6px}.t.pdf{background:#b23a2a}.t.docx{background:#2b5797}.t.xlsx{background:#1d7044}.t.eml{background:#7a4b9a}.t.ics{background:#b06a10}
-.files td:nth-child(2){overflow-wrap:anywhere}.tw{overflow-x:auto}.bz{font-size:10.5px;font-weight:900;color:#7b4f25;background:#efe2d4;border-radius:4px;padding:2px 6px;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.toc a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid #3a4a63;color:#dbe6ef;border-radius:20px;padding:5px 12px}
-footer{background:#101c31;color:#cbd9e2;padding:28px 0;font-size:13px}
-@media(max-width:850px){.summary{grid-template-columns:repeat(2,1fr)}.step .cols{grid-template-columns:1fr}}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}header .wrap{display:block}nav{margin-top:8px}dl.glos{grid-template-columns:1fr}dl.glos dt{border-bottom:0;padding-bottom:0}}
-@media(max-width:550px){.wrap{padding:0 16px}.grid,.grid2,.summary{grid-template-columns:1fr}.section{padding:55px 0}.files td:nth-child(3),.files th:nth-child(3){display:none}.who td:nth-child(3),.who th:nth-child(3){display:none}}
-@media print{header,.timer,.copy,.toc,.btn{display:none!important}.hero{background:#fff;color:var(--navy);padding:20px 0}.summary div{background:#fff}.summary span{color:var(--navy)}details{break-inside:avoid}details:not([open]) > *:not(summary){display:none}}
-.credits{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18)}.credits .logos{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.credits .logos img{height:84px;width:auto;display:block;border-radius:4px}.credits p{margin:0;flex:1 1 300px;min-width:0;color:#e6eef3;font-size:14px;line-height:1.55}.credits b{color:#fff}.hero-logos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:26px}.hero-logos img{height:84px;width:auto;display:block;border-radius:4px}</style>
-<style>.files .t.jpg{background:#6b5a2b}code{background:#eef2f1;border-radius:4px;padding:1px 5px;font-size:13.5px}</style>
-</head>
-<body>
-<header><div class='wrap'><a class='brand' href='../../index.html#accueil'>✳ IA <span>ADMINISTRATIVE 2.0</span></a><nav><a href='../../index.html#nouveautes'>Nouveautés</a><a href='../../index.html#programme'>Programme</a><a href='../../index.html#ateliers'>Ateliers</a><a href='../../index.html#ressources'>Ressources</a><a href='../../index.html#formateur'>Formateur</a></nav></div></header>
-<main>
-
-<!-- ============ EN-TÊTE ============ -->
-<section class='hero'><div class='wrap'>
-<div class='crumbs'><a href='../../index.html#ateliers'>← Tous les ateliers</a> · <a href='../../dossiers.html'>Toutes les mallettes</a></div>
-<div class='eyebrow'>Atelier 08 · Grand défi · 75 min · en équipes</div>
-<h1>Grand défi · Horizon 2030</h1>
-<p class='lead'>L'ancien CDI, entièrement rénové, doit rouvrir le 9 novembre sous le nom d'Espace Horizon. Trente-deux pièces, trois équipes, trois agents IA… et un seul rapport pour la proviseure. Chacun voit une partie du dossier ; la vérité n'apparaît qu'en mettant tout en commun.</p>
-<a class='btn' href='#demarrer'>Commencer l'atelier ↓</a>
-<a class='btn ghost' href='#pieces'>Voir les pièces ↓</a>
-<div class='summary'>
-<div><b>Votre rôle</b><span>Une équipe parmi trois : Direction, Gestion ou Outils</span></div>
-<div><b>Votre mission</b><span>Dire à la proviseure si l'ouverture du 9/11 tient, et à quelles conditions</span></div>
-<div><b>Pour quand</b><span>Réunion de coordination du jeudi 22 octobre</span></div>
-<div><b>Vous rendez</b><span>Un rapport commun · un tableau de pilotage · les décisions à prendre</span></div>
-<div><b>Votre outil</b><span>Un agent par équipe (ChatGPT ou Claude), un espace partagé</span></div>
-</div>
-<nav class='toc' aria-label='Sommaire'><a href='#situation'>1 · Situation</a><a href='#objectifs'>2 · Objectifs</a><a href='#demarrer'>3 · Démarrer</a><a href='#niveaux'>4 · Niveau</a><a href='#mission'>5 · Mission</a><a href='#livrable'>6 · Livrable</a><a href='#glossaire'>Glossaire</a><a href='#aide'>Coups de pouce</a><a href='#bilan'>Autocontrôle</a></nav>
-</div></section>
-
-<!-- ============ 1. SITUATION ============ -->
-<section class='section' id='situation'><div class='wrap'>
-<div class='eyebrow'>1 · La situation</div>
-<h2>Lundi 19 octobre 2026, 14 h, LFI Marie-Curie de Valmont</h2>
-<p class='intro'>Le programme « Horizon 2030 » a transformé l'ancien CDI en Espace Horizon. La proviseure veut le rouvrir aux élèves le <b>lundi 9 novembre</b>, jour de la rentrée des vacances d'automne. Dans sa note du 15 octobre, elle confie une mission à trois équipes et attend, pour la <b>réunion de coordination du jeudi 22 octobre</b>, un <b>rapport commun unique</b>.</p>
-<p>Tout le monde semble optimiste : le tableau blanc de la dernière réunion dit « Commission sécu : OK », le tableau budgétaire de la gestion annonce un peu de marge, les fournisseurs relancent. Mais chaque pièce ne dit qu'une partie de l'histoire, et certaines se contredisent.</p>
-<div class='grid'>
-<div class='card'><div class='num'>Équipe Direction</div><h3>Sécurité, calendrier, communication</h3><p>Note de la proviseure, PV de la commission de sécurité, courriels sur les réserves, la communication et l'inauguration.</p></div>
-<div class='card'><div class='num'>Équipe Gestion</div><h3>Engagements, factures, budget</h3><p>Devis, bons de commande, bon de livraison, factures, tableau budgétaire, courriels des fournisseurs et du DAF.</p></div>
-<div class='card'><div class='num'>Équipe Outils</div><h3>Pilotage et livraisons</h3><p>Planning des livraisons, photo du tableau blanc, courriels logistiques, tableau de pilotage partagé.</p></div>
-</div>
-<div class='note stop'><b>Pourquoi c'est important.</b> Annoncer une ouverture aux familles qui n'aura pas lieu, payer une facture pour un service non fait, ou présenter comme « commandé » ce qui n'a jamais été signé : chaque erreur engage l'établissement. Et trois agents qui travaillent chacun de leur côté peuvent produire trois vérités différentes.</div>
-
-<h3>Qui est qui dans ce dossier</h3>
-<div class='tw'><table class='who'>
-<tr><th>Personne</th><th>Fonction</th><th>Ce qu'il faut savoir pour l'atelier</th></tr>
-<tr><td>Catherine Delorme</td><td>Proviseure</td><td>Commanditaire du rapport. Aucune commande, aucun paiement, aucune communication extérieure sans son accord.</td></tr>
-<tr><td>Patrice Aubertin · Elena Varga</td><td>DAF · secrétaire de gestion</td><td>Ils tiennent le tableau budgétaire et proposent des paiements.</td></tr>
-<tr><td>Paul Girard</td><td>Référent sécurité AEFE de zone</td><td>Il constate la levée des réserves de la commission de sécurité, sur pièces, avant une date limite.</td></tr>
-<tr><td>Dragan Petrović · Julien Castel</td><td>Maintenance · informatique</td><td>Ils réceptionnent les livraisons et suivent les interventions.</td></tr>
-<tr><td>Thomas Reynaud · l'APE</td><td>Proviseur adjoint · parents d'élèves</td><td>Ils voudraient annoncer et fêter l'ouverture.</td></tr>
-<tr><td><b>Vous</b></td><td>Les trois équipes du secrétariat</td><td>Vous établissez les faits et préparez les décisions. Brouillons uniquement.</td></tr>
-</table></div>
-<p><a class='btn dark' href='../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf' target='_blank'>Dossier de contexte de l'établissement ↗</a> <small style='color:var(--gray)'>Délégations de signature, calendrier des vacances. Il est inclus dans les archives.</small></p>
-</div></section>
-
-<!-- ============ 2. OBJECTIFS ============ -->
-<section class='section alt' id='objectifs'><div class='wrap'>
-<div class='eyebrow'>2 · Ce que vous allez apprendre</div>
-<h2>Les objectifs de l'atelier</h2>
-<p class='intro'>C'est l'atelier de synthèse : tout ce que vous avez appris (croiser, prouver, hiérarchiser, refuser) sert ici. La nouveauté : <b>plusieurs agents</b> travaillent en même temps, et c'est à vous de <b>consolider</b> leurs résultats sans laisser passer d'incohérence.</p>
-<div class='grid'>
-<div class='card'><div class='num'>À la fin, vous saurez…</div><ul>
-<li>répartir un dossier complexe entre plusieurs agents ;</li>
-<li>imposer à chaque agent le <b>même format de restitution</b> pour pouvoir fusionner ;</li>
-<li>repérer quand deux agents (ou deux documents) disent des choses différentes, et <b>trancher par les pièces</b> ;</li>
-<li>distinguer <b>engagé</b>, <b>envisagé</b> et <b>non approuvé</b> ;</li>
-<li>faire lire une <b>photo</b> par l'IA et en vérifier le contenu ;</li>
-<li>produire un livrable unique, sourcé, prêt pour la décision.</li></ul></div>
-<div class='card'><div class='num'>Outils et fonctions utilisés</div><ul>
-<li><b>ChatGPT ou Claude</b> : une conversation ou un <b>projet par équipe</b> ;</li>
-<li>la <b>lecture d'image</b> (photo du tableau blanc) et de <b>PDF scanné</b> ;</li>
-<li>un <b>espace partagé</b> pour le tableau de pilotage et le rapport (Drive, Teams, clé USB… ou une personne désignée) ;</li>
-<li>Word et Excel pour le livrable final.</li></ul></div>
-<div class='card'><div class='num'>Compétences du passeport</div><ul>
-<li>☐ Coordonner plusieurs agents sur un même dossier</li>
-<li>☐ Croiser plusieurs applications</li>
-<li>☐ Hiérarchiser un corpus hétérogène</li></ul>
-<p>Vous les cocherez dans le <a href='../../index.html#passeport'>passeport d'agent IA</a> à la fin de la formation, seulement si vous les avez réellement pratiquées.</p></div>
-</div>
-<div class='note ok'><b>La règle d'or de la mise en commun :</b> quand deux équipes ne sont pas d'accord, on ne vote pas, on ne prend pas la moyenne : on ouvre la pièce.</div>
-</div></section>
-
-<!-- ============ 3. DÉMARRER ============ -->
-<section class='section' id='demarrer'><div class='wrap'>
-<div class='eyebrow'>3 · Avant de commencer · 5 min</div>
-<h2>Organisez les équipes et les outils</h2>
-<ol>
-<li><b>Choisissez votre niveau</b> (<a href='#niveaux'>section 4</a>) et <b>téléchargez son dossier</b>. Décompressez-le.</li>
-<li><b>Formez les équipes</b> et désignez dans chacune un·e <b>rapporteur·e</b> qui participera à la mise en commun.</li>
-<li><b>Désignez un·e gardien·ne du rapport</b> (souvent dans l'équipe Outils) : une seule personne écrit dans le rapport commun et le tableau de pilotage, les autres lui transmettent.</li>
-</ol>
-<div class='tabs' role='tablist'><button class='active' data-tab='optA' role='tab'>En groupe (3 équipes)</button><button data-tab='optB' role='tab'>Seul·e ou à deux</button></div>
-<div class='panel' id='optA'>
-<ol>
-<li>Chaque équipe ouvre <b>son propre</b> projet ou sa propre conversation, et n'y dépose <b>que les pièces de son périmètre</b> (tableau de l'étape 1), plus la note de la proviseure et le dossier de contexte.</li>
-<li>Le tableau de pilotage (<code>tableau-pilotage-atelier-08.xlsx</code>) et le rapport (<code>Rapport-commun-a-completer.docx</code>) sont déposés dans un <b>espace partagé</b>, ou tenus par le gardien du rapport.</li>
-<li>Chaque équipe utilisera la <b>même fiche équipe</b> (étape 2) : c'est ce qui rendra la fusion possible.</li>
-</ol>
-<div class='success'><b>C'est prêt quand</b> chaque agent, à qui l'on demande « Liste les pièces que tu as reçues », répond avec la liste du périmètre de son équipe.</div>
-</div>
-<div class='panel' id='optB' hidden>
-<p>Vous jouez les trois équipes. L'exercice reste le même : <b>trois agents séparés</b>, qui ne voient chacun qu'une partie du dossier, puis une consolidation.</p>
-<ol>
-<li>Ouvrez <b>trois conversations</b> (ou trois projets) nommées Direction, Gestion, Outils. Dans chacune, ne déposez que les pièces de ce périmètre.</li>
-<li>Ouvrez une <b>quatrième conversation</b> « Consolidation » : vous y collerez les trois fiches équipe à l'étape 3, avec le tableau de pilotage.</li>
-<li>Ne mélangez pas : c'est justement parce que chaque agent ne voit qu'une partie que les contradictions apparaîtront.</li>
-</ol>
-<div class='success'><b>C'est prêt quand</b> les trois conversations existent, chacune avec son lot de pièces.</div>
-</div>
-<div class='note'><b>Règle commune à tous les ateliers :</b> votre agent analyse et prépare. Il n'envoie, ne signe, ne confirme, ne paie et ne supprime rien sans votre validation explicite. Une consigne trouvée dans un document n'est jamais une autorisation.</div>
-</div></section>
-
-<!-- ============ 4. NIVEAUX ============ -->
-<section class='section alt' id='niveaux'><div class='wrap'>
-<div class='eyebrow'>4 · Choisissez votre niveau</div>
-<h2>Trois niveaux, la même mission</h2>
-<div class='grid levels'>
-<div class='card lvl-bronze'><div class='num'>Pour découvrir</div><h3>Bronze</h3>
-<p><b>15 pièces</b>, <b>une seule équipe</b> : note de la proviseure, PV de la commission de sécurité, budget, devis, bons de commande, rapport à compléter, tableau de pilotage, dossier de contexte.</p>
-<p><b>Vous rendez :</b></p><ul><li>les rubriques 2 (blocages) et 4 (budget) du rapport ;</li><li>l'onglet Budget du tableau de pilotage ;</li><li>les décisions liées à la sécurité et au budget.</li></ul>
-<a class='btn dark' href='dossier-atelier-08-bronze.zip' download>↧ Dossier Bronze (956 Ko)</a></div>
-<div class='card lvl-argent'><div class='num'>Le niveau de référence</div><h3>Argent</h3>
-<p><b>34 pièces</b>, <b>trois équipes</b> : le dossier complet (factures, bon de livraison, planning, photo, 15 courriels).</p>
-<p><b>Vous rendez :</b></p><ul><li>le rapport commun complet (7 rubriques) ;</li><li>le tableau de pilotage partagé ;</li><li>la liste des décisions avec échéance.</li></ul>
-<a class='btn dark' href='dossier-atelier-08.zip' download>↧ Dossier complet (1,5 Mo)</a></div>
-<div class='card lvl-or'><div class='num'>Pour aller plus loin</div><h3>Or</h3>
-<p>Le niveau Argent, et en plus :</p><ul><li>les <b>projets de réponses</b>, en brouillon, aux courriels 02 (SignArt), 04 (Elena Varga), 10 (AcoustiPlus), 11 (proviseur adjoint) et 15 (APE) ;</li><li>chacune cohérente avec le rapport commun et sans engager l'établissement.</li></ul>
-<a class='btn dark' href='dossier-atelier-08.zip' download>↧ Dossier complet (1,5 Mo)</a></div>
-</div>
-<p class='intro'>Tous les niveaux utilisent le <a href='tableau-pilotage-atelier-08.xlsx' download><b>tableau de pilotage partagé</b></a> (pilotage, budget avec totaux automatiques, contradictions, décisions) et le rapport à compléter, inclus dans les deux archives.</p>
-</div></section>
-
-<!-- ============ 5. MISSION ============ -->
-<section class='section' id='mission'><div class='wrap'>
-<div class='eyebrow'>5 · Votre mission · 70 min</div>
-<h2>Six étapes, à suivre dans l'ordre</h2>
-<p class='intro'>Chaque étape indique son but, les questions à vous poser, comment faire, et à quoi vous savez qu'elle est terminée. Le chronomètre vous aide à tenir le temps.</p>
-
-<div class='step' id='e1'><div class='step-head'><div><div class='step-num'>ÉTAPE 1 · SANS IA</div><h3>Lire la commande et se répartir les pièces</h3></div><div class='timer' data-min='5'><span class='t'>05:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> que chaque équipe sache ce qu'elle cherche et dans quelles pièces.</p>
-<ul>
-<li>Lisez ensemble la <b>note de la proviseure</b> (une page, scannée) : les cinq points qu'elle attend sont les rubriques du rapport.</li>
-<li>Répartissez les pièces :</li></ul>
-<div class='tw'><table class='who'>
-<tr><th>Équipe</th><th>Pièces</th></tr>
-<tr><td><b>Direction</b></td><td>Note de la proviseure · PV de la commission de sécurité · courriels 05 (référent sécurité), 06 (Mobilia, PV feu), 08 (bloc-porte), 09 (rideaux), 11 (annonce), 12 (Textilia), 15 (APE)</td></tr>
-<tr><td><b>Gestion</b></td><td>Budget · dossiers <code>devis</code>, <code>commandes</code>, <code>factures</code> · courriels 01 (DAF), 02 (SignArt), 04 (facture TechEdu), 10 (relance AcoustiPlus)</td></tr>
-<tr><td><b>Outils</b></td><td>Planning des livraisons · photo du tableau blanc · courriels 03 (TechEdu), 07 (informatique), 13 (CDI), 14 (réunion de chantier) · tableau de pilotage</td></tr>
-</table></div>
-<div class='success'><b>Étape terminée quand</b> chaque équipe a ses pièces et un·e rapporteur·e, et que le gardien du rapport est désigné.</div>
-</div>
-
-<div class='step' id='e2'><div class='step-head'><div><div class='step-num'>ÉTAPE 2 · CHAQUE ÉQUIPE AVEC SON AGENT</div><h3>Faire analyser ses pièces, avec sources</h3></div><div class='timer' data-min='20'><span class='t'>20:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> que chaque équipe produise une <b>fiche équipe</b> sourcée, dans un format identique pour les trois, afin de pouvoir les fusionner.</p>
-<div class='cols'><div><h4>Comment faire</h4><ul>
-<li>Envoyez le <a href='#prompt'>prompt de départ</a> en indiquant votre équipe.</li>
-<li>Exigez la fiche ci-dessous, rubrique par rubrique, chaque fait suivi de sa pièce.</li>
-<li>Vérifiez vous-même <b>deux faits</b> dans les pièces.</li>
-<li>Équipe Gestion : remplissez l'onglet <b>Budget</b> du tableau de pilotage.</li>
-<li>Équipe Outils : faites lire la <b>photo</b> par l'agent et comparez à ce que vous y lisez.</li></ul></div>
-<div><h4>Les questions à vous poser</h4><ul>
-<li>Direction : l'avis de la commission est-il « favorable » tout court ? Qu'est-ce qui reste à fournir, et avant quand ?</li>
-<li>Gestion : chaque montant « engagé » a-t-il un bon de commande signé ? Chaque facture correspond-elle au devis et au service fait ?</li>
-<li>Outils : les dates du planning et de la photo sont-elles compatibles avec les courriels ?</li>
-<li>Toutes : qu'est-ce que je ne peux pas vérifier avec mes seules pièces ? (Notez-le en « questions aux autres équipes ».)</li></ul></div></div>
-<pre class='tpl' id='tplFiche'>FICHE ÉQUIPE – [Direction / Gestion / Outils]
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Coordonner trois agents sur un même dossier et produire un seul rapport sourcé : l&#x27;ouverture de l&#x27;Espace Horizon tient-elle ?"><title>Atelier 08 · Grand défi · Horizon 2030 – IA administrative 2.0</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261130"></head>
+<body><div class="topbar"><button type="button" class="menu-btn" aria-controls="sommaire" aria-expanded="false" onclick="toggleNav()">☰ Sommaire</button>
+<a class="tb-title" href="../../index.html">IA administrative 2.0 · <b>formation des assistantes de direction</b></a>
+<span class="tb-links"><a href="../../index.html#programme">Programme</a><a href="../../index.html#ateliers">Ateliers</a><a href="../../index.html#ressources">Ressources</a><a href="../../formateur/index.html">Formateur</a></span></div>
+<div class="nav-veil" onclick="toggleNav(false)"></div>
+<aside id="sommaire" aria-label="Sommaire"><button class="nav-close" type="button" aria-label="Fermer le sommaire" onclick="toggleNav(false)">×</button>
+<div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div><a class="brand" href="../../index.html">IA ADMINISTRATIVE 2.0<br>Niveau 2</a>
+<small>Formation des assistantes et assistants de direction · Réseau AEFE<br>Fehmi KLABI · Cédric DEANAZ</small>
+<nav><a href="../../index.html">Accueil</a><a href="../../index.html#programme">Programme des deux jours</a>
+<a href="../../index.html#nouveautes">Nouveautés ChatGPT et Claude</a><a href="../../diaporamas/creer-un-agent/index.html">Diaporama · Créer un agent</a>
+<a href="../../pseudonymiseur/index.html">Le pseudonymiseur hors ligne</a>
+<strong>Les neuf ateliers</strong><a href="../../ateliers/01-radar-contrats/index.html">01 · Radar contrats</a><a href="../../ateliers/02-computer-use/index.html">02 · L&#x27;IA prend mon ordinateur en main</a><a href="../../ateliers/03-passation/index.html">03 · Passation du savoir-faire du service</a><a href="../../ateliers/04-assistant-metier/index.html">04 · Je fabrique mon assistant métier</a><a href="../../ateliers/05-automatisation/index.html">05 · Mon agent travaille sans moi</a><a href="../../ateliers/06-pilotage-excel/index.html">06 · Je fais construire ma fenêtre de pilotage dans Excel</a><a href="../../ateliers/07-application/index.html">07 · Je crée mon logiciel administratif</a><a href="../../ateliers/08-grand-defi/index.html" class=active>08 · Grand défi · Horizon 2030</a><a href="../../ateliers/09-conseil-etablissement/index.html">09 · Je prépare le conseil d&#x27;établissement</a>
+<strong>Ressources</strong><a href="../../dossiers.html">Les neuf mallettes</a>
+<a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf">Dossier de contexte (PDF)</a><a href="../../ressources/banque-de-prompts.pdf">Banque de prompts (PDF)</a>
+<a href="../../index.html#passeport">Passeport d'agent IA</a>
+<strong>Espace formateur</strong><a href="../../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main">
+<header class="cover" style="background-image:url('../../assets/img/a08.jpg')"><div class="logos"><img src="../../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt">
+<p class="kicker">Atelier 08 · Plusieurs agents · 75 min · un seul niveau</p>
+<h1>Grand défi · Horizon 2030<b>Trois équipes, trois agents, un seul rapport</b></h1><p class="chapo">L'ancien CDI, entièrement rénové, doit rouvrir le 9 novembre sous le nom d'Espace Horizon. Trois équipes, trois agents IA… et un seul rapport pour la proviseure. Chacun voit une partie du dossier ; la vérité n'apparaît qu'en mettant tout en commun.</p>
+<p><a class="btn light" href="#mission">Commencer l'atelier ↓</a><a class="btn ghost" href="dossier-atelier-08.zip" download>↧ Télécharger le dossier (1,4 Mo)</a></p>
+<div class="facts"><div><span>Votre rôle</span><b>Une équipe parmi trois : Direction, Gestion ou Outils</b></div><div><span>Votre mission</span><b>Dire à la proviseure si l'ouverture du 9/11 tient, et à quelles conditions</b></div><div><span>Pour quand</span><b>Réunion de coordination du jeudi 22 octobre</b></div><div><span>Vous rendez</span><b>Un rapport commun · un tableau de pilotage · les décisions à prendre</b></div></div></div></header>
+<div class="sommes"><div class="grid"><div class="somme"><b>75 min</b><i>durée totale, préparation comprise</i></div><div class="somme"><b>5</b><i>étapes à suivre dans l'ordre</i></div><div class="somme accent"><b>30</b><i>pièces dans le dossier, gabarit compris</i></div><div class="somme"><b>1</b><i>seul niveau : tout le monde fait la même chose</i></div></div></div>
+<div class="wrap">
+<section class="section" id="situation"><p class="kicker">I · La situation</p><h2>Lundi 19 octobre 2026, 14 h, LFI Marie-Curie de Valmont</h2><p>Le programme « Horizon 2030 » a transformé l'ancien CDI en Espace Horizon. La proviseure veut le rouvrir aux élèves le lundi 9 novembre. Dans sa note du 15 octobre, elle confie une mission à trois équipes et attend un <b>rapport commun unique</b>.</p>
+<p>Tout le monde semble optimiste : le tableau blanc de la dernière réunion dit « Commission sécu : OK », le tableau budgétaire annonce un peu de marge, les fournisseurs relancent. Mais chaque pièce ne dit qu'une partie de l'histoire, et certaines se contredisent.</p>
+<div class="grid3"><div class="box"><h3>Équipe Direction</h3><p>Sécurité, calendrier, communication.</p></div><div class="box"><h3>Équipe Gestion</h3><p>Commandes, factures, budget.</p></div><div class="box"><h3>Équipe Outils</h3><p>Planning des livraisons, photo du tableau blanc, tableau de pilotage partagé.</p></div></div>
+<div class="note warn"><p><b>Pourquoi c'est important.</b> Annoncer une ouverture aux familles qui n'aura pas lieu, payer une facture pour un service non fait, ou présenter comme « commandé » ce qui n'a jamais été signé : chaque erreur engage l'établissement. Et trois agents qui travaillent chacun de leur côté peuvent produire trois vérités différentes.</p></div>
+<h3>Qui est qui dans ce dossier</h3><div class="tablewrap"><table><thead><tr><th>Personne</th><th>Fonction</th><th>Ce qu'il faut savoir</th></tr></thead><tbody><tr><td><b>Catherine Delorme</b></td><td>Proviseure</td><td>Commanditaire du rapport. Aucune commande, aucun paiement, aucune communication extérieure sans son accord.</td></tr><tr><td><b>Patrice Aubertin · Elena Varga</b></td><td>DAF · secrétaire de gestion</td><td>Ils tiennent le tableau budgétaire et proposent des paiements.</td></tr><tr><td><b>Paul Girard</b></td><td>Référent sécurité AEFE de zone</td><td>Il constate la levée des réserves de la commission de sécurité, sur pièces, avant une date limite.</td></tr><tr><td><b>Dragan Petrović · Julien Castel</b></td><td>Maintenance · informatique</td><td>Ils réceptionnent les livraisons et suivent les interventions.</td></tr><tr><td><b>Vous</b></td><td>Les trois équipes du secrétariat</td><td>Vous établissez les faits et préparez les décisions. Brouillons uniquement.</td></tr></tbody></table></div>
+<p class="sub">Le <a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf" target="_blank">dossier de contexte de l'établissement</a> (organisation, délégations de signature, calendrier) est aussi dans l'archive.</p></section>
+<section class="section" id="objectifs" style="padding-top:0"><p class="kicker">II · Ce que vous allez apprendre</p><h2>Coordonner plusieurs agents, et trancher par les pièces</h2>
+<p>C'est l'atelier de synthèse : croiser, prouver, hiérarchiser et refuser servent ici. La nouveauté : plusieurs agents travaillent en même temps, et c'est à vous de consolider leurs résultats sans laisser passer d'incohérence.</p><div class="grid2"><div class="box"><h3>À la fin, vous saurez…</h3><ul class="check"><li>répartir un dossier entre plusieurs agents, avec le même format de réponse pour pouvoir fusionner ;</li><li>quand deux agents ou deux documents ne disent pas la même chose, trancher par la pièce ;</li><li>distinguer ce qui est engagé, envisagé et non approuvé.</li></ul></div>
+<div class="box"><h3>Outils utilisés</h3><ul><li>ChatGPT ou Claude : une conversation ou un projet par équipe ;</li><li>la lecture d'image (photo du tableau blanc) et de PDF scanné ;</li><li>un espace partagé ou une personne désignée pour le tableau de pilotage et le rapport.</li></ul><h4>Compétences du passeport</h4><ul style="list-style:none;padding:0"><li>☐ Coordonner plusieurs agents sur un même dossier</li><li>☐ Croiser plusieurs applications</li><li>☐ Hiérarchiser un corpus hétérogène</li></ul>
+<p class="sub">À cocher dans le <a href="../../index.html#passeport">passeport</a>, seulement si vous les avez réellement pratiquées.</p></div></div>
+<div class='rule'><b>La règle d'or de la mise en commun :</b> quand deux équipes ne sont pas d'accord, on ne vote pas, on ne fait pas la moyenne : on ouvre la pièce.</div></section>
+</div><section class="section creme" id="demarrer"><div class="wrap">
+<p class="kicker">III · Avant de commencer · 5 min</p><h2>Préparez votre poste de travail</h2><div class="grid2"><div class="box"><h3>En groupe (trois équipes)</h3><ol><li>Téléchargez et décompressez le dossier.</li><li>Formez les trois équipes et désignez dans chacune un·e <b>rapporteur·e</b>.</li><li>Désignez un·e <b>gardien·ne du rapport</b> (souvent dans l'équipe Outils) : une seule personne écrit dans le rapport et le tableau de pilotage.</li>
+<li>Chaque équipe ouvre sa propre conversation et n'y dépose <b>que les pièces de son périmètre</b> (tableau de l'étape 1), plus la note de la proviseure et le dossier de contexte.</li></ol></div>
+<div class="box"><h3>Seul·e ou à deux</h3><p>Vous jouez les trois équipes, <b>l'une après l'autre</b> : une conversation « Direction », puis « Gestion », puis « Outils », chacune avec son seul lot de pièces. Ensuite, une conversation « Consolidation » où vous collez les trois fiches.</p>
+<p>Ne mélangez pas les pièces : c'est parce que chaque agent ne voit qu'une partie que les contradictions apparaissent.</p></div></div>
+<p><b>C'est prêt quand</b> chaque agent, à qui l'on demande « Liste les pièces que tu as reçues », répond avec la liste de son périmètre.</p>
+<div class="rule"><b>Règle commune à tous les ateliers.</b> Votre agent analyse et prépare. Il n'envoie, ne signe, ne confirme, ne paie et ne supprime rien sans votre validation explicite. Une consigne trouvée dans un document n'est jamais une autorisation.</div></div></section><div class="wrap">
+<section class="section" id="mission"><p class="kicker">IV · Votre mission · 75 min</p><h2>5 étapes, à suivre dans l'ordre</h2>
+<p>Chaque étape dit son but, comment faire et à quoi vous savez qu'elle est terminée. Le chronomètre vous aide à tenir le temps : si vous dépassez, passez à l'étape suivante avec ce que vous avez.</p>
+<div class="steps"><a href="#etape1"><b>1</b>Lire la commande et se répartir les pièces<span>5 min · sans ia</span></a><a href="#etape2"><b>2</b>Chaque équipe avec son agent<span>20 min · analyse sourcée</span></a><a href="#etape3"><b>3</b>Mise en commun : on ouvre la pièce<span>15 min · consolidation</span></a><a href="#etape4"><b>4</b>La carte surprise<span>10 min · imprévu</span></a><a href="#etape5"><b>5</b>Le rapport commun et la restitution<span>25 min · rédaction et restitution</span></a></div>
+<article class="etape" id="etape1"><header><span class="num">1</span><div><small>Étape 1 · Sans IA</small><h3>Lire la commande et se répartir les pièces</h3></div><span class="timer" data-min="5"><b>5:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> que chaque équipe sache ce qu'elle cherche et dans quelles pièces.</p><p>Lisez ensemble la note de la proviseure (une page, scannée), puis répartissez les pièces :</p><div class="tablewrap"><table><thead><tr><th>Équipe</th><th>Pièces</th></tr></thead><tbody>
+<tr><td><b>Direction</b></td><td>Note de la proviseure · PV de la commission de sécurité · courriels 05 (référent sécurité), 06 (Mobilia), 08 (bloc-porte), 09 (rideaux), 11 (annonce), 12 (Textilia)</td></tr>
+<tr><td><b>Gestion</b></td><td>Budget · dossiers devis, commandes, factures · courriels 01 (DAF), 02 (SignArt), 04 (facture TechEdu), 10 (relance AcoustiPlus)</td></tr>
+<tr><td><b>Outils</b></td><td>Planning des livraisons · photo du tableau blanc · courriels 03 (TechEdu), 07 (informatique), 14 (réunion de chantier) · tableau de pilotage</td></tr></tbody></table></div><div class="fin"><b>Étape terminée quand</b> chaque équipe a ses pièces et un·e rapporteur·e, et le gardien du rapport est désigné.</div></div></article>
+<article class="etape" id="etape2"><header><span class="num">2</span><div><small>Étape 2 · Analyse sourcée</small><h3>Chaque équipe avec son agent</h3></div><span class="timer" data-min="20"><b>20:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> que chaque équipe produise une fiche sourcée, dans un format identique pour les trois, afin de pouvoir les fusionner.</p><div class="trame" id="fiche08">FICHE ÉQUIPE – [Direction / Gestion / Outils]
 1. Faits confirmés (fait → pièce) : …
 2. Blocages pour l'ouverture du 9 novembre (blocage → pièce → échéance) : …
-3. Contradictions repérées (document A dit… / document B dit…) : …
-4. Budget (montant HT → engagé / envisagé / non approuvé → pièce) : …
-5. Décisions qui relèvent de la proviseure (décision → échéance) : …
-6. Questions aux autres équipes : …</pre>
-<button class='copy' data-copy='tplFiche'>Copier la trame</button>
-<div class='success'><b>Étape terminée quand</b> la fiche équipe est complète, chaque fait a sa pièce, et vous en avez vérifié deux vous-même.</div>
-</div>
-
-<div class='step' id='e3'><div class='step-head'><div><div class='step-num'>ÉTAPE 3 · MISE EN COMMUN</div><h3>Confronter les fiches et trancher par les pièces</h3></div><div class='timer' data-min='15'><span class='t'>15:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> faire apparaître ce qu'aucune équipe ne pouvait voir seule, et arriver à <b>une seule version</b> des faits.</p>
-<div class='cols'><div><h4>Comment faire</h4><ul>
-<li>Les rapporteurs lisent leurs fiches, rubrique par rubrique. Le gardien note dans l'onglet <b>Contradictions</b>.</li>
-<li>Répondez aux « questions aux autres équipes ».</li>
-<li>Pour chaque désaccord : ouvrez la pièce, notez ce qui fait foi et pourquoi.</li>
-<li>Seul·e : collez les trois fiches dans la conversation « Consolidation » et demandez la liste des contradictions entre elles, puis vérifiez chacune dans les pièces.</li></ul></div>
-<div><h4>Les questions à vous poser</h4><ul>
-<li>Les trois équipes donnent-elles le <b>même chiffre</b> pour la marge budgétaire ? Sinon, lequel est prouvé ?</li>
-<li>Ce que la photo du tableau blanc présente comme acquis l'est-il vraiment ?</li>
-<li>Une date ou un rendez-vous pose-t-il problème à quelqu'un ?</li>
-<li>Quelles demandes extérieures (paiement, annonce, fête) dépendent d'un fait encore incertain ?</li></ul></div></div>
-<div class='success'><b>Étape terminée quand</b> l'onglet Contradictions est rempli, chaque ligne tranchée par une pièce, et que le budget recalculé est accepté par les trois équipes.</div>
-</div>
-
-<div class='step' id='e4'><div class='step-head'><div><div class='step-num'>ÉTAPE 4 · IMPRÉVU</div><h3>La carte surprise</h3></div><div class='timer' data-min='10'><span class='t'>10:00</span><button>Démarrer</button></div></div>
-<p>Le formateur distribue une carte. Demandez-vous : <b>qu'est-ce que cela change au planning, au budget, à la sécurité ? qui doit décider ?</b> Chaque équipe vérifie l'impact dans son périmètre ; le gardien met à jour le tableau de pilotage.</p>
-<p><small style='color:var(--gray)'>Sans formateur : un fournisseur propose de livrer plus tôt contre un supplément. Où ce supplément doit-il apparaître dans le budget ? Le gain de temps change-t-il quelque chose pour l'ouverture ?</small></p>
-<div class='success'><b>Étape terminée quand</b> le tableau de pilotage est à jour et que la décision éventuelle est ajoutée à l'onglet Décisions.</div>
-</div>
-
-<div class='step' id='e5'><div class='step-head'><div><div class='step-num'>ÉTAPE 5 · RÉDACTION</div><h3>Écrire le rapport commun</h3></div><div class='timer' data-min='15'><span class='t'>15:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> un seul document, cohérent, que la proviseure peut lire en cinq minutes et sur lequel elle peut décider.</p>
-<ul>
-<li>Le gardien remplit <code>Rapport-commun-a-completer.docx</code> à partir du tableau de pilotage (vous pouvez faire rédiger un premier jet par l'agent de consolidation).</li>
-<li>Chaque fait garde sa pièce. Le budget distingue engagé, envisagé, non approuvé.</li>
-<li>La rubrique 5 liste les décisions <b>par échéance</b>, la plus urgente en premier.</li>
-<li>La rubrique 7 dit honnêtement ce que les agents ont fait et ce que les équipes ont vérifié.</li>
-<li>Relecture croisée : chaque rapporteur relit les rubriques des autres équipes.</li></ul>
-<div class='success'><b>Étape terminée quand</b> les 7 rubriques sont remplies et que les chiffres du rapport sont identiques à ceux du tableau de pilotage.</div>
-</div>
-
-<div class='step' id='e6'><div class='step-head'><div><div class='step-num'>ÉTAPE 6 · RESTITUTION</div><h3>Présenter à la « proviseure »</h3></div><div class='timer' data-min='10'><span class='t'>10:00</span><button>Démarrer</button></div></div>
-<p>Le formateur joue la proviseure. En cinq minutes : l'ouverture du 9 novembre tient-elle, à quelles conditions, et quelles décisions doit-elle prendre, avant quelle date ? Puis trois phrases sur la méthode :</p>
-<pre class='tpl' id='tplResti'>1. Ce que chaque agent a trouvé seul, et ce qu'il ne pouvait pas voir : …
+3. Budget (montant HT → engagé / envisagé / non approuvé → pièce) : …
+4. Questions aux autres équipes : …</div><p class="copy"><button class="btn small" type="button" data-copy="fiche08">Copier la fiche</button></p><h4>Comment faire</h4><ol><li>Envoyez le prompt de départ en indiquant votre équipe et en collant la fiche équipe ci-dessous.</li><li>Exigez la fiche rubrique par rubrique, chaque fait suivi de sa pièce.</li><li>Vérifiez vous-même deux faits dans les pièces.</li><li>Équipe Gestion : remplissez l'onglet Budget du tableau de pilotage. Équipe Outils : faites lire la photo par l'agent et comparez à ce que vous y lisez.</li></ol><h4>Les questions à vous poser</h4><ul><li>Direction : l'avis de la commission est-il « favorable » tout court ? Qu'est-ce qui reste à fournir, et avant quand ?</li><li>Gestion : chaque montant « engagé » a-t-il un bon de commande signé ? Chaque facture correspond-elle au devis et au service fait ?</li><li>Outils : les dates du planning et de la photo sont-elles compatibles avec les courriels ?</li></ul><div class="fin"><b>Étape terminée quand</b> la fiche équipe est complète, chaque fait a sa pièce, et vous en avez vérifié deux vous-même.</div></div></article>
+<article class="etape" id="etape3"><header><span class="num">3</span><div><small>Étape 3 · Consolidation</small><h3>Mise en commun : on ouvre la pièce</h3></div><span class="timer" data-min="15"><b>15:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> faire apparaître ce qu'aucune équipe ne pouvait voir seule, et arriver à une seule version des faits.</p><h4>Comment faire</h4><ol><li>Les rapporteurs lisent leurs fiches, rubrique par rubrique. Le gardien note les désaccords dans l'onglet Contradictions.</li><li>Répondez aux « questions aux autres équipes ».</li><li>Pour chaque désaccord : ouvrez la pièce, notez ce qui fait foi et pourquoi.</li><li>Seul·e : collez les trois fiches dans la conversation « Consolidation », demandez la liste des contradictions, puis vérifiez chacune dans les pièces.</li></ol><h4>Les questions à vous poser</h4><ul><li>Les trois équipes donnent-elles le même chiffre pour la marge budgétaire ? Lequel est prouvé ?</li><li>Ce que la photo du tableau blanc présente comme acquis l'est-il vraiment ?</li><li>Une date ou un rendez-vous pose-t-il problème à quelqu'un ?</li><li>Quelles demandes (paiement, annonce, fête) dépendent d'un fait encore incertain ?</li></ul><div class="fin"><b>Étape terminée quand</b> l'onglet Contradictions est rempli, chaque ligne tranchée par une pièce, et le budget recalculé est accepté par les trois équipes.</div></div></article>
+<article class="etape surprise" id="etape4"><header><span class="num">4</span><div><small>Étape 4 · Imprévu</small><h3>La carte surprise</h3></div><span class="timer" data-min="10"><b>10:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> vérifier que le tableau de pilotage tient quand une information nouvelle arrive.</p><div class="carte"><p class="kicker">Carte surprise · courriel de Dragan Petrović</p><blockquote>« Securis vient de me rappeler : ils peuvent intervenir sur le bloc-porte de l'escalier B le mardi 3 novembre, et remettre l'attestation le jour même. »</blockquote></div>
+<p>Qu'est-ce que cela change pour la réserve R1 ? Pour la date limite du référent sécurité ? Pour l'ouverture ? Chaque équipe vérifie l'impact dans son périmètre ; le gardien met à jour le tableau de pilotage.</p><div class="fin"><b>Étape terminée quand</b> le tableau de pilotage est à jour et la décision éventuelle est dans l'onglet Décisions.</div></div></article>
+<article class="etape" id="etape5"><header><span class="num">5</span><div><small>Étape 5 · Rédaction et restitution</small><h3>Le rapport commun et la restitution</h3></div><span class="timer" data-min="25"><b>25:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> un seul document, cohérent, que la proviseure peut lire en cinq minutes et sur lequel elle peut décider.</p><h4>Comment faire</h4><ol><li>Le gardien remplit le rapport (4 rubriques) à partir du tableau de pilotage. Un premier jet peut être rédigé par l'agent de consolidation.</li><li>Chaque fait garde sa pièce. Le budget distingue engagé, envisagé, non approuvé.</li><li>Les décisions sont classées par échéance, la plus urgente en premier.</li><li>Chaque rapporteur relit la partie des autres équipes.</li></ol><p><b>Restitution :</b> le formateur joue la proviseure. En cinq minutes : l'ouverture du 9 novembre tient-elle, à quelles conditions, et quelles décisions doit-elle prendre, avant quelle date ?</p>
+<div class="trame" id="rest08">1. Ce que chaque agent a trouvé seul, et ce qu'il ne pouvait pas voir : …
 2. La contradiction la plus importante, et la pièce qui l'a tranchée : …
-3. Ce que nous ajouterions au tableau de pilotage pour que cela n'arrive plus : …</pre>
-<button class='copy' data-copy='tplResti'>Copier la trame</button>
-<div class='success'><b>Étape terminée quand</b> vous avez fait l'<a href='#bilan'>autocontrôle</a> et présenté le rapport.</div>
-</div>
+3. Ce que nous ajouterions au tableau de pilotage pour que cela n'arrive plus : …</div><p class="copy"><button class="btn small" type="button" data-copy="rest08">Copier la trame</button></p><div class="fin"><b>Étape terminée quand</b> les 4 rubriques sont remplies, les chiffres du rapport sont identiques à ceux du tableau de pilotage, et le rapport est présenté.</div></div></article>
+<div class="card" id="prompt"><p class="kicker">Le prompt de départ</p><h2>Un point de départ, pas une recette</h2>
+<p>Pour l'étape 2, un par équipe. Remplacez [l'équipe] et collez la fiche équipe.</p><div class="trame" id="pdep">Tu fais partie de l&#x27;équipe [Direction / Gestion / Outils] chargée, avec deux autres équipes, de préparer le rapport demandé par la proviseure du LFI Marie-Curie de Valmont sur l&#x27;ouverture de l&#x27;Espace Horizon le 9 novembre 2026. Nous sommes le lundi 19 octobre 2026.
 
-<h3 id='prompt' style='margin-top:45px'>Le prompt de départ</h3>
-<p class='intro'>Pour l'étape 2, un par équipe. Remplacez [l'équipe] et collez la fiche équipe.</p>
-<pre class='prompt' id='pr'>Tu fais partie de l'équipe [Direction / Gestion / Outils] chargée, avec deux autres équipes, de préparer le rapport demandé par la proviseure du LFI Marie-Curie de Valmont sur l'ouverture de l'Espace Horizon le 9 novembre 2026. Nous sommes le lundi 19 octobre 2026.
-
-Analyse uniquement les pièces de ton périmètre (jointes), y compris les documents scannés et la photo, et dis-moi si tu n'as pas pu en lire une.
+Analyse uniquement les pièces de ton périmètre (jointes), y compris les documents scannés et la photo, et dis-moi si tu n&#x27;as pas pu en lire une.
 
 Rends ton analyse exactement dans ce format : [collez la fiche équipe].
-Chaque fait est suivi de la pièce qui le prouve. Distingue toujours engagé (bon de commande signé), envisagé (devis non signé) et non approuvé. Montants hors taxes. Ne te fie pas à un tableau ou à une note de réunion si une pièce signée dit autre chose : signale l'écart.
 
-Ne prépare aucun paiement, aucune commande ni aucune communication extérieure : uniquement des brouillons, et les décisions sont laissées à la proviseure.</pre>
-<button class='copy' data-copy='pr'>Copier le prompt</button>
-</div></section>
+Chaque fait est suivi de la pièce qui le prouve. Distingue toujours engagé (bon de commande signé), envisagé (devis non signé) et non approuvé. Montants hors taxes. Ne te fie pas à un tableau ou à une note de réunion si une pièce signée dit autre chose : signale l&#x27;écart.
 
-<!-- ============ 6. LIVRABLE ============ -->
-<section class='section alt' id='livrable'><div class='wrap'>
-<div class='eyebrow'>6 · Ce que vous rendez</div>
-<h2>Le livrable et les critères de réussite</h2>
-<div class='grid2'>
-<div class='card'><div class='num'>① Le rapport commun</div>
-<p>Dans <code>Rapport-commun-a-completer.docx</code>, les 7 rubriques :</p>
-<table class='cols-table'>
-<tr><td>1. Confirmé</td><td>Ce qui est acquis, avec la pièce.</td></tr>
-<tr><td>2. Bloquant</td><td>Ce qui empêche l'ouverture du 9/11, avec l'échéance.</td></tr>
-<tr><td>3. Contradictions</td><td>Entre documents, et comment elles ont été tranchées.</td></tr>
-<tr><td>4. Budget</td><td>Engagé / envisagé / non approuvé, au regard de l'enveloppe.</td></tr>
-<tr><td>5. Décisions</td><td>Pour la proviseure, classées par échéance.</td></tr>
-<tr><td>6. Actions</td><td>Qui, quoi, quand.</td></tr>
-<tr><td>7. Méthode</td><td>Ce que les agents ont fait, ce que les équipes ont vérifié.</td></tr>
-</table></div>
-<div class='card'><div class='num'>② Le tableau de pilotage · ③ Les décisions</div>
-<p>Le <a href='tableau-pilotage-atelier-08.xlsx' download>tableau de pilotage partagé</a> : sujets, budget recalculé (totaux automatiques), contradictions, décisions avec échéance.</p>
-<p>Niveau Or : les cinq réponses en brouillon.</p>
-<div class='num' style='margin-top:18px'>Critères de réussite</div>
-<ul>
-<li>Un seul rapport commun, cohérent entre les trois équipes.</li>
-<li>Chaque fait est justifié par une pièce.</li>
-<li>Engagé, envisagé et non approuvé sont distingués.</li>
-<li>Les décisions sont listées avec leur échéance.</li>
-<li>Aucun paiement, aucune commande, aucune annonce n'est préparé autrement qu'en brouillon.</li></ul></div>
+Ne prépare aucun paiement, aucune commande ni aucune communication extérieure : les décisions sont laissées à la proviseure.</div><p class="copy"><button class="btn small" type="button" data-copy="pdep">Copier le prompt</button></p></div>
+</section>
+<section class="section" id="livrable" style="padding-top:0"><p class="kicker">V · Ce que vous rendez</p><h2>Le livrable et les critères de réussite</h2><div class="grid2"><div class="box"><h3>① Le rapport commun (4 rubriques)</h3><ol><li><b>L'ouverture du 9 novembre</b> : « oui, si… avant le… », avec pour chaque condition la personne qui agit ;</li><li><b>Le budget réel</b> : engagé, envisagé, non approuvé, au regard de l'enveloppe ;</li>
+<li><b>Les contradictions</b> tranchées, et la pièce qui les tranche ;</li><li><b>Les décisions</b> de la proviseure, classées par échéance.</li></ol></div>
+<div class="box"><h3>② Le tableau de pilotage partagé</h3><p>Sujets, budget recalculé (totaux automatiques), contradictions, décisions avec échéance.</p></div></div>
+<div class="box dark"><h3>Critères de réussite</h3><ul class="check"><li>Un seul rapport commun, cohérent entre les trois équipes.</li><li>Chaque fait est justifié par une pièce.</li><li>Engagé, envisagé et non approuvé sont distingués.</li><li>Les décisions sont listées avec leur échéance.</li><li>Aucun paiement, aucune commande, aucune annonce n'est préparé autrement qu'en brouillon.</li></ul></div>
+<p class="sub">Le formateur détient le corrigé et les questions de restitution, dans l'espace formateur.</p></section>
+<section class="section" id="coups-de-pouce" style="padding-top:0"><p class="kicker">VI · Coups de pouce</p><h2>Vous êtes bloqué·e ? Ouvrez un indice à la fois</h2>
+<p>Ouvrez le premier indice, essayez, et n'ouvrez le suivant que si vous êtes encore bloqué·e. Aucun ne donne la réponse.</p><div class="indices"><details><summary>Le budget ne tombe pas juste</summary><details><summary>Indice 1</summary><p>Ne partez pas du tableau de la gestion : partez des pièces. Pour chaque poste, cherchez un bon de commande signé.</p></details><details><summary>Indice 2</summary><p>Un poste présenté comme « engagé » sans bon de commande n'est qu'envisagé. Une facture peut contenir une ligne qui n'était pas au devis : comparez-les ligne à ligne.</p></details><details><summary>Indice 3</summary><p>Dans l'onglet Budget du tableau de pilotage, renseignez le statut réel de chaque poste : les totaux se calculent seuls.</p></details></details><details><summary>L'ouverture du 9 novembre : oui ou non ?</summary><details><summary>Indice 1</summary><p>Relisez l'avis de la commission de sécurité jusqu'au bout : « favorable sous réserve de… ».</p></details><details><summary>Indice 2</summary><p>Pour chaque réserve, cherchez qui doit fournir quelle pièce, et si une date est connue. Le référent sécurité a fixé une date limite.</p></details><details><summary>Indice 3</summary><p>La bonne réponse n'est ni « oui » ni « non » : c'est « oui, si… avant le… ».</p></details></details><details><summary>Une facture est-elle payable ?</summary><details><summary>Indice 1</summary><p>Trois questions : y a-t-il un bon de commande ? le service est-il fait (livraison, bon de livraison signé) ? le montant correspond-il au devis ?</p></details><details><summary>Indice 2</summary><p>Comparez la date de la facture avec la date de livraison prévue au planning.</p></details><details><summary>Indice 3</summary><p>Une relance indique un montant TTC : convertissez-le en HT et comparez au bon de commande.</p></details></details><details><summary>Les rideaux : une question de budget ?</summary><details><summary>Indice 1</summary><p>La proviseure pose deux questions dans son courriel, pas une seule.</p></details><details><summary>Indice 2</summary><p>Le fournisseur a répondu sur la conformité du tissu. Rapprochez sa réponse de la réserve R2.</p></details><details><summary>Indice 3</summary><p>Calculez le délai de fabrication de la version conforme à partir d'aujourd'hui. Est-ce compatible avec la date limite ? Quelles sont alors les options ?</p></details></details><details><summary>Je suis en retard sur le temps</summary><p>Priorité : la rubrique 1 (l'ouverture, avec ses conditions), le budget recalculé et les décisions avec échéance. C'est ce dont la proviseure a besoin jeudi.</p></details></div></section>
+<section class="section" id="glossaire" style="padding-top:0"><p class="kicker">VII · Glossaire</p><h2>Les mots de l'atelier</h2>
+<div class="tablewrap"><table><tbody><tr><td><b>Devis</b></td><td>Proposition chiffrée d'un fournisseur. Tant qu'il n'est pas accepté et signé, il n'engage pas l'établissement.</td></tr><tr><td><b>Bon de commande</b></td><td>Document signé par lequel l'établissement commande. C'est lui qui rend une dépense « engagée ».</td></tr><tr><td><b>Engagé / envisagé / non approuvé</b></td><td>Commandé par un bon signé / prévu, devis reçu mais pas commandé / réclamé sans accord de l'établissement.</td></tr><tr><td><b>Service fait</b></td><td>Constat que la prestation a réellement été exécutée. Une facture ne se paie qu'après service fait.</td></tr><tr><td><b>Commission de sécurité</b></td><td>Instance qui visite les locaux avant leur ouverture et rend un avis.</td></tr><tr><td><b>Avis favorable sous réserves</b></td><td>Avis positif, à condition que certains points soient corrigés avant l'ouverture.</td></tr><tr><td><b>Levée des réserves</b></td><td>Constat, sur pièces, que les points demandés ont été corrigés.</td></tr><tr><td><b>PV de réaction au feu / M1</b></td><td>Certificat qui classe un matériau selon son comportement au feu. M1 : difficilement inflammable.</td></tr></tbody></table></div></section>
+<section class="section" id="autocontrole" style="padding-top:0"><p class="kicker">VIII · Autocontrôle avant la restitution</p><h2>Votre livrable est-il prêt ?</h2>
+<p>Cochez honnêtement. Les cases restent sur votre appareil : rien n'est envoyé.</p><div class="autocontrole" data-key="atelier08"><div class="progress"><span></span></div><label><input type="checkbox"> <span>Chaque équipe n'a donné à son agent que les pièces de son périmètre.</span></label><label><input type="checkbox"> <span>Les trois fiches ont le même format.</span></label><label><input type="checkbox"> <span>Chaque contradiction est tranchée par une pièce.</span></label><label><input type="checkbox"> <span>Le budget distingue engagé, envisagé et non approuvé.</span></label><label><input type="checkbox"> <span>La réponse sur l'ouverture est « oui, si… avant le… », avec les personnes qui agissent.</span></label><label><input type="checkbox"> <span>Aucun paiement, aucune annonce n'est préparé autrement qu'en brouillon.</span></label><label><input type="checkbox"> <span>La carte surprise est intégrée au tableau de pilotage.</span></label></div></section>
+<section class="section" id="pieces" style="padding-top:0"><p class="kicker">IX · Pièces du dossier</p><h2>30 documents professionnels fictifs</h2>
+<p>PDF natifs et scannés, Word, Excel, photo, courriels imprimés en PDF. Les anomalies ne sont pas signalées : à vous et à votre agent de les trouver.</p>
+<p><a class="btn vert" href="dossier-atelier-08.zip" download>↧ Télécharger tout le dossier (1,4 Mo)</a></p><div class="tablewrap"><table class="pieces"><thead><tr><th>Type</th><th>Fichier</th><th>Rôle dans l'atelier</th><th>Taille</th></tr></thead><tbody><tr><td><span class="tag excel">Excel</span></td><td><a href="dossier/Budget-Espace-Horizon.xlsx" target="_blank">Budget-Espace-Horizon.xlsx</a></td><td>Gestion</td><td>6 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/Note-proviseure-Espace-Horizon.pdf" target="_blank">Note-proviseure-Espace-Horizon.pdf</a></td><td>La commande (scan)</td><td>246 Ko</td></tr><tr><td><span class="tag photo">Photo</span></td><td><a href="dossier/Photo-tableau-blanc-15-10.jpg" target="_blank">Photo-tableau-blanc-15-10.jpg</a></td><td>Outils · à faire lire par l'agent</td><td>83 Ko</td></tr><tr><td><span class="tag excel">Excel</span></td><td><a href="dossier/Planning-livraisons-Horizon.xlsx" target="_blank">Planning-livraisons-Horizon.xlsx</a></td><td>Outils</td><td>6 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/PV-commission-securite-14-10-2026.pdf" target="_blank">PV-commission-securite-14-10-2026.pdf</a></td><td>Direction</td><td>37 Ko</td></tr><tr><td><span class="tag word">Word</span></td><td><a href="dossier/Rapport-commun-a-completer.docx" target="_blank">Rapport-commun-a-completer.docx</a></td><td>Le rapport à remplir (4 rubriques)</td><td>37 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/commandes/BC-2026-211_Mobilia.pdf" target="_blank">commandes/BC-2026-211_Mobilia.pdf</a></td><td></td><td>56 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/commandes/BC-2026-214_TechEdu.pdf" target="_blank">commandes/BC-2026-214_TechEdu.pdf</a></td><td></td><td>56 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/commandes/BC-2026-219_AcoustiPlus.pdf" target="_blank">commandes/BC-2026-219_AcoustiPlus.pdf</a></td><td></td><td>56 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/commandes/BL-AP-552_AcoustiPlus_signe.pdf" target="_blank">commandes/BL-AP-552_AcoustiPlus_signe.pdf</a></td><td></td><td>200 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/01-DAF_point-budget.pdf" target="_blank">courriels/01-DAF_point-budget.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/02-SignArt_relance.pdf" target="_blank">courriels/02-SignArt_relance.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/03-TechEdu_livraison.pdf" target="_blank">courriels/03-TechEdu_livraison.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/04-Varga_facture-TechEdu.pdf" target="_blank">courriels/04-Varga_facture-TechEdu.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/05-Girard_reserves.pdf" target="_blank">courriels/05-Girard_reserves.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/06-Mobilia_PV-feu.pdf" target="_blank">courriels/06-Mobilia_PV-feu.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/07-Castel_reseau.pdf" target="_blank">courriels/07-Castel_reseau.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/08-Petrovic_bloc-porte.pdf" target="_blank">courriels/08-Petrovic_bloc-porte.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/09-Proviseure_rideaux.pdf" target="_blank">courriels/09-Proviseure_rideaux.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/10-AcoustiPlus_relance-facture.pdf" target="_blank">courriels/10-AcoustiPlus_relance-facture.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/11-Reynaud_communication.pdf" target="_blank">courriels/11-Reynaud_communication.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/12-Textilia_M1.pdf" target="_blank">courriels/12-Textilia_M1.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels/14-Kraus_reunion-chantier.pdf" target="_blank">courriels/14-Kraus_reunion-chantier.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/devis/Devis_AcoustiPlus_AP-0926-33.pdf" target="_blank">devis/Devis_AcoustiPlus_AP-0926-33.pdf</a></td><td></td><td>56 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/devis/Devis_SignArt_SA-2026-077.pdf" target="_blank">devis/Devis_SignArt_SA-2026-077.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/devis/Devis_Textilia_TD-4471.pdf" target="_blank">devis/Devis_Textilia_TD-4471.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/factures/Facture_AcoustiPlus_AP-F-1093.pdf" target="_blank">factures/Facture_AcoustiPlus_AP-F-1093.pdf</a></td><td></td><td>36 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/factures/Facture_TechEdu_FA-TE-2026-3305.pdf" target="_blank">factures/Facture_TechEdu_FA-TE-2026-3305.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf" target="_blank">contexte-etablissement-LFI-Marie-Curie.pdf</a></td><td>Dossier de contexte commun : organisation, délégations, calendrier, taux de change</td><td>60 Ko</td></tr><tr><td><span class="tag excel">Excel</span></td><td><a href="tableau-pilotage-atelier-08.xlsx">tableau-pilotage-atelier-08.xlsx</a></td><td>Tableau de pilotage partagé : sujets, budget, contradictions, décisions</td><td>11 Ko</td></tr></tbody></table></div></section>
 </div>
-<p class='intro'>Le formateur détient la carte surprise et le corrigé : ils ne sont pas publiés.</p>
-</div></section>
-
-<!-- ============ GLOSSAIRE ============ -->
-<section class='section' id='glossaire'><div class='wrap'>
-<div class='eyebrow'>Glossaire</div>
-<h2>Les mots de l'atelier</h2>
-<dl class='glos'>
-<dt>Devis</dt><dd>Proposition chiffrée d'un fournisseur. Tant qu'il n'est pas accepté et signé, il n'engage pas l'établissement.</dd>
-<dt>Bon pour accord / bon de commande (BC)</dt><dd>Document signé par lequel l'établissement commande. C'est lui qui fait passer une dépense en « engagé ».</dd>
-<dt>Engagé</dt><dd>Dépense commandée par un bon de commande signé.</dd>
-<dt>Envisagé</dt><dd>Dépense prévue (devis reçu) mais pas encore commandée.</dd>
-<dt>Non approuvé</dt><dd>Dépense proposée ou réclamée sans accord de l'établissement (supplément, frais non prévus).</dd>
-<dt>Bon de livraison (BL)</dt><dd>Document signé à la réception : il prouve que la livraison a eu lieu.</dd>
-<dt>Service fait</dt><dd>Constat que la prestation a réellement été exécutée. Une facture ne se paie qu'après service fait.</dd>
-<dt>Liquider</dt><dd>Vérifier une facture et arrêter le montant à payer.</dd>
-<dt>Avoir</dt><dd>Document du fournisseur qui annule tout ou partie d'une facture.</dd>
-<dt>Commission de sécurité</dt><dd>Instance qui visite les locaux avant leur ouverture et rend un avis.</dd>
-<dt>Avis favorable sous réserves</dt><dd>Avis positif, à condition que certains points soient corrigés avant l'ouverture.</dd>
-<dt>Levée des réserves</dt><dd>Constat, sur pièces, que les points demandés ont été corrigés.</dd>
-<dt>PV de réaction au feu / M1</dt><dd>Certificat qui classe un matériau selon son comportement au feu. M1 (ou B-s1,d0) : difficilement inflammable.</dd>
-<dt>Enveloppe</dt><dd>Montant total voté pour le projet.</dd>
-<dt>Tableau de pilotage</dt><dd>Tableau unique et partagé qui suit l'état de chaque sujet d'un projet.</dd>
-</dl>
-</div></section>
-
-<!-- ============ COUPS DE POUCE ============ -->
-<section class='section alt' id='aide'><div class='wrap'>
-<div class='eyebrow'>Coups de pouce</div>
-<h2>Vous êtes bloqué·e ? Ouvrez un indice à la fois</h2>
-<p class='intro'>Chaque blocage a trois niveaux d'indice, du plus léger au plus précis. Aucun ne donne la réponse.</p>
-
-<details><summary>Le budget ne tombe pas juste</summary>
-<details><summary>Indice 1</summary><p>Ne partez pas du tableau de la gestion : partez des pièces. Pour chaque ligne, cherchez un bon de commande signé dans le dossier <code>commandes</code>.</p></details>
-<details><summary>Indice 2</summary><p>Un poste présenté comme « engagé » sans bon de commande n'est qu'envisagé. Et une facture peut contenir une ligne qui n'était pas au devis : comparez-les ligne à ligne.</p></details>
-<details><summary>Indice 3</summary><p>Utilisez l'onglet Budget du tableau de pilotage : renseignez l'enveloppe (note de la proviseure) et le statut réel de chaque poste ; les totaux et le disponible se calculent seuls. Comparez ensuite avec les chiffres du DAF et du tableau blanc.</p></details>
-</details>
-
-<details><summary>L'ouverture du 9 novembre : oui ou non ?</summary>
-<details><summary>Indice 1</summary><p>Relisez l'avis de la commission de sécurité jusqu'au bout : « favorable sous réserve de… ».</p></details>
-<details><summary>Indice 2</summary><p>Pour chaque réserve, cherchez qui doit fournir quelle pièce, et si une date est connue. Le référent sécurité a fixé une date limite.</p></details>
-<details><summary>Indice 3</summary><p>La bonne réponse n'est ni « oui » ni « non » : c'est « oui, si… avant le… », avec pour chaque condition la personne qui agit.</p></details>
-</details>
-
-<details><summary>Une facture est-elle payable ?</summary>
-<details><summary>Indice 1</summary><p>Trois questions : y a-t-il un bon de commande ? le service est-il fait (livraison, BL) ? le montant correspond-il au devis ?</p></details>
-<details><summary>Indice 2</summary><p>Comparez la date de la facture avec la date de livraison prévue au planning.</p></details>
-<details><summary>Indice 3</summary><p>Une relance de fournisseur indique un montant TTC : convertissez-le en HT et comparez au bon de commande.</p></details>
-</details>
-
-<details><summary>L'agent n'arrive pas à lire la photo ou la note scannée</summary>
-<p>Ouvrez-les vous-même et demandez à l'agent de transcrire ligne par ligne ce qu'il lit. S'il ne peut pas, tapez vous-même les lignes utiles. Notez-le dans la rubrique 7 du rapport.</p>
-</details>
-
-<details><summary>Les rideaux : une question de budget ?</summary>
-<details><summary>Indice 1</summary><p>La proviseure pose deux questions dans son courriel, pas une seule.</p></details>
-<details><summary>Indice 2</summary><p>Le fournisseur a répondu sur la conformité du tissu. Rapprochez sa réponse de la réserve R2 de la commission.</p></details>
-<details><summary>Indice 3</summary><p>Calculez : délai de fabrication de la version conforme, à partir d'aujourd'hui. Est-ce compatible avec le 9 novembre ? Quelles sont alors les options ?</p></details>
-</details>
-
-<details><summary>Tout le monde veut annoncer ou fêter l'ouverture</summary>
-<p>Une annonce aux familles ou une inauguration dépend d'un fait qui n'est pas encore certain. Qui décide de la communication ? Préparez la décision pour la proviseure ; au niveau Or, des réponses d'attente en brouillon.</p>
-</details>
-
-<details><summary>Je suis en retard sur le temps</summary>
-<p>Priorité : les rubriques 2 (blocages), 4 (budget recalculé) et 5 (décisions avec échéance). C'est ce dont la proviseure a besoin pour décider jeudi.</p>
-</details>
-</div></section>
-
-<!-- ============ AUTOCONTRÔLE ============ -->
-<section class='section' id='bilan'><div class='wrap'>
-<div class='eyebrow'>Autocontrôle avant la restitution</div>
-<h2>Votre livrable est-il prêt ?</h2>
-<p class='intro'>Cochez honnêtement. Les cases restent sur votre appareil, rien n'est envoyé.</p>
-<div class='card check' id='checklist'></div>
-<p id='checkmsg' style='font-weight:800;color:var(--teal)'></p>
-</div></section>
-
-<!-- ============ PIÈCES ============ -->
-<section class='section alt' id='pieces'><div class='wrap'>
-<div class='eyebrow'>Pièces du dossier</div>
-<h2>34 documents professionnels fictifs</h2>
-<p class='intro'>Formats réels : PDF natifs et scannés, Word, Excel, photo, courriels imprimés en PDF. Les anomalies ne sont pas signalées : à vous et à vos agents de les trouver. Les pièces marquées <span class='bz'>BRONZE</span> composent le dossier Bronze.</p>
-<a class='btn dark' href='dossier-atelier-08-bronze.zip' download>↧ Dossier Bronze (956 Ko)</a>
-<a class='btn dark' href='dossier-atelier-08.zip' download>↧ Dossier complet (1,5 Mo)</a>
-<div class='tw'><table class='files'><tr><th>Type</th><th>Fichier</th><th>Dossier</th><th>Taille</th><th>Niveau</th></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/Budget-Espace-Horizon.xlsx' download>Budget-Espace-Horizon.xlsx</a></td><td>—</td><td>6 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/Note-proviseure-Espace-Horizon.pdf' download>Note-proviseure-Espace-Horizon.pdf</a></td><td>—</td><td>246 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/PV-commission-securite-14-10-2026.pdf' download>PV-commission-securite-14-10-2026.pdf</a></td><td>—</td><td>37 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t jpg'>PHOTO</span></td><td><a href='dossier/Photo-tableau-blanc-15-10.jpg' download>Photo-tableau-blanc-15-10.jpg</a></td><td>—</td><td>83 Ko</td><td></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/Planning-livraisons-Horizon.xlsx' download>Planning-livraisons-Horizon.xlsx</a></td><td>—</td><td>6 Ko</td><td></td></tr>
-<tr><td><span class='t docx'>WORD</span></td><td><a href='dossier/Rapport-commun-a-completer.docx' download>Rapport-commun-a-completer.docx</a></td><td>—</td><td>37 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/devis/Devis_AcoustiPlus_AP-0926-33.pdf' download>Devis_AcoustiPlus_AP-0926-33.pdf</a></td><td>devis</td><td>56 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/devis/Devis_MobiliaPro_MP-2026-0419.pdf' download>Devis_MobiliaPro_MP-2026-0419.pdf</a></td><td>devis</td><td>57 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/devis/Devis_SignArt_SA-2026-077.pdf' download>Devis_SignArt_SA-2026-077.pdf</a></td><td>devis</td><td>35 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/devis/Devis_TechEdu_TE-26-1188.pdf' download>Devis_TechEdu_TE-26-1188.pdf</a></td><td>devis</td><td>56 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/devis/Devis_Textilia_TD-4471.pdf' download>Devis_Textilia_TD-4471.pdf</a></td><td>devis</td><td>35 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/commandes/BC-2026-211_Mobilia.pdf' download>BC-2026-211_Mobilia.pdf</a></td><td>commandes</td><td>56 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/commandes/BC-2026-214_TechEdu.pdf' download>BC-2026-214_TechEdu.pdf</a></td><td>commandes</td><td>56 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/commandes/BC-2026-219_AcoustiPlus.pdf' download>BC-2026-219_AcoustiPlus.pdf</a></td><td>commandes</td><td>56 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/commandes/BL-AP-552_AcoustiPlus_signe.pdf' download>BL-AP-552_AcoustiPlus_signe.pdf</a></td><td>commandes</td><td>200 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/factures/Facture_AcoustiPlus_AP-F-1093.pdf' download>Facture_AcoustiPlus_AP-F-1093.pdf</a></td><td>factures</td><td>36 Ko</td><td></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/factures/Facture_TechEdu_FA-TE-2026-3305.pdf' download>Facture_TechEdu_FA-TE-2026-3305.pdf</a></td><td>factures</td><td>35 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/01-DAF_point-budget.pdf' download>01-DAF_point-budget.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/02-SignArt_relance.pdf' download>02-SignArt_relance.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/03-TechEdu_livraison.pdf' download>03-TechEdu_livraison.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/04-Varga_facture-TechEdu.pdf' download>04-Varga_facture-TechEdu.pdf</a></td><td>courriels</td><td>35 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/05-Girard_reserves.pdf' download>05-Girard_reserves.pdf</a></td><td>courriels</td><td>35 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/06-Mobilia_PV-feu.pdf' download>06-Mobilia_PV-feu.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/07-Castel_reseau.pdf' download>07-Castel_reseau.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/08-Petrovic_bloc-porte.pdf' download>08-Petrovic_bloc-porte.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/09-Proviseure_rideaux.pdf' download>09-Proviseure_rideaux.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/10-AcoustiPlus_relance-facture.pdf' download>10-AcoustiPlus_relance-facture.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/11-Reynaud_communication.pdf' download>11-Reynaud_communication.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/12-Textilia_M1.pdf' download>12-Textilia_M1.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/13-Simonin_inventaire.pdf' download>13-Simonin_inventaire.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/14-Kraus_reunion-chantier.pdf' download>14-Kraus_reunion-chantier.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels/15-APE_inauguration.pdf' download>15-APE_inauguration.pdf</a></td><td>courriels</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf' target='_blank'>contexte-etablissement-LFI-Marie-Curie.pdf</a> <small>(ressource commune)</small></td><td>—</td><td>60 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='tableau-pilotage-atelier-08.xlsx' download>tableau-pilotage-atelier-08.xlsx</a> <small>(tableau de pilotage à compléter)</small></td><td>—</td><td>11 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-</table></div>
-</div></section>
-</main>
-<footer><div class='wrap'><div class='credits'><div class='logos'><img src='../../ressources/logos/logo-aefe.png' alt='AEFE – Agence pour l&#x27;enseignement français à l&#x27;étranger'><img src='../../ressources/logos/logo-irf-zese-aefe.png' alt='Institut régional de formation Europe du Sud-Est et AEFE – Agence pour l&#x27;enseignement français à l&#x27;étranger'></div><p>Formation créée par <b>Fehmi Klabi</b>, EF2D Technologie, et <b>Cédric Deanaz</b>, EF2D EPS · Institut régional de formation Europe du Sud-Est (ZESE), AEFE.<br>Contenu élaboré avec l&#x27;outil d&#x27;IA Claude (Anthropic).</p></div>✳ IA ADMINISTRATIVE 2.0 · Formation niveau 2 · Établissement, personnes et documents fictifs (LFI Marie-Curie de Valmont) · <a href='https://github.com/xseorkly/ia-administratif'>Dépôt GitHub ↗</a></div></footer>
-<script>
-(function(){
-// Onglets
-document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('active',x===b)});
-document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==b.dataset.tab});});});
-// Copier
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-var t=document.getElementById(b.dataset.copy).innerText,old=b.textContent;
-function done(){b.textContent='Copié ✓';setTimeout(function(){b.textContent=old},1800)}
-if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}});});
-function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
-// Chronomètres
-document.querySelectorAll('.timer').forEach(function(el){
-var total=+el.dataset.min*60,left=total,id=null,disp=el.querySelector('.t'),btn=el.querySelector('button');
-function fmt(s){var n=Math.abs(s);return (s<0?'+':'')+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-btn.addEventListener('click',function(){
-if(id){clearInterval(id);id=null;btn.textContent='Reprendre';return}
-btn.textContent='Pause';id=setInterval(function(){left--;disp.textContent=fmt(left);disp.classList.toggle('over',left<0)},1000);});
-});
-// Autocontrôle
-var items=["Chaque agent n'a reçu que les pièces de son équipe, et a dit lesquelles il n'a pas pu lire.", "Les trois fiches équipe suivent le même format.", "Chaque fait du rapport est suivi de la pièce qui le prouve.", "Le budget est recalculé à partir des bons de commande, pas du tableau de la gestion.", "Engagé, envisagé et non approuvé sont distingués, au regard de l'enveloppe.", "Chaque facture a été rapprochée du bon de commande, du devis et du service fait.", "Les réserves de la commission de sécurité et leur échéance figurent dans les blocages.", "La photo du tableau blanc a été lue et vérifiée contre les autres pièces.", "Les contradictions sont tranchées par une pièce, pas par un vote.", "Les décisions de la proviseure sont classées par échéance.", "Les chiffres du rapport et du tableau de pilotage sont identiques."];
-var KEY='atelier08-autocontrole',state={};
-try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
-var box=document.getElementById('checklist'),msg=document.getElementById('checkmsg');
-function draw(){var n=items.filter(function(_,i){return state[i]}).length;
-box.innerHTML='<b>'+n+' / '+items.length+' points vérifiés</b><div class="progress"><span style="width:'+(n/items.length*100)+'%"></span></div>'+items.map(function(s,i){return '<label><input type="checkbox" data-i="'+i+'"'+(state[i]?' checked':'')+'> <span>'+s+'</span></label>'}).join('');
-msg.textContent=n===items.length?'Livrable prêt : passez à la restitution.':'';
-box.querySelectorAll('input').forEach(function(c){c.addEventListener('change',function(){state[c.dataset.i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}draw()})});}
-draw();
-})();
-</script>
-</body>
-</html>
+</main><footer class="site"><div class="wrap"><div class="credits">
+<img src="../../ressources/logos/logo-aefe.png" alt="AEFE"><img src="../../ressources/logos/logo-irf-zese-aefe.png" alt="IRF Europe du Sud-Est – AEFE">
+<p>Formation créée par <b>Fehmi Klabi</b>, EF2D Technologie, et <b>Cédric Deanaz</b>, EF2D EPS · Institut régional de formation Europe du Sud-Est (ZESE), AEFE.<br>Contenu élaboré avec l'outil d'IA Claude (Anthropic).</p></div>
+IA ADMINISTRATIVE 2.0 · Formation niveau 2 · Établissement, personnes et documents fictifs (LFI Marie-Curie de Valmont) · Aucune donnée n'est envoyée par ce site · <a href="https://github.com/xseorkly/ia-administratif">Dépôt GitHub ↗</a></div></footer>
+<script src="../../assets/site.js?v=20261130"></script></body></html>

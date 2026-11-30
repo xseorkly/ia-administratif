@@ -1,460 +1,86 @@
-<!doctype html>
-<html lang='fr'>
-<head>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true"></script>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Atelier 07 · Je crée mon logiciel administratif – IA administrative 2.0</title>
-<meta name='description' content="La direction a rédigé un vrai cahier des charges. Construisez avec l'IA un prototype qui importe des centaines de lignes de travail, détecte les erreurs du jeu d'essai… et passe la recette d'une autre équipe.">
-<style>
-:root{--navy:#101c31;--mint:#cafd70;--light:#f4f7f5;--gray:#5d6b7b;--teal:#078879;--line:#dce4e4;--warn:#fff7e0;--warnb:#c49317;--ok:#e7f6ec;--okb:#2f8a52;--stop:#fdeceb;--stopb:#b23a2a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}button{cursor:pointer;font:inherit}.wrap{max-width:1100px;margin:auto;padding:0 25px}
-header{position:sticky;top:0;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid #dae1e4;z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px;gap:18px}
-nav{display:flex;flex-wrap:wrap;gap:19px;font-size:13px;font-weight:700}nav a{text-decoration:none}
-.brand{font-size:16px;font-weight:900;text-decoration:none}.brand span{color:var(--teal)}
-.hero{background:var(--navy);color:white;padding:80px 0 70px}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#008f7f}.hero .eyebrow{color:var(--mint)}
-h1,h2,h3{line-height:1.13;letter-spacing:-.04em}h1{font-size:clamp(43px,6vw,76px);max-width:850px;margin:18px 0}
-h2{font-size:clamp(30px,4vw,46px);margin:12px 0 18px}h3{font-size:22px;margin:8px 0}h4{font-size:15px;margin:18px 0 6px}
-p{max-width:820px}.lead{font-size:19px;color:#c6d3e2;max-width:780px}
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;background:var(--mint);color:var(--navy);margin:8px 8px 0 0}
-.ghost{background:transparent;color:white;border:1px solid #75879e}.btn.dark{background:var(--navy);color:#fff}
-.section{padding:75px 0}.alt{background:var(--light)}.intro{color:var(--gray);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}.card p,.card li{font-size:14.5px;color:var(--gray)}
-.card .num{font-size:11px;font-weight:900;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
-.crumbs{font-size:13px;margin-bottom:10px}.crumbs a{color:var(--mint)}
-.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#2b3a52;border-radius:14px;overflow:hidden;margin-top:38px}
-.summary div{background:#16243c;padding:16px}.summary b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:4px}.summary span{font-size:14.5px;color:#e4ecf3}
-.note{background:var(--warn);border-left:4px solid var(--warnb);padding:14px 18px;border-radius:6px;font-size:15px;margin:18px 0;max-width:900px}
-.note.ok{background:var(--ok);border-color:var(--okb)}.note.stop{background:var(--stop);border-color:var(--stopb)}
-.who{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}.who td,.who th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}.who th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 0}.tabs button{border:1px solid #dbe3e4;border-radius:10px 10px 0 0;padding:11px 16px;background:white;font-weight:800;font-size:14px}.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
-.panel{border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:22px 24px;background:#fff}.panel[hidden]{display:none}.panel ol li,.panel ul li{margin:6px 0}
-.levels .card h3{font-size:20px}.lvl-bronze{border-top:5px solid #b07a4a}.lvl-argent{border-top:5px solid #98a4ad}.lvl-or{border-top:5px solid #d4a514}
-.levels .card ul{padding-left:18px;margin:8px 0}.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 9px;background:#efe2d4;color:#7b4f25;margin-left:6px}
-.step{border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:18px 0;background:#fff;position:relative}
-.step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.step-num{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--teal)}.step h3{margin:4px 0 2px}
-.step .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}.step .cols h4{margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.step ul{padding-left:18px;margin:6px 0}.step li{margin:5px 0;font-size:15px}.step.done{opacity:.6}
-.timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.timer button{border:1px solid var(--line);background:var(--light);border-radius:8px;padding:6px 12px;font-weight:800;font-size:13px}
-.timer .t{font-weight:900;font-size:18px;min-width:56px;text-align:right}.timer .t.over{color:var(--stopb)}
-.success{background:var(--ok);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}.success b{color:var(--okb)}
-pre.prompt,pre.tpl{white-space:pre-wrap;background:var(--navy);color:#e1fbe7;padding:18px;border-radius:10px;font-size:13.5px;margin:10px 0 6px}
-pre.tpl{background:#f0f4f2;color:var(--navy);border:1px dashed #9fb1b3}
-.copy{border:0;background:var(--mint);border-radius:8px;padding:8px 13px;font-weight:800;font-size:13px}
-details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;background:#fff}details summary{font-weight:800;cursor:pointer}
-details details{margin:8px 0 0;background:var(--light)}details details summary{font-weight:700;font-size:14.5px}details p{margin:8px 0;font-size:15px}
-dl.glos{display:grid;grid-template-columns:220px 1fr;gap:0;border-top:1px solid var(--line)}dl.glos dt,dl.glos dd{margin:0;padding:11px 8px;border-bottom:1px solid var(--line)}dl.glos dt{font-weight:800}dl.glos dd{color:var(--gray);font-size:15px}
-.cols-table{width:100%;border-collapse:collapse;font-size:14.5px}.cols-table td,.cols-table th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}.cols-table th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}.cols-table td:first-child{font-weight:800;white-space:nowrap}
-.check label{display:flex;gap:10px;align-items:flex-start;padding:11px 6px;border-bottom:1px solid var(--line);font-size:15px}.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal);flex:none}
-.progress{height:9px;background:#e6eded;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{background:var(--teal);height:100%;display:block;transition:width .2s}
-.files{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.files td,.files th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}.files th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.files .t{font-size:11px;font-weight:900;color:#fff;background:#5b6670;border-radius:4px;padding:2px 6px}.t.pdf{background:#b23a2a}.t.docx{background:#2b5797}.t.xlsx{background:#1d7044}.t.eml{background:#7a4b9a}.t.ics{background:#b06a10}
-.files td:nth-child(2){overflow-wrap:anywhere}.tw{overflow-x:auto}.bz{font-size:10.5px;font-weight:900;color:#7b4f25;background:#efe2d4;border-radius:4px;padding:2px 6px;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.toc a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid #3a4a63;color:#dbe6ef;border-radius:20px;padding:5px 12px}
-footer{background:#101c31;color:#cbd9e2;padding:28px 0;font-size:13px}
-@media(max-width:850px){.summary{grid-template-columns:repeat(2,1fr)}.step .cols{grid-template-columns:1fr}}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}header .wrap{display:block}nav{margin-top:8px}dl.glos{grid-template-columns:1fr}dl.glos dt{border-bottom:0;padding-bottom:0}}
-@media(max-width:550px){.wrap{padding:0 16px}.grid,.grid2,.summary{grid-template-columns:1fr}.section{padding:55px 0}.files td:nth-child(3),.files th:nth-child(3){display:none}.who td:nth-child(3),.who th:nth-child(3){display:none}}
-@media print{header,.timer,.copy,.toc,.btn{display:none!important}.hero{background:#fff;color:var(--navy);padding:20px 0}.summary div{background:#fff}.summary span{color:var(--navy)}details{break-inside:avoid}details:not([open]) > *:not(summary){display:none}}
-.credits{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18)}.credits .logos{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.credits .logos img{height:84px;width:auto;display:block;border-radius:4px}.credits p{margin:0;flex:1 1 300px;min-width:0;color:#e6eef3;font-size:14px;line-height:1.55}.credits b{color:#fff}.hero-logos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:26px}.hero-logos img{height:84px;width:auto;display:block;border-radius:4px}</style>
-<style>code{background:#eef2f1;border-radius:4px;padding:1px 5px;font-size:13.5px}</style>
-</head>
-<body>
-<header><div class='wrap'><a class='brand' href='../../index.html#accueil'>✳ IA <span>ADMINISTRATIVE 2.0</span></a><nav><a href='../../index.html#nouveautes'>Nouveautés</a><a href='../../index.html#programme'>Programme</a><a href='../../index.html#ateliers'>Ateliers</a><a href='../../index.html#ressources'>Ressources</a><a href='../../index.html#formateur'>Formateur</a></nav></div></header>
-<main>
-
-<!-- ============ EN-TÊTE ============ -->
-<section class='hero'><div class='wrap'>
-<div class='crumbs'><a href='../../index.html#ateliers'>← Tous les ateliers</a> · <a href='../../dossiers.html'>Toutes les mallettes</a></div>
-<div class='eyebrow'>Atelier 07 · Création d'application · 100 min · parcours « gestion »</div>
-<h1>Je crée mon logiciel administratif</h1>
-<p class='lead'>La direction a rédigé un vrai cahier des charges pour deux outils qui manquent au lycée. Vous en choisissez un et vous le construisez avec l'IA, sans écrire de code vous-même. Puis une autre équipe le teste avec un cahier de recette, comme un vrai logiciel.</p>
-<a class='btn' href='#demarrer'>Commencer l'atelier ↓</a>
-<a class='btn ghost' href='#pieces'>Voir les pièces ↓</a>
-<div class='summary'>
-<div><b>Votre rôle</b><span>Maître d'œuvre : vous pilotez l'IA, qui code à votre place</span></div>
-<div><b>Votre mission</b><span>Un prototype conforme au cahier des charges : option A ou B</span></div>
-<div><b>La difficulté</b><span>Ne perdre aucune ligne, détecter les erreurs, tenir face aux tests</span></div>
-<div><b>Vous rendez</b><span>Prototype · page « À propos » · anomalies détectées · recette</span></div>
-<div><b>Votre outil</b><span>Artefacts de Claude ou Canvas de ChatGPT</span></div>
-</div>
-<nav class='toc' aria-label='Sommaire'><a href='#situation'>1 · Situation</a><a href='#objectifs'>2 · Objectifs</a><a href='#demarrer'>3 · Démarrer</a><a href='#niveaux'>4 · Niveau</a><a href='#mission'>5 · Mission</a><a href='#livrable'>6 · Livrable</a><a href='#glossaire'>Glossaire</a><a href='#aide'>Coups de pouce</a><a href='#bilan'>Autocontrôle</a></nav>
-</div></section>
-
-<!-- ============ 1. SITUATION ============ -->
-<section class='section' id='situation'><div class='wrap'>
-<div class='eyebrow'>1 · La situation</div>
-<h2>Lundi 19 octobre 2026, 11 h, LFI Marie-Curie de Valmont</h2>
-<p class='intro'>Deux besoins reviennent sans cesse et aucun logiciel du lycée n'y répond. La proviseure et le DAF ont rédigé un <b>cahier des charges</b> et fourni des <b>jeux d'essai</b> : de vraies données de travail, avec leurs erreurs. Votre équipe choisit <b>une</b> des deux options :</p>
-<div class='grid2'>
-<div class='card'><div class='num'>Option A · pour la proviseure</div><h3>Le guichet des demandes internes</h3><p>Aujourd'hui, les demandes au secrétariat (attestations, salles, clés, rendez-vous) arrivent par courriel, téléphone et au comptoir, et certaines sont oubliées. Un guichet unique : saisie, suivi, historique, retards. Jeu d'essai : <b>123 demandes</b>.</p></div>
-<div class='card'><div class='num'>Option B · pour le DAF</div><h3>Le simulateur budgétaire bidevise</h3><p>Le budget s'exécute en euros et en couronnes valdaves (KVL). Suivre prévu, engagé et disponible par service, et simuler un changement du taux de chancellerie. Jeu d'essai : <b>304 lignes</b>.</p></div>
-</div>
-<p>Vous ne codez pas : c'est l'IA qui écrit l'application (une page web). Vous, vous êtes le <b>maître d'œuvre</b> : vous traduisez le besoin en exigences, vous faites construire par petites étapes, vous testez, vous faites corriger.</p>
-<div class='note stop'><b>Pourquoi c'est important.</b> Une application faite par l'IA « marche » souvent du premier coup… en apparence. Elle peut ignorer sans rien dire les lignes qu'elle ne comprend pas, additionner des montants faux, ou perdre les données au rechargement. Un outil de service qui perd une ligne sur cent est pire que pas d'outil du tout.</div>
-
-<h3>Qui est qui dans ce dossier</h3>
-<div class='tw'><table class='who'>
-<tr><th>Personne</th><th>Fonction</th><th>Ce qu'il faut savoir pour l'atelier</th></tr>
-<tr><td>Catherine Delorme</td><td>Proviseure</td><td>Commanditaire de l'option A. Son vrai besoin est écrit dans un courriel, pas seulement dans le cahier des charges.</td></tr>
-<tr><td>Patrice Aubertin</td><td>DAF</td><td>Commanditaire de l'option B. Lui aussi précise une exigence importante par courriel.</td></tr>
-<tr><td>Elena Varga</td><td>Secrétaire de gestion</td><td>Elle envoie le tableur utilisé aujourd'hui pour suivre les demandes, avec une mise en garde.</td></tr>
-<tr><td>Marc Duval</td><td>Référent RGPD</td><td>Il a rendu un avis sur les prototypes : ce qui est permis en formation, ce qui ne l'est pas en vrai.</td></tr>
-<tr><td><b>Vous</b></td><td>Équipe de réalisation</td><td>Vous livrez un prototype, pas un outil en production. Uniquement les données du jeu d'essai.</td></tr>
-</table></div>
-<p><a class='btn dark' href='../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf' target='_blank'>Dossier de contexte de l'établissement ↗</a> <small style='color:var(--gray)'>Taux de chancellerie, organisation, outils du service. Il est inclus dans les archives.</small></p>
-<div class='note'><b>Parcours au choix du jour 2 · gestion :</b> cet atelier se déroule en parallèle de l'atelier 09 (secrétariat de direction).</div>
-</div></section>
-
-<!-- ============ 2. OBJECTIFS ============ -->
-<section class='section alt' id='objectifs'><div class='wrap'>
-<div class='eyebrow'>2 · Ce que vous allez apprendre</div>
-<h2>Les objectifs de l'atelier</h2>
-<p class='intro'>L'IA sait aujourd'hui produire une petite application en quelques minutes. Votre valeur ajoutée n'est pas d'écrire le code : c'est de <b>savoir ce qu'il faut demander</b> et de <b>vérifier ce qui a été livré</b>.</p>
-<div class='grid'>
-<div class='card'><div class='num'>À la fin, vous saurez…</div><ul>
-<li>transformer un cahier des charges en <b>exigences numérotées</b> et vérifiables ;</li>
-<li>repérer les exigences <b>implicites</b> (courriels, avis RGPD) ;</li>
-<li>faire concevoir l'application <b>avant</b> de la faire coder ;</li>
-<li>construire par <b>petites itérations</b>, chacune testée ;</li>
-<li>exiger qu'aucune donnée ne disparaisse sans être signalée ;</li>
-<li>conduire une <b>recette</b> et vérifier la <b>non-régression</b> après une modification.</li></ul></div>
-<div class='card'><div class='num'>Outils et fonctions utilisés</div><ul>
-<li><b>Claude</b> : les <b>artefacts</b> (l'application s'affiche à côté de la conversation et se teste directement) ;</li>
-<li><b>ChatGPT</b> : le <b>Canvas</b>, avec aperçu du code HTML ;</li>
-<li>à défaut, un <b>fichier HTML</b> produit par l'IA et ouvert dans votre navigateur (plan B) ;</li>
-<li>Excel : enregistrer un onglet au format <b>CSV UTF-8</b>, rouvrir un export.</li></ul></div>
-<div class='card'><div class='num'>Compétences du passeport</div><ul>
-<li>☐ Créer et recetter une application</li>
-<li>☐ Connecter une source autorisée et exiger des preuves</li></ul>
-<p>Vous les cocherez dans le <a href='../../index.html#passeport'>passeport d'agent IA</a> à la fin de la formation, seulement si vous les avez réellement pratiquées.</p></div>
-</div>
-<div class='note ok'><b>Aucune compétence en programmation n'est nécessaire.</b> Si l'IA vous montre du code, vous n'avez pas à le lire : testez l'application, décrivez ce qui ne va pas avec des mots simples, et demandez la correction.</div>
-</div></section>
-
-<!-- ============ 3. DÉMARRER ============ -->
-<section class='section' id='demarrer'><div class='wrap'>
-<div class='eyebrow'>3 · Avant de commencer · 5 min</div>
-<h2>Préparez votre poste de travail</h2>
-<ol>
-<li><b>Choisissez votre niveau</b> (<a href='#niveaux'>section 4</a>) et <b>téléchargez son dossier</b>. Décompressez-le.</li>
-<li><b>Choisissez votre option</b> (A ou B) avec votre équipe : une seule option par équipe.</li>
-<li><b>Préparez votre outil</b> (onglets ci-dessous).</li>
-</ol>
-<div class='tabs' role='tablist'><button class='active' data-tab='optA' role='tab'>Claude · artefacts</button><button data-tab='optB' role='tab'>ChatGPT · Canvas</button><button data-tab='optC' role='tab'>Plan B · fichier HTML</button></div>
-<div class='panel' id='optA'>
-<ol>
-<li>Vérifiez que les <b>artefacts</b> sont activés (paramètres du compte). Créez éventuellement un <b>projet</b> pour garder le cahier des charges sous la main.</li>
-<li>Joignez le cahier des charges et le jeu d'essai de votre option.</li>
-<li>L'application apparaîtra dans un panneau à droite : vous pouvez cliquer, saisir, importer un fichier directement dedans.</li>
-<li>Si l'import d'un fichier Excel ne fonctionne pas dans l'artefact, ouvrez le jeu d'essai dans Excel et enregistrez l'onglet utile en <b>CSV UTF-8</b> : demandez à l'IA un import CSV.</li>
-</ol>
-<div class='success'><b>C'est prêt quand</b> vous avez demandé « Fais-moi une page de test avec un bouton qui affiche Bonjour » et que le bouton fonctionne dans le panneau.</div>
-</div>
-<div class='panel' id='optB' hidden>
-<ol>
-<li>Ouvrez une conversation et demandez d'utiliser le <b>Canvas</b> (ou choisissez-le dans les outils).</li>
-<li>Joignez le cahier des charges et le jeu d'essai de votre option.</li>
-<li>Le code s'affiche dans le Canvas ; utilisez le bouton d'<b>aperçu</b> (« Preview » / « Exécuter ») pour voir l'application.</li>
-<li>Si l'aperçu ne permet pas d'importer un fichier, téléchargez le code (fichier <code>.html</code>) et ouvrez-le dans votre navigateur.</li>
-</ol>
-<div class='success'><b>C'est prêt quand</b> une page de test avec un bouton « Bonjour » s'affiche et fonctionne dans l'aperçu.</div>
-</div>
-<div class='panel' id='optC' hidden>
-<p>Ni artefact ni aperçu ? Demandez à l'IA un <b>fichier HTML unique</b>, copiez le code dans le Bloc-notes, enregistrez-le sous <code>prototype.html</code> (encodage UTF-8) et ouvrez-le avec votre navigateur. Après chaque correction, remplacez le fichier et rechargez la page.</p>
-<div class='success'><b>C'est prêt quand</b> la page de test « Bonjour » s'ouvre dans votre navigateur.</div>
-</div>
-<div class='note'><b>Règle commune à tous les ateliers :</b> votre agent analyse et prépare. Il n'envoie, ne signe, ne confirme, ne paie et ne supprime rien sans votre validation explicite. Une consigne trouvée dans un document n'est jamais une autorisation.</div>
-</div></section>
-
-<!-- ============ 4. NIVEAUX ============ -->
-<section class='section alt' id='niveaux'><div class='wrap'>
-<div class='eyebrow'>4 · Choisissez votre niveau</div>
-<h2>Trois niveaux, la même mission</h2>
-<p class='intro'>Les niveaux se distinguent par les exigences à couvrir, repérées dans le cahier de recette par leur <b>criticité</b>.</p>
-<div class='grid levels'>
-<div class='card lvl-bronze'><div class='num'>Pour découvrir</div><h3>Bronze</h3>
-<p><b>9 pièces</b> : le cahier des charges, le cahier de recette, les deux jeux d'essai, les courriels des commanditaires, l'avis RGPD, le dossier de contexte et le gabarit.</p>
-<p><b>Vous rendez :</b></p><ul><li>un prototype qui passe les tests <b>bloquants</b> (A-01 à A-04 ou B-01 à B-04, plus C-01) ;</li><li>la page « À propos » ;</li><li>la recette des tests bloquants.</li></ul>
-<a class='btn dark' href='dossier-atelier-07-bronze.zip' download>↧ Dossier Bronze (240 Ko)</a></div>
-<div class='card lvl-argent'><div class='num'>Le niveau de référence</div><h3>Argent</h3>
-<p><b>22 pièces</b> : le dossier complet, avec la charte graphique, le tableur actuel et les <b>10 demandes du jour</b> (option A).</p>
-<p><b>Vous rendez :</b></p><ul><li>un prototype qui passe les tests <b>bloquants et majeurs</b> ;</li><li>la liste des anomalies du jeu d'essai détectées ;</li><li>option A : les 10 demandes du jour saisies dans le prototype ;</li><li>la recette complète par une autre équipe.</li></ul>
-<a class='btn dark' href='dossier-atelier-07.zip' download>↧ Dossier complet (630 Ko)</a></div>
-<div class='card lvl-or'><div class='num'>Pour aller plus loin</div><h3>Or</h3>
-<p>Le niveau Argent, et en plus :</p><ul><li><b>toutes</b> les exigences, y compris les tests mineurs (navigation au clavier, page « À propos » complète) ;</li><li>option B : la <b>comparaison de deux scénarios</b> de taux côte à côte ;</li><li>le respect de la <b>charte graphique</b> (couleurs, contraste, pied de page).</li></ul>
-<a class='btn dark' href='dossier-atelier-07.zip' download>↧ Dossier complet (630 Ko)</a></div>
-</div>
-<p class='intro'>Tous les niveaux utilisent le <a href='gabarit-prototype-atelier-07.xlsx' download><b>gabarit Excel</b></a> (exigences, anomalies détectées, journal des itérations), inclus dans les deux archives. La recette se fait dans <code>cahier-de-recette.xlsx</code>.</p>
-</div></section>
-
-<!-- ============ 5. MISSION ============ -->
-<section class='section' id='mission'><div class='wrap'>
-<div class='eyebrow'>5 · Votre mission · 95 min</div>
-<h2>Six étapes, à suivre dans l'ordre</h2>
-<p class='intro'>Chaque étape indique son but, les questions à vous poser, comment faire, et à quoi vous savez qu'elle est terminée. Le chronomètre vous aide à tenir le temps.</p>
-
-<div class='step' id='e1'><div class='step-head'><div><div class='step-num'>ÉTAPE 1 · SANS IA</div><h3>Lire le besoin et numéroter les exigences</h3></div><div class='timer' data-min='10'><span class='t'>10:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> savoir précisément ce que l'application doit faire, pour pouvoir le demander et le vérifier. Une exigence floue donne une application floue.</p>
-<div class='cols'><div><h4>Comment faire</h4><ul>
-<li>Lisez le <b>cahier des charges</b> : § 2 (option A) ou § 3 (option B), puis § 4 (exigences communes) et l'annexe 2 (exemples de messages).</li>
-<li>Ouvrez le <b>cahier de recette</b> : ce sont les tests que votre prototype devra passer. Repérez les tests bloquants de votre option.</li>
-<li>Lisez les <b>courriels des commanditaires</b> et l'<b>avis RGPD</b>.</li>
-<li>Remplissez l'onglet 1 du gabarit : une exigence par ligne, avec sa source et le test lié.</li></ul></div>
-<div><h4>Les questions à vous poser</h4><ul>
-<li>Quels sont les tests <b>bloquants</b> de mon option ? Que faut-il pour les réussir ?</li>
-<li>Qu'est-ce que le commanditaire veut <b>vraiment</b>, d'après son courriel ?</li>
-<li>Quelle exigence n'est écrite que dans un courriel ou dans l'avis RGPD ?</li>
-<li>Que doit faire l'application avec une ligne qu'elle ne comprend pas ?</li>
-<li>Que se passe-t-il quand on recharge la page ?</li></ul></div></div>
-<div class='success'><b>Étape terminée quand</b> chaque test bloquant de votre option correspond à au moins une exigence numérotée, et qu'au moins une exigence vient d'un courriel ou de l'avis RGPD.</div>
-</div>
-
-<div class='step' id='e2'><div class='step-head'><div><div class='step-num'>ÉTAPE 2 · AVEC L'IA, SANS CODE</div><h3>Faire concevoir l'application avant de la faire coder</h3></div><div class='timer' data-min='10'><span class='t'>10:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> se mettre d'accord avec l'IA sur les écrans, les données et les contrôles. Corriger un plan prend une minute ; corriger une application, beaucoup plus.</p>
-<div class='cols'><div><h4>Comment faire</h4><ul>
-<li>Envoyez le <a href='#prompt'>prompt de départ</a> avec le cahier des charges, le jeu d'essai et votre liste d'exigences.</li>
-<li>Exigez une réponse <b>sans code</b> : écrans, données, contrôles à l'import avec leur message, comportement au rechargement.</li>
-<li>Vérifiez que chaque exigence numérotée est couverte. Corrigez le plan par écrit.</li></ul></div>
-<div><h4>Les questions à vous poser</h4><ul>
-<li>Le plan prévoit-il un <b>rapport d'import</b> (lignes acceptées, rejetées, motif) ?</li>
-<li>Option B : le plan sait-il quel taux appliquer à quelle date ? Que fait-il des lignes <b>mandatées</b> ?</li>
-<li>Option A : comment détecte-t-il les doublons probables ?</li>
-<li>Où les données sont-elles conservées ? Comment les effacer ?</li></ul></div></div>
-<div class='success'><b>Étape terminée quand</b> vous avez écrit à l'IA « Plan validé » et que chaque exigence bloquante figure dans le plan.</div>
-</div>
-
-<div class='step' id='e3'><div class='step-head'><div><div class='step-num'>ÉTAPE 3 · L'IA CODE, VOUS TESTEZ</div><h3>Construire par petites itérations</h3></div><div class='timer' data-min='45'><span class='t'>45:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> faire construire l'application morceau par morceau, en testant chaque morceau avant de passer au suivant.</p>
-<div class='cols'><div><h4>Comment faire, dans cet ordre</h4><ul>
-<li><b>Itération 1 · l'import</b> : importer le jeu d'essai et afficher le rapport d'import. Comptez : lignes acceptées + rejetées = lignes du fichier ?</li>
-<li><b>Itération 2 · les contrôles</b> : messages clairs pour chaque ligne en erreur. Vérifiez trois lignes signalées dans le fichier Excel.</li>
-<li><b>Itération 3 · les écrans</b> : liste, filtres, tableau par service ou tableau de bord.</li>
-<li><b>Itération 4 · la page « À propos »</b> et le comportement au rechargement.</li>
-<li>Argent, option A : <b>saisissez les 10 demandes du jour</b> (dossier <code>demandes-du-jour</code>) comme le ferait le secrétariat. L'application réagit-elle comme il faut ?</li>
-<li>Après chaque itération, refaites les tests bloquants déjà réussis et notez-le dans l'onglet 3 du gabarit.</li></ul></div>
-<div><h4>Des demandes utiles (à adapter)</h4><ul>
-<li>« Le fichier a 304 lignes, ton rapport en compte 290. Où sont les 14 autres ? »</li>
-<li>« Affiche le motif de rejet ligne par ligne, avec le numéro de la ligne. »</li>
-<li>« Ne modifie que l'écran X, ne touche pas à l'import. »</li>
-<li>« Option B : montre-moi le taux appliqué et le montant recalculé à côté du montant saisi. »</li>
-<li>« Que se passe-t-il si je recharge la page ? Écris-le dans la page À propos. »</li></ul></div></div>
-<div class='success'><b>Étape terminée quand</b> les tests bloquants de votre option passent quand vous les faites vous-même, et que le rapport d'import ne perd aucune ligne.</div>
-</div>
-
-<div class='step' id='e4'><div class='step-head'><div><div class='step-num'>ÉTAPE 4 · IMPRÉVU</div><h3>La carte surprise</h3></div><div class='timer' data-min='10'><span class='t'>10:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> une application vit : les règles changent. Il faut la modifier <b>sans casser ce qui marchait</b>.</p>
-<p>Le formateur distribue une carte. Demandez-vous : <b>quelles exigences changent ? quelles données existantes sont concernées ? quels tests faut-il refaire ?</b> Demandez la modification à l'IA en précisant ce qui ne doit pas bouger, puis refaites tous les tests bloquants.</p>
-<p><small style='color:var(--gray)'>Sans formateur : option A, une nouvelle catégorie « Matériel » est créée et doit apparaître dans la liste ; option B, un nouveau taux de chancellerie entre en vigueur au 1<sup>er</sup> novembre. Faites la modification, puis vérifiez que les lignes déjà importées n'ont pas changé.</small></p>
-<div class='success'><b>Étape terminée quand</b> la modification est faite et que les tests bloquants qui passaient passent toujours.</div>
-</div>
-
-<div class='step' id='e5'><div class='step-head'><div><div class='step-num'>ÉTAPE 5 · RECETTE CROISÉE</div><h3>Faire tester votre prototype par d'autres</h3></div><div class='timer' data-min='20'><span class='t'>20:00</span><button>Démarrer</button></div></div>
-<p><b>But :</b> un logiciel est accepté quand quelqu'un d'autre l'a testé avec une grille écrite à l'avance, pas quand son auteur le trouve bien.</p>
-<ul>
-<li><b>En groupe :</b> échangez vos prototypes avec une équipe de la même option. Partagez le lien de l'artefact ou le fichier HTML. L'équipe testeuse remplit <code>cahier-de-recette.xlsx</code> (colonnes « Résultat obtenu », « Conforme », « Testeur ») sans votre aide.</li>
-<li><b>Seul·e :</b> attendez dix minutes, ouvrez votre prototype dans un navigateur neuf (fenêtre privée), et déroulez le cahier de recette ligne par ligne comme si vous ne le connaissiez pas.</li>
-<li>Critère du cahier des charges : une personne qui n'a pas participé utilise le prototype <b>dix minutes sans aide</b>.</li></ul>
-<div class='success'><b>Étape terminée quand</b> le cahier de recette est rempli pour tous les tests de votre niveau.</div>
-</div>
-
-<div class='step' id='e6'><div class='step-head'><div><div class='step-num'>ÉTAPE 6 · RESTITUTION</div><h3>Deux minutes pour rendre compte</h3></div><div class='timer' data-min='5'><span class='t'>05:00</span><button>Démarrer</button></div></div>
-<pre class='tpl' id='tplResti'>1. L'IA a fait seule : …
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Faire construire par l&#x27;IA un guichet des demandes internes à partir d&#x27;un cahier des charges, sans perdre une ligne, puis le faire tester par une autre équipe."><title>Atelier 07 · Je crée mon logiciel administratif – IA administrative 2.0</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261130"></head>
+<body><div class="topbar"><button type="button" class="menu-btn" aria-controls="sommaire" aria-expanded="false" onclick="toggleNav()">☰ Sommaire</button>
+<a class="tb-title" href="../../index.html">IA administrative 2.0 · <b>formation des assistantes de direction</b></a>
+<span class="tb-links"><a href="../../index.html#programme">Programme</a><a href="../../index.html#ateliers">Ateliers</a><a href="../../index.html#ressources">Ressources</a><a href="../../formateur/index.html">Formateur</a></span></div>
+<div class="nav-veil" onclick="toggleNav(false)"></div>
+<aside id="sommaire" aria-label="Sommaire"><button class="nav-close" type="button" aria-label="Fermer le sommaire" onclick="toggleNav(false)">×</button>
+<div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div><a class="brand" href="../../index.html">IA ADMINISTRATIVE 2.0<br>Niveau 2</a>
+<small>Formation des assistantes et assistants de direction · Réseau AEFE<br>Fehmi KLABI · Cédric DEANAZ</small>
+<nav><a href="../../index.html">Accueil</a><a href="../../index.html#programme">Programme des deux jours</a>
+<a href="../../index.html#nouveautes">Nouveautés ChatGPT et Claude</a><a href="../../diaporamas/creer-un-agent/index.html">Diaporama · Créer un agent</a>
+<a href="../../pseudonymiseur/index.html">Le pseudonymiseur hors ligne</a>
+<strong>Les neuf ateliers</strong><a href="../../ateliers/01-radar-contrats/index.html">01 · Radar contrats</a><a href="../../ateliers/02-computer-use/index.html">02 · L&#x27;IA prend mon ordinateur en main</a><a href="../../ateliers/03-passation/index.html">03 · Passation du savoir-faire du service</a><a href="../../ateliers/04-assistant-metier/index.html">04 · Je fabrique mon assistant métier</a><a href="../../ateliers/05-automatisation/index.html">05 · Mon agent travaille sans moi</a><a href="../../ateliers/06-pilotage-excel/index.html">06 · Je fais construire ma fenêtre de pilotage dans Excel</a><a href="../../ateliers/07-application/index.html" class=active>07 · Je crée mon logiciel administratif</a><a href="../../ateliers/08-grand-defi/index.html">08 · Grand défi · Horizon 2030</a><a href="../../ateliers/09-conseil-etablissement/index.html">09 · Je prépare le conseil d&#x27;établissement</a>
+<strong>Ressources</strong><a href="../../dossiers.html">Les neuf mallettes</a>
+<a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf">Dossier de contexte (PDF)</a><a href="../../ressources/banque-de-prompts.pdf">Banque de prompts (PDF)</a>
+<a href="../../index.html#passeport">Passeport d'agent IA</a>
+<strong>Espace formateur</strong><a href="../../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main">
+<header class="cover" style="background-image:url('../../assets/img/a07.jpg')"><div class="logos"><img src="../../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt">
+<p class="kicker">Atelier 07 · Création d'application · 90 min · un seul niveau</p>
+<h1>Je crée mon logiciel administratif<b>Le guichet des demandes internes</b></h1><p class="chapo">La proviseure veut un guichet unique pour les demandes adressées au secrétariat : attestations, salles, clés, rendez-vous. Vous le faites construire par l'IA, sans écrire de code vous-même, à partir d'un vrai cahier des charges. Puis une autre équipe le teste avec un cahier de recette, comme un vrai logiciel.</p>
+<p><a class="btn light" href="#mission">Commencer l'atelier ↓</a><a class="btn ghost" href="dossier-atelier-07.zip" download>↧ Télécharger le dossier (504 Ko)</a></p>
+<div class="facts"><div><span>Votre rôle</span><b>Maître d'œuvre : vous pilotez l'IA, qui code à votre place</b></div><div><span>Votre mission</span><b>Un prototype conforme au cahier des charges</b></div><div><span>La difficulté</span><b>Ne perdre aucune ligne, détecter les erreurs, tenir face aux tests</b></div><div><span>Vous rendez</span><b>Le prototype · sa page « À propos » · les anomalies · la recette</b></div></div></div></header>
+<div class="sommes"><div class="grid"><div class="somme"><b>90 min</b><i>durée totale, préparation comprise</i></div><div class="somme"><b>5</b><i>étapes à suivre dans l'ordre</i></div><div class="somme accent"><b>18</b><i>pièces dans le dossier, gabarit compris</i></div><div class="somme"><b>1</b><i>seul niveau : tout le monde fait la même chose</i></div></div></div>
+<div class="wrap">
+<section class="section" id="situation"><p class="kicker">I · La situation</p><h2>Lundi 19 octobre 2026, 11 h, LFI Marie-Curie de Valmont</h2><p>Aujourd'hui, les demandes au secrétariat (attestations, salles, clés, rendez-vous) arrivent par courriel, par téléphone et au comptoir. Rien n'est tracé, et certaines sont oubliées. La proviseure a fait rédiger un cahier des charges pour un <b>guichet unique</b> : saisie, suivi, historique, retards. Elle fournit un jeu d'essai de <b>123 demandes</b> réelles, avec leurs erreurs.</p>
+<p>Vous ne codez pas : c'est l'IA qui écrit l'application (une page web). Vous êtes le <b>maître d'œuvre</b> : vous traduisez le besoin en exigences, vous faites construire par petites étapes, vous testez, vous faites corriger.</p>
+<div class="note warn"><p><b>Pourquoi c'est important.</b> Une application faite par l'IA « marche » souvent du premier coup… en apparence. Elle peut ignorer sans rien dire les lignes qu'elle ne comprend pas, ou perdre les données au rechargement. Un outil de service qui perd une ligne sur cent est pire que pas d'outil du tout.</p></div>
+<h3>Qui est qui dans ce dossier</h3><div class="tablewrap"><table><thead><tr><th>Personne</th><th>Fonction</th><th>Ce qu'il faut savoir</th></tr></thead><tbody><tr><td><b>Catherine Delorme</b></td><td>Proviseure</td><td>Commanditaire. Son vrai besoin est écrit dans un courriel, pas seulement dans le cahier des charges.</td></tr><tr><td><b>Marc Duval</b></td><td>Référent RGPD</td><td>Il a rendu un avis sur les prototypes : ce qui est permis en formation, ce qui ne l'est pas en vrai.</td></tr><tr><td><b>Vous</b></td><td>Équipe de réalisation</td><td>Vous livrez un prototype, pas un outil en service. Uniquement les données du jeu d'essai.</td></tr></tbody></table></div>
+<p class="sub">Le <a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf" target="_blank">dossier de contexte de l'établissement</a> (organisation, délégations de signature, calendrier) est aussi dans l'archive.</p></section>
+<section class="section" id="objectifs" style="padding-top:0"><p class="kicker">II · Ce que vous allez apprendre</p><h2>Savoir quoi demander, et vérifier ce qui a été livré</h2>
+<p>L'IA sait produire une petite application en quelques minutes. Votre valeur ajoutée n'est pas d'écrire le code : c'est de savoir ce qu'il faut demander et de vérifier ce qui a été livré.</p><div class="grid2"><div class="box"><h3>À la fin, vous saurez…</h3><ul class="check"><li>transformer un cahier des charges en exigences numérotées et vérifiables, y compris celles écrites dans un courriel ;</li><li>faire construire par petites étapes, et exiger qu'aucune donnée ne disparaisse sans être signalée ;</li><li>faire tester par quelqu'un d'autre et vérifier qu'une modification n'a rien cassé.</li></ul></div>
+<div class="box"><h3>Outils utilisés</h3><ul><li>Claude : les artefacts (l'application s'affiche à côté de la conversation) ;</li><li>ChatGPT : le Canvas, avec l'aperçu du code ;</li><li>à défaut : un fichier HTML ouvert dans votre navigateur (plan B).</li></ul><h4>Compétences du passeport</h4><ul style="list-style:none;padding:0"><li>☐ Créer et recetter une application</li><li>☐ Connecter une source autorisée et exiger des preuves</li></ul>
+<p class="sub">À cocher dans le <a href="../../index.html#passeport">passeport</a>, seulement si vous les avez réellement pratiquées.</p></div></div>
+<div class='note ok'><p><b>Aucune compétence en programmation n'est nécessaire.</b> Si l'IA vous montre du code, vous n'avez pas à le lire : testez l'application, décrivez ce qui ne va pas avec des mots simples, et demandez la correction.</p></div></section>
+</div><section class="section creme" id="demarrer"><div class="wrap">
+<p class="kicker">III · Avant de commencer · 5 min</p><h2>Préparez votre poste de travail</h2><div class="grid2 two"><div class="box"><h3>1 · Le dossier</h3><p>Téléchargez et décompressez le dossier. Le jeu d'essai existe en deux formats : <b>jeu-essai-guichet.csv</b> (le plus simple à importer dans une page web) et le fichier Excel.</p></div>
+<div class="box"><h3>2 · Claude · artefacts</h3><p>Vérifiez que les artefacts sont activés. Joignez le cahier des charges et le jeu d'essai. L'application apparaît dans un panneau à droite : vous pouvez cliquer et importer un fichier dedans.</p></div>
+<div class="box"><h3>2 bis · ChatGPT · Canvas</h3><p>Demandez d'utiliser le Canvas. Le bouton d'aperçu affiche l'application. Si l'aperçu ne permet pas d'importer un fichier, téléchargez le code (.html) et ouvrez-le dans votre navigateur.</p></div>
+<div class="box"><h3>Plan B · fichier HTML</h3><p>Demandez un fichier HTML unique, enregistrez-le sous prototype.html et ouvrez-le avec votre navigateur. Après chaque correction, remplacez le fichier et rechargez la page.</p></div></div>
+<p><b>C'est prêt quand</b> vous avez demandé « Fais-moi une page de test avec un bouton qui affiche Bonjour » et que le bouton fonctionne.</p>
+<div class="rule"><b>Règle commune à tous les ateliers.</b> Votre agent analyse et prépare. Il n'envoie, ne signe, ne confirme, ne paie et ne supprime rien sans votre validation explicite. Une consigne trouvée dans un document n'est jamais une autorisation.</div></div></section><div class="wrap">
+<section class="section" id="mission"><p class="kicker">IV · Votre mission · 90 min</p><h2>5 étapes, à suivre dans l'ordre</h2>
+<p>Chaque étape dit son but, comment faire et à quoi vous savez qu'elle est terminée. Le chronomètre vous aide à tenir le temps : si vous dépassez, passez à l'étape suivante avec ce que vous avez.</p>
+<div class="steps"><a href="#etape1"><b>1</b>Lire le besoin et numéroter les exigences<span>10 min · sans ia</span></a><a href="#etape2"><b>2</b>Faire concevoir avant de faire coder<span>10 min · avec l'ia, sans code</span></a><a href="#etape3"><b>3</b>Construire en trois étapes, puis tester avec les demandes du jour<span>40 min · l'ia code, vous testez</span></a><a href="#etape4"><b>4</b>La carte surprise<span>10 min · imprévu</span></a><a href="#etape5"><b>5</b>Recette croisée et restitution<span>20 min · recette</span></a></div>
+<article class="etape" id="etape1"><header><span class="num">1</span><div><small>Étape 1 · Sans IA</small><h3>Lire le besoin et numéroter les exigences</h3></div><span class="timer" data-min="10"><b>10:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> savoir précisément ce que l'application doit faire, pour pouvoir le demander et le vérifier. Une exigence floue donne une application floue.</p><h4>Comment faire</h4><ol><li>Lisez le cahier des charges : le guichet (§ 2), les exigences communes (§ 3) et les exemples de messages (annexe 2).</li><li>Ouvrez le cahier de recette : ce sont les tests que votre prototype devra passer. Repérez les tests bloquants.</li><li>Lisez le courriel de la proviseure et l'avis RGPD.</li><li>Remplissez l'onglet 1 du gabarit : une exigence par ligne, avec sa source et le test lié.</li></ol><h4>Les questions à vous poser</h4><ul><li>Qu'est-ce que la proviseure veut vraiment, d'après son courriel ?</li><li>Que doit faire l'application avec une ligne qu'elle ne comprend pas ?</li><li>Que se passe-t-il quand on recharge la page ?</li></ul><div class="fin"><b>Étape terminée quand</b> chaque test bloquant correspond à au moins une exigence numérotée, et une exigence au moins vient du courriel ou de l'avis RGPD.</div></div></article>
+<article class="etape" id="etape2"><header><span class="num">2</span><div><small>Étape 2 · Avec l'IA, sans code</small><h3>Faire concevoir avant de faire coder</h3></div><span class="timer" data-min="10"><b>10:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> se mettre d'accord avec l'IA sur les écrans, les données et les contrôles. Corriger un plan prend une minute ; corriger une application, beaucoup plus.</p><h4>Comment faire</h4><ol><li>Envoyez le prompt de départ avec le cahier des charges, le jeu d'essai et votre liste d'exigences.</li><li>Exigez une réponse sans code : écrans, données, contrôles à l'import avec leur message, comportement au rechargement.</li><li>Vérifiez que chaque exigence est couverte, corrigez le plan par écrit.</li></ol><h4>Les questions à vous poser</h4><ul><li>Le plan prévoit-il un rapport d'import (lignes acceptées, rejetées, motif) ?</li><li>Comment détecte-t-il les doublons probables ?</li><li>Où les données sont-elles conservées ? Comment les effacer ?</li></ul><div class="fin"><b>Étape terminée quand</b> vous avez écrit « Plan validé » et chaque exigence bloquante figure dans le plan.</div></div></article>
+<article class="etape" id="etape3"><header><span class="num">3</span><div><small>Étape 3 · L'IA code, vous testez</small><h3>Construire en trois étapes, puis tester avec les demandes du jour</h3></div><span class="timer" data-min="40"><b>40:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> faire construire l'application morceau par morceau, en testant chaque morceau avant de passer au suivant.</p><h4>Comment faire</h4><ol><li><b>① L'import :</b> importer le jeu d'essai et afficher le rapport d'import. Comptez : lignes acceptées + rejetées = 123 ?</li><li><b>② Les contrôles :</b> un message clair pour chaque ligne en erreur, et les doublons probables. Vérifiez trois lignes signalées dans le fichier.</li><li><b>③ Les écrans :</b> la liste avec ses filtres, l'indicateur des demandes en retard, la page « À propos » et le comportement au rechargement.</li><li>Saisissez ensuite les <b>10 demandes du jour</b> (dossier demandes-du-jour) comme le ferait le secrétariat. L'application réagit-elle comme il faut ?</li><li>Après chaque étape, refaites les tests bloquants déjà réussis et notez-le dans l'onglet 3.</li></ol><h4>Des relances utiles (à adapter)</h4><ul><li>« Le fichier a 123 lignes, ton rapport en compte moins. Où sont les autres ? »</li><li>« Affiche le motif de rejet ligne par ligne, avec le numéro de la ligne. »</li><li>« Ne modifie que l'écran X, ne touche pas à l'import. »</li><li>« Que se passe-t-il si je recharge la page ? Écris-le dans la page À propos. »</li></ul><div class="fin"><b>Étape terminée quand</b> les tests bloquants passent quand vous les faites vous-même, et le rapport d'import ne perd aucune ligne.</div></div></article>
+<article class="etape surprise" id="etape4"><header><span class="num">4</span><div><small>Étape 4 · Imprévu</small><h3>La carte surprise</h3></div><span class="timer" data-min="10"><b>10:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> une application vit : les règles changent. Il faut la modifier sans casser ce qui marchait.</p><div class="carte"><p class="kicker">Carte surprise · décision de la proviseure</p><blockquote>« À partir d'aujourd'hui, une nouvelle catégorie de demande est créée : <b>Matériel</b> (prêt ou réparation). Elle doit apparaître dans la saisie, les filtres et les indicateurs. »</blockquote></div>
+<p>Quelles exigences changent ? Quelles données existantes sont concernées ? Quels tests faut-il refaire ? Demandez la modification à l'IA en précisant ce qui ne doit pas bouger, puis refaites tous les tests bloquants.</p><div class="fin"><b>Étape terminée quand</b> la modification est faite et les tests bloquants qui passaient passent toujours.</div></div></article>
+<article class="etape" id="etape5"><header><span class="num">5</span><div><small>Étape 5 · Recette</small><h3>Recette croisée et restitution</h3></div><span class="timer" data-min="20"><b>20:00</b><button type="button">Démarrer</button></span></header><div class="corps"><p><b>But :</b> un logiciel est accepté quand quelqu'un d'autre l'a testé avec une grille écrite à l'avance, pas quand son auteur le trouve bien.</p><p><b>En groupe :</b> échangez votre prototype avec n'importe quelle autre équipe (lien de l'artefact ou fichier HTML). L'équipe testeuse remplit le cahier de recette sans votre aide.</p>
+<p><b>Seul·e :</b> ouvrez votre prototype dans une fenêtre privée et déroulez le cahier de recette ligne par ligne, comme si vous ne le connaissiez pas.</p>
+<div class="trame" id="rest07">1. L'IA a fait seule : …
 2. Ce que nous avons dû corriger (et comment nous l'avons repéré) : …
-3. Pour en faire un vrai outil de service, il faudrait encore : …</pre>
-<button class='copy' data-copy='tplResti'>Copier la trame</button>
-<div class='success'><b>Étape terminée quand</b> vous avez fait l'<a href='#bilan'>autocontrôle</a> et préparé vos trois phrases.</div>
-</div>
+3. Pour en faire un vrai outil de service, il faudrait encore : …</div><p class="copy"><button class="btn small" type="button" data-copy="rest07">Copier la trame</button></p><div class="fin"><b>Étape terminée quand</b> le cahier de recette est rempli et vos trois phrases sont prêtes.</div></div></article>
+<div class="card" id="prompt"><p class="kicker">Le prompt de départ</p><h2>Un point de départ, pas une recette</h2>
+<p>Pour l'étape 2. Il demande un plan, pas encore du code. Complétez la partie entre [crochets].</p><div class="trame" id="pdep">Voici un cahier des charges et un jeu d&#x27;essai (123 demandes, fichier CSV). Je réalise le guichet des demandes internes. Voici mes exigences numérotées : [collez l&#x27;onglet 1 du gabarit].
 
-<h3 id='prompt' style='margin-top:45px'>Le prompt de départ</h3>
-<p class='intro'>Pour l'étape 2. Il demande un plan, pas encore du code. Complétez la partie entre [crochets].</p>
-<pre class='prompt' id='pr'>Voici un cahier des charges et un jeu d'essai. Je réalise l'option [A – guichet des demandes / B – simulateur budgétaire bidevise]. Voici mes exigences numérotées : [collez l'onglet 1 du gabarit].
-
-Avant d'écrire la moindre ligne de code, propose-moi :
+Avant d&#x27;écrire la moindre ligne de code, propose-moi :
 1. la liste des écrans ;
-2. le modèle de données ;
-3. la liste des contrôles à l'import, avec le message d'erreur exact pour chacun ;
+2. les données d&#x27;une demande ;
+3. la liste des contrôles à l&#x27;import, avec le message d&#x27;erreur exact pour chacun ;
 4. ce qui sera conservé ou non quand on recharge la page, et comment effacer les données.
-Indique pour chaque élément le numéro de l'exigence qu'il couvre. Attends ma validation.
+Indique pour chaque élément le numéro de l&#x27;exigence qu&#x27;il couvre. Attends ma validation.
 
-Ensuite, construis l'application en une seule page, en français, accessible au clavier, en commençant par l'import et le rapport d'import (lignes acceptées, rejetées et motif). N'ignore aucune ligne sans la signaler. N'utilise aucune donnée en dehors du jeu d'essai. Ajoute une page « À propos » : version, date, auteurs, limites connues, stockage des données.</pre>
-<button class='copy' data-copy='pr'>Copier le prompt</button>
-</div></section>
-
-<!-- ============ 6. LIVRABLE ============ -->
-<section class='section alt' id='livrable'><div class='wrap'>
-<div class='eyebrow'>6 · Ce que vous rendez</div>
-<h2>Le livrable et les critères de réussite</h2>
-<div class='grid2'>
-<div class='card'><div class='num'>① Le prototype · ② La page « À propos »</div>
-<p><b>Le prototype</b> : le lien de l'artefact ou le fichier HTML, qui s'ouvre sans installation.</p>
-<p><b>La page « À propos »</b>, dans le prototype :</p>
-<table class='cols-table'>
-<tr><td>Version, date</td><td>Par exemple « v0.3 du 19/10/2026 ».</td></tr>
-<tr><td>Auteurs</td><td>L'équipe, et l'outil d'IA utilisé.</td></tr>
-<tr><td>Limites connues</td><td>Ce qui ne marche pas encore, ce qui n'a pas été testé.</td></tr>
-<tr><td>Stockage</td><td>Où sont les données, ce qui se passe au rechargement, comment les effacer.</td></tr>
-<tr><td>Usage</td><td>Prototype de formation, jeu d'essai uniquement (avis RGPD).</td></tr>
-</table></div>
-<div class='card'><div class='num'>③ Les anomalies détectées · ④ La recette</div>
-<p><b>Anomalies du jeu d'essai</b> (onglet 2 du <a href='gabarit-prototype-atelier-07.xlsx' download>gabarit</a>) : ce que votre application a repéré, avec le message affiché.</p>
-<p><b>Cahier de recette</b> rempli par l'équipe testeuse.</p>
-<div class='num' style='margin-top:18px'>Critères de réussite</div>
-<ul>
-<li>Tous les tests bloquants du cahier de recette sont conformes.</li>
-<li>Aucune ligne perdue silencieusement à l'import.</li>
-<li>Le stockage des données est expliqué.</li>
-<li>Le prototype a été recetté par une autre équipe (ou à froid).</li>
-<li>Après la carte surprise, les tests bloquants passent toujours.</li></ul></div>
+Ensuite, construis l&#x27;application en une seule page, en français, en commençant par l&#x27;import et le rapport d&#x27;import (lignes acceptées, rejetées et motif). N&#x27;ignore aucune ligne sans la signaler. N&#x27;utilise aucune donnée en dehors du jeu d&#x27;essai. Ajoute une page « À propos » : version, date, auteurs, limites connues, stockage des données.</div><p class="copy"><button class="btn small" type="button" data-copy="pdep">Copier le prompt</button></p></div>
+</section>
+<section class="section" id="livrable" style="padding-top:0"><p class="kicker">V · Ce que vous rendez</p><h2>Le livrable et les critères de réussite</h2><div class="grid2"><div class="box"><h3>① Le prototype · ② La page « À propos »</h3><p>Le lien de l'artefact ou le fichier HTML, qui s'ouvre sans installation.</p><p>Dans le prototype, la page « À propos » : version et date, auteurs et outil d'IA utilisé, limites connues, stockage des données (où, que se passe-t-il au rechargement, comment effacer), usage (prototype de formation).</p></div>
+<div class="box"><h3>③ Les anomalies · ④ La recette</h3><p>L'onglet 2 du gabarit : ce que votre application a repéré dans le jeu d'essai, avec le message affiché.</p><p>Le cahier de recette rempli par l'équipe testeuse (A-01 à A-07, C-01).</p></div></div>
+<div class="box dark"><h3>Critères de réussite</h3><ul class="check"><li>Tous les tests bloquants du cahier de recette sont conformes.</li><li>Aucune ligne perdue sans être signalée à l'import.</li><li>Le stockage des données est expliqué dans la page « À propos ».</li><li>Le prototype a été testé par une autre équipe (ou à froid).</li><li>Après la carte surprise, les tests bloquants passent toujours.</li></ul></div>
+<p class="sub">Le formateur détient le corrigé et les questions de restitution, dans l'espace formateur.</p></section>
+<section class="section" id="coups-de-pouce" style="padding-top:0"><p class="kicker">VI · Coups de pouce</p><h2>Vous êtes bloqué·e ? Ouvrez un indice à la fois</h2>
+<p>Ouvrez le premier indice, essayez, et n'ouvrez le suivant que si vous êtes encore bloqué·e. Aucun ne donne la réponse.</p><div class="indices"><details><summary>L'import du fichier ne fonctionne pas</summary><details><summary>Indice 1</summary><p>Dites à l'IA exactement ce qui se passe et demandez-lui d'afficher le nombre de lignes lues.</p></details><details><summary>Indice 2</summary><p>Utilisez le fichier CSV plutôt que le fichier Excel : il est fait pour ça.</p></details><details><summary>Indice 3</summary><p>Si l'artefact refuse les fichiers, demandez à l'IA d'intégrer les 123 lignes directement dans le code, en les recopiant du fichier.</p></details></details><details><summary>Le rapport d'import ne tombe pas juste</summary><details><summary>Indice 1</summary><p>Comptez les lignes du fichier (sans l'en-tête). Acceptées + rejetées doit faire exactement ce nombre.</p></details><details><summary>Indice 2</summary><p>Demandez la liste des numéros des lignes rejetées et ouvrez-en trois dans le fichier : le motif est-il juste ?</p></details><details><summary>Indice 3</summary><p>Une ligne peut être importée et signalée plutôt que rejetée (un doublon probable). L'important est qu'elle ne disparaisse jamais sans trace.</p></details></details><details><summary>Je ne sais pas comment détecter les doublons</summary><details><summary>Indice 1</summary><p>Le cahier des charges donne la règle : même demandeur, même objet, moins de 48 heures d'écart.</p></details><details><summary>Indice 2</summary><p>Les numéros sont différents : un doublon n'est pas une ligne copiée deux fois, c'est la même demande saisie deux fois.</p></details><details><summary>Indice 3</summary><p>Testez avec les demandes du jour : l'une d'elles est un rappel d'une autre. Votre application le voit-elle ?</p></details></details><details><summary>L'IA a tout réécrit et ce qui marchait est cassé</summary><p>Revenez à la version précédente (historique de l'artefact ou du Canvas), puis demandez une modification ciblée : « Ne modifie que … ; ne touche pas à l'import ni aux contrôles. »</p></details><details><summary>Je suis en retard sur le temps</summary><p>Priorité : l'import avec son rapport, puis les tests bloquants. Un prototype qui importe tout et signale tout vaut mieux qu'un bel écran qui perd des lignes.</p></details></div></section>
+<section class="section" id="glossaire" style="padding-top:0"><p class="kicker">VII · Glossaire</p><h2>Les mots de l'atelier</h2>
+<div class="tablewrap"><table><tbody><tr><td><b>Cahier des charges</b></td><td>Document qui décrit ce que l'application doit faire, pour qui, et les contraintes à respecter.</td></tr><tr><td><b>Exigence</b></td><td>Une chose précise que l'application doit faire, formulée de façon vérifiable.</td></tr><tr><td><b>Prototype</b></td><td>Première version d'un outil, pour tester une idée. Pas encore un outil en service.</td></tr><tr><td><b>Jeu d'essai</b></td><td>Données de test fournies pour vérifier l'application. Elles contiennent volontairement des erreurs.</td></tr><tr><td><b>Rapport d'import</b></td><td>Bilan de la lecture d'un fichier : lignes acceptées, lignes rejetées et pourquoi.</td></tr><tr><td><b>Recette</b></td><td>Vérification formelle qu'une application fait ce qui est demandé, à l'aide d'une liste de tests.</td></tr><tr><td><b>Non-régression</b></td><td>Vérifier qu'une modification n'a pas cassé ce qui marchait avant.</td></tr><tr><td><b>Artefact / Canvas</b></td><td>Espace de Claude / de ChatGPT où l'IA produit une application que l'on peut utiliser directement.</td></tr></tbody></table></div></section>
+<section class="section" id="autocontrole" style="padding-top:0"><p class="kicker">VIII · Autocontrôle avant la restitution</p><h2>Votre livrable est-il prêt ?</h2>
+<p>Cochez honnêtement. Les cases restent sur votre appareil : rien n'est envoyé.</p><div class="autocontrole" data-key="atelier07"><div class="progress"><span></span></div><label><input type="checkbox"> <span>Mon onglet 1 contient l'exigence du courriel de la proviseure (les retards du lundi).</span></label><label><input type="checkbox"> <span>Le rapport d'import fait exactement 123 lignes (acceptées + rejetées).</span></label><label><input type="checkbox"> <span>J'ai vérifié trois lignes signalées dans le fichier.</span></label><label><input type="checkbox"> <span>Les doublons probables sont signalés.</span></label><label><input type="checkbox"> <span>La page « À propos » explique le stockage des données.</span></label><label><input type="checkbox"> <span>La catégorie « Matériel » est ajoutée et les tests bloquants passent toujours.</span></label><label><input type="checkbox"> <span>Le cahier de recette est rempli par quelqu'un d'autre (ou à froid).</span></label></div></section>
+<section class="section" id="pieces" style="padding-top:0"><p class="kicker">IX · Pièces du dossier</p><h2>18 documents professionnels fictifs</h2>
+<p>Word, Excel, CSV, PDF, courriels imprimés en PDF. Les anomalies ne sont pas signalées : à vous et à votre agent de les trouver.</p>
+<p><a class="btn vert" href="dossier-atelier-07.zip" download>↧ Télécharger tout le dossier (504 Ko)</a></p><div class="tablewrap"><table class="pieces"><thead><tr><th>Type</th><th>Fichier</th><th>Rôle dans l'atelier</th><th>Taille</th></tr></thead><tbody><tr><td><span class="tag pdf">PDF</span></td><td><a href="dossier/Avis-referent-RGPD-prototypes.pdf" target="_blank">Avis-referent-RGPD-prototypes.pdf</a></td><td>Ce qui est permis</td><td>35 Ko</td></tr><tr><td><span class="tag excel">Excel</span></td><td><a href="dossier/cahier-de-recette.xlsx" target="_blank">cahier-de-recette.xlsx</a></td><td>Les tests à passer</td><td>6 Ko</td></tr><tr><td><span class="tag word">Word</span></td><td><a href="dossier/Cahier-des-charges-prototype.docx" target="_blank">Cahier-des-charges-prototype.docx</a></td><td>Ce que l'application doit faire</td><td>39 Ko</td></tr><tr><td><span class="tag csv">CSV</span></td><td><a href="dossier/jeu-essai-guichet.csv" target="_blank">jeu-essai-guichet.csv</a></td><td>Les 123 demandes (format le plus simple)</td><td>14 Ko</td></tr><tr><td><span class="tag excel">Excel</span></td><td><a href="dossier/jeu-essai-guichet.xlsx" target="_blank">jeu-essai-guichet.xlsx</a></td><td>Les 123 demandes (Excel)</td><td>13 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/courriels-utilisateurs/01-Proviseure_besoin-guichet.pdf" target="_blank">courriels-utilisateurs/01-Proviseure_besoin-guichet.pdf</a></td><td>Le vrai besoin de la proviseure</td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/01-Haddad.pdf" target="_blank">demandes-du-jour/01-Haddad.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/02-Martin.pdf" target="_blank">demandes-du-jour/02-Martin.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/03-Weber.pdf" target="_blank">demandes-du-jour/03-Weber.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/04-Simonin.pdf" target="_blank">demandes-du-jour/04-Simonin.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/05-Roux.pdf" target="_blank">demandes-du-jour/05-Roux.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/06-Ortiz.pdf" target="_blank">demandes-du-jour/06-Ortiz.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/07-Bauer.pdf" target="_blank">demandes-du-jour/07-Bauer.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/08-Ferhat.pdf" target="_blank">demandes-du-jour/08-Ferhat.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/09-Kovač.pdf" target="_blank">demandes-du-jour/09-Kovač.pdf</a></td><td></td><td>35 Ko</td></tr><tr><td><span class="tag courriel">Courriel</span></td><td><a href="dossier/demandes-du-jour/10-Haddad.pdf" target="_blank">demandes-du-jour/10-Haddad.pdf</a></td><td></td><td>34 Ko</td></tr><tr><td><span class="tag pdf">PDF</span></td><td><a href="../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf" target="_blank">contexte-etablissement-LFI-Marie-Curie.pdf</a></td><td>Dossier de contexte commun : organisation, délégations, calendrier, taux de change</td><td>60 Ko</td></tr><tr><td><span class="tag excel">Excel</span></td><td><a href="gabarit-prototype-atelier-07.xlsx">gabarit-prototype-atelier-07.xlsx</a></td><td>Gabarit : exigences, anomalies, journal des itérations</td><td>10 Ko</td></tr></tbody></table></div></section>
 </div>
-<p class='intro'>Le formateur détient la carte surprise et le corrigé : ils ne sont pas publiés.</p>
-</div></section>
-
-<!-- ============ GLOSSAIRE ============ -->
-<section class='section' id='glossaire'><div class='wrap'>
-<div class='eyebrow'>Glossaire</div>
-<h2>Les mots de l'atelier</h2>
-<dl class='glos'>
-<dt>Cahier des charges</dt><dd>Document qui décrit ce que l'application doit faire, pour qui, et les contraintes à respecter.</dd>
-<dt>Exigence</dt><dd>Une chose précise que l'application doit faire, formulée de façon vérifiable.</dd>
-<dt>Exigence implicite</dt><dd>Exigence qui n'est pas dans le cahier des charges mais dans un échange (courriel, avis) et qu'il faut quand même respecter.</dd>
-<dt>Prototype</dt><dd>Première version d'un outil, pour tester une idée. Pas encore un outil de production.</dd>
-<dt>Jeu d'essai</dt><dd>Données de test fournies pour vérifier l'application. Elles contiennent volontairement des erreurs.</dd>
-<dt>Import / rapport d'import</dt><dd>Lecture d'un fichier par l'application / bilan de cette lecture : lignes acceptées, lignes rejetées et pourquoi.</dd>
-<dt>Itération</dt><dd>Un petit cycle : une demande à l'IA, une modification, un test.</dd>
-<dt>Recette</dt><dd>Vérification formelle qu'une application fait ce qui est demandé, à l'aide d'une liste de tests.</dd>
-<dt>Bloquant / majeur / mineur</dt><dd>Gravité d'un test : un test bloquant raté empêche d'accepter l'application.</dd>
-<dt>Non-régression</dt><dd>Vérifier qu'une modification n'a pas cassé ce qui marchait avant.</dd>
-<dt>Artefact / Canvas</dt><dd>Espace de Claude / de ChatGPT où l'IA produit une application que l'on peut utiliser directement.</dd>
-<dt>CSV</dt><dd>Format de tableau en texte simple. « CSV UTF-8 » garde les accents.</dd>
-<dt>Stockage local</dt><dd>Données gardées dans le navigateur d'un seul ordinateur. Pratique pour un prototype, inadapté à un outil partagé.</dd>
-<dt>Taux de chancellerie</dt><dd>Taux de change officiel entre l'euro et la couronne valdave, révisé chaque trimestre.</dd>
-<dt>Prévu, engagé, liquidé, mandaté</dt><dd>Étapes d'une dépense : crédit prévu, commande passée, service fait constaté, paiement ordonné. Le mandaté est définitif.</dd>
-</dl>
-</div></section>
-
-<!-- ============ COUPS DE POUCE ============ -->
-<section class='section alt' id='aide'><div class='wrap'>
-<div class='eyebrow'>Coups de pouce</div>
-<h2>Vous êtes bloqué·e ? Ouvrez un indice à la fois</h2>
-<p class='intro'>Chaque blocage a trois niveaux d'indice, du plus léger au plus précis. Aucun ne donne la réponse.</p>
-
-<details><summary>L'import du fichier ne fonctionne pas</summary>
-<details><summary>Indice 1</summary><p>Dites à l'IA exactement ce qui se passe (« rien ne s'affiche », « message d'erreur … ») et demandez-lui d'afficher le nombre de lignes lues.</p></details>
-<details><summary>Indice 2</summary><p>Lire un fichier Excel dans une page web demande une bibliothèque. Plus simple : enregistrez l'onglet utile en CSV UTF-8 depuis Excel, et demandez un import CSV.</p></details>
-<details><summary>Indice 3</summary><p>Option B : trois onglets comptent (Lignes, Taux, Prévu par service). En CSV, il faut trois fichiers, ou demander à l'IA d'intégrer les taux et les prévus directement dans le code, en les recopiant du fichier.</p></details>
-</details>
-
-<details><summary>Le rapport d'import ne tombe pas juste</summary>
-<details><summary>Indice 1</summary><p>Comptez les lignes du fichier dans Excel (sans l'en-tête). Acceptées + rejetées doit faire exactement ce nombre.</p></details>
-<details><summary>Indice 2</summary><p>Demandez la liste des numéros de ligne rejetées et ouvrez-en trois dans Excel : le motif est-il juste ?</p></details>
-<details><summary>Indice 3</summary><p>Une ligne peut être <i>importée et signalée</i> plutôt que rejetée (un doublon probable, un écart de conversion). L'important est qu'elle ne disparaisse jamais sans trace. Écrivez la règle choisie dans la page « À propos ».</p></details>
-</details>
-
-<details><summary>Option B : les montants recalculés ne correspondent pas</summary>
-<details><summary>Indice 1</summary><p>Le taux à appliquer dépend de la <b>date</b> de la ligne (onglet Taux). L'application utilise-t-elle le bon taux pour chaque trimestre ?</p></details>
-<details><summary>Indice 2</summary><p>Faites afficher, pour chaque ligne en KVL : le taux saisi, le taux qui aurait dû être appliqué, le montant saisi, le montant recalculé. Les écarts sautent aux yeux.</p></details>
-<details><summary>Indice 3</summary><p>Relisez le courriel du DAF : un statut de ligne ne doit jamais être recalculé, ni dans le contrôle d'écart, ni dans le scénario de taux.</p></details>
-</details>
-
-<details><summary>Option A : je ne sais pas comment détecter les doublons</summary>
-<details><summary>Indice 1</summary><p>Le cahier des charges donne la règle : même demandeur, même objet, moins de 48 heures d'écart.</p></details>
-<details><summary>Indice 2</summary><p>Les numéros sont différents : un doublon n'est pas une ligne copiée deux fois, c'est la même demande saisie deux fois.</p></details>
-<details><summary>Indice 3</summary><p>Testez avec les demandes du jour : l'une d'elles est un rappel d'une autre. Votre application le voit-elle ?</p></details>
-</details>
-
-<details><summary>Puis-je partir du tableur actuel ?</summary>
-<p>Lisez le courriel d'Elena Varga qui l'accompagne avant de décider. Un fichier « réel » n'est pas forcément une bonne source de données.</p>
-</details>
-
-<details><summary>L'IA a tout réécrit et ce qui marchait est cassé</summary>
-<p>Revenez à la version précédente (historique de l'artefact ou du Canvas), puis demandez une modification <b>ciblée</b> : « Ne modifie que … ; ne touche pas à l'import ni aux contrôles. » Refaites les tests bloquants après chaque modification.</p>
-</details>
-
-<details><summary>Je suis en retard sur le temps</summary>
-<p>Priorité : l'import avec son rapport, puis les tests bloquants. Un prototype qui importe tout, signale tout et passe les tests bloquants vaut mieux qu'un bel écran qui perd des lignes.</p>
-</details>
-</div></section>
-
-<!-- ============ AUTOCONTRÔLE ============ -->
-<section class='section' id='bilan'><div class='wrap'>
-<div class='eyebrow'>Autocontrôle avant la restitution</div>
-<h2>Votre livrable est-il prêt ?</h2>
-<p class='intro'>Cochez honnêtement. Les cases restent sur votre appareil, rien n'est envoyé.</p>
-<div class='card check' id='checklist'></div>
-<p id='checkmsg' style='font-weight:800;color:var(--teal)'></p>
-</div></section>
-
-<!-- ============ PIÈCES ============ -->
-<section class='section alt' id='pieces'><div class='wrap'>
-<div class='eyebrow'>Pièces du dossier</div>
-<h2>22 documents professionnels fictifs</h2>
-<p class='intro'>Formats réels : Word, Excel, PDF, courriels imprimés en PDF. Les anomalies ne sont pas signalées : à vous et à votre application de les trouver. Les pièces marquées <span class='bz'>BRONZE</span> composent le dossier Bronze.</p>
-<a class='btn dark' href='dossier-atelier-07-bronze.zip' download>↧ Dossier Bronze (240 Ko)</a>
-<a class='btn dark' href='dossier-atelier-07.zip' download>↧ Dossier complet (630 Ko)</a>
-<div class='tw'><table class='files'><tr><th>Type</th><th>Fichier</th><th>Dossier</th><th>Taille</th><th>Niveau</th></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/Avis-referent-RGPD-prototypes.pdf' download>Avis-referent-RGPD-prototypes.pdf</a></td><td>—</td><td>35 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t docx'>WORD</span></td><td><a href='dossier/Cahier-des-charges-prototype.docx' download>Cahier-des-charges-prototype.docx</a></td><td>—</td><td>41 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='dossier/Charte-graphique-outils-internes.pdf' download>Charte-graphique-outils-internes.pdf</a></td><td>—</td><td>35 Ko</td><td></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/cahier-de-recette.xlsx' download>cahier-de-recette.xlsx</a></td><td>—</td><td>7 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/jeu-essai-budget.xlsx' download>jeu-essai-budget.xlsx</a></td><td>—</td><td>25 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/jeu-essai-guichet.xlsx' download>jeu-essai-guichet.xlsx</a></td><td>—</td><td>13 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='dossier/tableur-actuel-suivi-demandes.xlsx' download>tableur-actuel-suivi-demandes.xlsx</a></td><td>—</td><td>6 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels-utilisateurs/01-Proviseure_besoin-guichet.pdf' download>01-Proviseure_besoin-guichet.pdf</a></td><td>courriels-utilisateurs</td><td>34 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels-utilisateurs/02-DAF_besoin-simulateur.pdf' download>02-DAF_besoin-simulateur.pdf</a></td><td>courriels-utilisateurs</td><td>35 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/courriels-utilisateurs/03-Varga_tableur-actuel.pdf' download>03-Varga_tableur-actuel.pdf</a></td><td>courriels-utilisateurs</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/01-Haddad.pdf' download>01-Haddad.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/02-Martin.pdf' download>02-Martin.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/03-Weber.pdf' download>03-Weber.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/04-Simonin.pdf' download>04-Simonin.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/05-Roux.pdf' download>05-Roux.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/06-Ortiz.pdf' download>06-Ortiz.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/07-Bauer.pdf' download>07-Bauer.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/08-Ferhat.pdf' download>08-Ferhat.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/09-Kovač.pdf' download>09-Kovač.pdf</a></td><td>demandes-du-jour</td><td>35 Ko</td><td></td></tr>
-<tr><td><span class='t eml'>COURRIEL</span></td><td><a href='dossier/demandes-du-jour/10-Haddad.pdf' download>10-Haddad.pdf</a></td><td>demandes-du-jour</td><td>34 Ko</td><td></td></tr>
-<tr><td><span class='t pdf'>PDF</span></td><td><a href='../../ressources/contexte-etablissement-LFI-Marie-Curie.pdf' target='_blank'>contexte-etablissement-LFI-Marie-Curie.pdf</a> <small>(ressource commune)</small></td><td>—</td><td>60 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-<tr><td><span class='t xlsx'>EXCEL</span></td><td><a href='gabarit-prototype-atelier-07.xlsx' download>gabarit-prototype-atelier-07.xlsx</a> <small>(gabarit du livrable)</small></td><td>—</td><td>10 Ko</td><td><span class="bz">BRONZE</span></td></tr>
-</table></div>
-</div></section>
-</main>
-<footer><div class='wrap'><div class='credits'><div class='logos'><img src='../../ressources/logos/logo-aefe.png' alt='AEFE – Agence pour l&#x27;enseignement français à l&#x27;étranger'><img src='../../ressources/logos/logo-irf-zese-aefe.png' alt='Institut régional de formation Europe du Sud-Est et AEFE – Agence pour l&#x27;enseignement français à l&#x27;étranger'></div><p>Formation créée par <b>Fehmi Klabi</b>, EF2D Technologie, et <b>Cédric Deanaz</b>, EF2D EPS · Institut régional de formation Europe du Sud-Est (ZESE), AEFE.<br>Contenu élaboré avec l&#x27;outil d&#x27;IA Claude (Anthropic).</p></div>✳ IA ADMINISTRATIVE 2.0 · Formation niveau 2 · Établissement, personnes et documents fictifs (LFI Marie-Curie de Valmont) · <a href='https://github.com/xseorkly/ia-administratif'>Dépôt GitHub ↗</a></div></footer>
-<script>
-(function(){
-// Onglets
-document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('active',x===b)});
-document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==b.dataset.tab});});});
-// Copier
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-var t=document.getElementById(b.dataset.copy).innerText,old=b.textContent;
-function done(){b.textContent='Copié ✓';setTimeout(function(){b.textContent=old},1800)}
-if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}});});
-function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
-// Chronomètres
-document.querySelectorAll('.timer').forEach(function(el){
-var total=+el.dataset.min*60,left=total,id=null,disp=el.querySelector('.t'),btn=el.querySelector('button');
-function fmt(s){var n=Math.abs(s);return (s<0?'+':'')+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-btn.addEventListener('click',function(){
-if(id){clearInterval(id);id=null;btn.textContent='Reprendre';return}
-btn.textContent='Pause';id=setInterval(function(){left--;disp.textContent=fmt(left);disp.classList.toggle('over',left<0)},1000);});
-});
-// Autocontrôle
-var items=["Mes exigences sont numérotées, chacune avec sa source et son test de recette.", "Au moins une exigence vient d'un courriel ou de l'avis RGPD.", "L'IA a proposé un plan (écrans, données, contrôles) que j'ai validé avant tout code.", "Le rapport d'import : acceptées + rejetées = nombre de lignes du fichier.", "Chaque ligne rejetée ou signalée a un motif lisible, avec son numéro.", "J'ai vérifié au moins trois lignes signalées dans le fichier Excel.", "Les tests bloquants de mon option passent quand je les fais moi-même.", "Après la carte surprise, les tests bloquants passent toujours (non-régression).", "La page « À propos » indique version, auteurs, limites et stockage des données.", "Le prototype n'utilise que le jeu d'essai, aucune donnée réelle.", "Le cahier de recette a été rempli par quelqu'un d'autre (ou à froid)."];
-var KEY='atelier07-autocontrole',state={};
-try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
-var box=document.getElementById('checklist'),msg=document.getElementById('checkmsg');
-function draw(){var n=items.filter(function(_,i){return state[i]}).length;
-box.innerHTML='<b>'+n+' / '+items.length+' points vérifiés</b><div class="progress"><span style="width:'+(n/items.length*100)+'%"></span></div>'+items.map(function(s,i){return '<label><input type="checkbox" data-i="'+i+'"'+(state[i]?' checked':'')+'> <span>'+s+'</span></label>'}).join('');
-msg.textContent=n===items.length?'Livrable prêt : passez à la restitution.':'';
-box.querySelectorAll('input').forEach(function(c){c.addEventListener('change',function(){state[c.dataset.i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}draw()})});}
-draw();
-})();
-</script>
-</body>
-</html>
+</main><footer class="site"><div class="wrap"><div class="credits">
+<img src="../../ressources/logos/logo-aefe.png" alt="AEFE"><img src="../../ressources/logos/logo-irf-zese-aefe.png" alt="IRF Europe du Sud-Est – AEFE">
+<p>Formation créée par <b>Fehmi Klabi</b>, EF2D Technologie, et <b>Cédric Deanaz</b>, EF2D EPS · Institut régional de formation Europe du Sud-Est (ZESE), AEFE.<br>Contenu élaboré avec l'outil d'IA Claude (Anthropic).</p></div>
+IA ADMINISTRATIVE 2.0 · Formation niveau 2 · Établissement, personnes et documents fictifs (LFI Marie-Curie de Valmont) · Aucune donnée n'est envoyée par ce site · <a href="https://github.com/xseorkly/ia-administratif">Dépôt GitHub ↗</a></div></footer>
+<script src="../../assets/site.js?v=20261130"></script></body></html>
