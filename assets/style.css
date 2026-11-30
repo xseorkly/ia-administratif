@@ -1,6 +1,6 @@
 /* IA administrative 2.0 — thème éditorial (d'après la formation Cybersécurité, techno-3e) */
 :root{
-  --vert:#0A7D66;--vert-clair:#e9f5f1;--menthe:#9BE7D0;--nuit:#0F1E2E;--encre:#17171B;--gris:#5f6470;
+  --vert:#0A7D66;--vert-clair:#e9f5f1;--menthe:#9BE7D0;--nuit:#1F4A6B;--encre:#17171B;--gris:#5f6470;
   --filet:#DCDCE2;--papier:#fff;--creme:#F6F4F1;--bleu:#1E5A96;--alerte:#A3171B;--ambre:#a86500;
   --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
   --sans:Inter,"Helvetica Neue",Arial,"Segoe UI",system-ui,sans-serif;
@@ -35,20 +35,20 @@ b,strong{font-weight:650}
 aside#sommaire{position:fixed;z-index:60;inset:0 auto 0 0;width:300px;max-width:88vw;background:var(--nuit);color:#fff;
   overflow:auto;padding:24px 18px 30px;transform:translateX(-102%);transition:transform .25s ease;visibility:hidden}
 body.nav-open aside#sommaire{transform:none;visibility:visible;box-shadow:8px 0 40px #0006}
-.nav-veil{position:fixed;inset:0;z-index:50;background:#07152cb3;opacity:0;pointer-events:none;transition:opacity .2s}
+.nav-veil{position:fixed;inset:0;z-index:50;background:#1f4a6b80;opacity:0;pointer-events:none;transition:opacity .2s}
 body.nav-open .nav-veil{opacity:1;pointer-events:auto}
 .tricolor{display:flex;width:62px;height:5px}.tricolor i{flex:1;background:#2865a2}.tricolor i:nth-child(2){background:#fff}.tricolor i:nth-child(3){background:#db3152}
 aside .brand{display:block;color:#fff;text-decoration:none;font:700 22px/1.15 var(--serif);margin:14px 0 6px}
 aside small{display:block;color:#b9cad8;font-size:13px;line-height:1.5;margin-bottom:18px}
 aside nav a{display:block;color:#e2ebf2;text-decoration:none;padding:7px 10px;border-radius:5px;font-size:14px;line-height:1.35}
-aside nav a:hover,aside nav a.active{background:#1d3a52;color:#fff}
+aside nav a:hover,aside nav a.active{background:#2e6488;color:#fff}
 aside nav strong{display:block;color:var(--menthe);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin:18px 10px 5px}
 .nav-close{float:right;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
 
 /* ---------- couverture */
 .cover{position:relative;display:flex;flex-direction:column;min-height:min(92vh,860px);color:#fff;
-  background-color:#0d2638;background-position:center 45%;background-size:cover;background-repeat:no-repeat}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,46,.25) 0%,rgba(8,30,46,.45) 35%,rgba(8,24,40,.86) 80%,rgba(8,22,38,.96) 100%)}
+  background-color:#2a5a7e;background-position:center 45%;background-size:cover;background-repeat:no-repeat}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,60,90,.10) 0%,rgba(20,60,90,.25) 40%,rgba(18,55,85,.62) 80%,rgba(18,52,80,.78) 100%)}
 .cover>*{position:relative;z-index:1}
 .cover.short{min-height:0}
 .cover .logos{display:flex;gap:clamp(14px,2.4vw,28px);align-items:center;padding:clamp(24px,4vw,44px) clamp(22px,6vw,90px) 0;flex-wrap:wrap}
@@ -152,8 +152,8 @@ article.etape>header{display:flex;gap:16px;align-items:center;padding:16px 20px;
 .autocontrole label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--filet);cursor:pointer}
 .autocontrole input{width:18px;height:18px;margin-top:4px;accent-color:var(--vert);flex:0 0 auto}
 .progress{height:8px;background:#e6eded;margin:12px 0}.progress span{display:block;height:100%;background:var(--vert);width:0;transition:width .2s}
-.bandeau{position:relative;color:#fff;background:#0d2638 url("img/bandeau.jpg") center/cover;padding:clamp(50px,8vw,90px) 0}
-.bandeau::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,40,.92),rgba(8,24,40,.55))}
+.bandeau{position:relative;color:#fff;background:#2a5a7e url("img/bandeau.jpg") center/cover;padding:clamp(50px,8vw,90px) 0}
+.bandeau::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,58,88,.82),rgba(20,58,88,.35))}
 .bandeau .wrap{position:relative;z-index:1}
 .bandeau q{display:block;font:italic 400 clamp(1.4rem,2.6vw,2rem)/1.35 var(--serif);max-width:30ch}
 .bandeau p{color:var(--menthe);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:700;margin-top:18px}
@@ -162,7 +162,7 @@ article.etape>header{display:flex;gap:16px;align-items:center;padding:16px 20px;
 .ateliers{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .at{display:flex;flex-direction:column;text-decoration:none;color:var(--encre);border:1px solid var(--filet);background:#fff;transition:transform .15s,box-shadow .15s}
 .at:hover{transform:translateY(-3px);box-shadow:0 10px 30px #0f1e2e1f}
-.at .vis{aspect-ratio:16/8;background-color:#0d2638;background-position:62% center;background-size:cover;position:relative}
+.at .vis{aspect-ratio:16/8;background-color:#2a5a7e;background-position:62% center;background-size:cover;position:relative}
 .at .vis span{position:absolute;left:14px;bottom:12px;background:var(--nuit);color:var(--menthe);font:700 11px var(--sans);letter-spacing:.15em;text-transform:uppercase;padding:5px 9px}
 .at .tx{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
 .at h3{margin:0 0 6px;font-size:1.25rem}
