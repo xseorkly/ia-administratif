@@ -24,7 +24,7 @@ Les fiches formateur (déroulé, corrigé, réponses attendues, questions de res
 - `01-radar-contrats` — Radar contrats (15 pièces)
 - `02-computer-use` — L'IA prend mon ordinateur en main (5 pièces)
 - `03-passation` — Passation du savoir-faire du service (9 pièces)
-- `04-assistant-metier` — Je fabrique mon assistant métier (17 pièces)
+- `04-assistant-metier` — Je confie une procédure du service à un assistant IA (17 pièces)
 - `05-automatisation` — Mon agent travaille sans moi (6 pièces)
 - `06-pilotage-excel` — Je fais construire ma fenêtre de pilotage dans Excel (9 pièces)
 - `07-application` — Je crée mon logiciel administratif (guichet des demandes) (16 pièces)
