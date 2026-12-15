@@ -228,3 +228,8 @@ footer.site{background:#F3F8F8;color:#4a5562;border-top:1px solid var(--filet)}
 footer.site .credits{border-bottom-color:var(--filet)}footer.site .credits p{color:#33404d}footer.site a{color:var(--vert)}
 footer.site .credits img{box-shadow:0 1px 6px #1f4a6b1a}
 .btn{background:var(--nuit)}.timer button{background:var(--nuit)}
+
+/* ---------- coup de pouce : écrire son prompt */
+.pouce{margin:12px 0 4px;padding-left:1.4em}
+.pouce li{margin:8px 0;padding-left:4px}
+.pouce li.cle{background:#e6f3f0;border-left:4px solid var(--vert);padding:10px 14px}
