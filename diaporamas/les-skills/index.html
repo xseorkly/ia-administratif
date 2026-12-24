@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true"></script>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Diaporama · Les skills : écrire une fois, réutiliser toujours – IA administrative 2.0</title>
+<meta name='description' content="Diaporama : ce qu'est une skill, à quoi elle sert au secrétariat, et comment la créer dans Claude ou dans ChatGPT.">
+<style>
+:root{--navy:#101c31;--navy2:#16243c;--mint:#cafd70;--light:#f4f7f5;--gray:#5d6b7b;--teal:#078879;--line:#dce4e4;--warn:#fff7e0;--warnb:#c49317;--ok:#e7f6ec;--okb:#2f8a52;--stop:#fdeceb;--stopb:#b23a2a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--navy);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+a{color:inherit}
+/* Barre */
+.top{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;color:#dfe8f1;z-index:10;font-size:13px}
+.top a{text-decoration:none;font-weight:800}.top .brand{color:#fff}.top .brand span{color:var(--mint)}
+.top .tools{display:flex;gap:8px;align-items:center}
+.top button{border:1px solid #33476a;background:#1b2b47;color:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-weight:800;cursor:pointer}
+.top button:hover{border-color:var(--mint)}
+.counter{font-variant-numeric:tabular-nums;color:#b9c8d8;min-width:52px;text-align:right}
+/* Scène */
+.stage{position:fixed;inset:52px 0 46px 0;display:grid;place-items:center;padding:0 16px}
+.deck{position:relative;width:min(100%,calc((100vh - 120px)*16/9));aspect-ratio:16/9;max-height:100%}
+.slide{position:absolute;inset:0;background:#fff;border-radius:18px;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility 0s .35s;display:flex;flex-direction:column;container-type:size}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.slide.prev{transform:translateX(-30px)}
+/* Typographie relative à la diapositive */
+.pad{padding:5.5cqh 6cqw;flex:1;display:flex;flex-direction:column;min-height:0}
+.kicker{font-size:2.3cqh;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--teal)}
+h1{font-size:9cqh;line-height:1.05;letter-spacing:-.04em;margin:2.5cqh 0}
+h2{font-size:6.2cqh;line-height:1.08;letter-spacing:-.035em;margin:1.2cqh 0 3cqh}
+h3{font-size:3.4cqh;margin:0 0 1cqh;letter-spacing:-.02em}
+p,li{font-size:2.95cqh}p{margin:0 0 1.6cqh}
+ul,ol{margin:0;padding-left:3.4cqh}li{margin:0 0 1.1cqh}
+.muted{color:var(--gray)}
+small{font-size:2.3cqh}
+.dark{background:var(--navy);color:#fff}.dark .kicker{color:var(--mint)}.dark .muted{color:#b9c8d8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqh 2.6cqw;flex:1;min-height:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.box{border:1px solid var(--line);border-radius:2.2cqh;padding:2.8cqh 2.2cqw;background:#fff}
+.box p,.box li{font-size:2.6cqh;color:var(--gray)}
+.alt{background:var(--light)}
+.num{display:inline-grid;place-items:center;width:5.4cqh;height:5.4cqh;border-radius:50%;background:var(--navy);color:var(--mint);font-weight:900;font-size:2.8cqh;margin-bottom:1.4cqh}
+.brick{border-radius:2.2cqh;padding:4cqh 1.8cqw 5cqh;display:flex;flex-direction:column;border-top:1.1cqh solid var(--teal);background:var(--light)}
+.brick .ico{font-size:7.5cqh;line-height:1;margin-bottom:1.4cqh}
+.brick p{font-size:2.9cqh;color:var(--gray);margin:0}
+.brick b.q{display:block;font-size:2.4cqh;color:var(--teal);margin-bottom:1cqh;text-transform:uppercase;letter-spacing:.08em}
+.b2{border-color:#6b3fa0}.b2 b.q{color:#6b3fa0}.b3{border-color:#1d5a8a}.b3 b.q{color:#1d5a8a}.b4{border-color:var(--warnb)}.b4 b.q{color:#9a6a00}
+.formula{display:flex;align-items:center;justify-content:center;gap:1.4cqw;flex-wrap:wrap;margin-top:auto;font-weight:900;font-size:3cqh}
+.formula span{background:var(--light);border:1px solid var(--line);border-radius:1.4cqh;padding:1.2cqh 1.6cqw}
+.formula span.eq{background:var(--mint);border-color:var(--mint)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:6.4cqh;margin-bottom:2cqh;min-height:4.6cqh}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.2cqh;width:4.6cqh;height:4.6cqh;border-radius:50%;background:var(--navy);color:var(--mint);font-weight:900;display:grid;place-items:center;font-size:2.5cqh}
+.ui{font-weight:800;background:#eef2f5;border:1px solid #d6dee5;border-radius:.8cqh;padding:0 .8cqh;white-space:nowrap}
+pre{margin:0;white-space:pre-wrap;background:var(--navy);color:#e1fbe7;border-radius:1.8cqh;padding:2.6cqh 2.2cqw;font:2.45cqh/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+pre .c{color:var(--mint);font-weight:700}
+.note{background:var(--warn);border-left:.8cqh solid var(--warnb);border-radius:1cqh;padding:1.8cqh 2cqw;font-size:2.6cqh;margin-top:auto}
+.note.ok{background:var(--ok);border-color:var(--okb)}.note.stop{background:var(--stop);border-color:var(--stopb)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:2cqw;align-items:stretch;flex:1;min-height:0}
+.vs .arrow{display:grid;place-items:center;font-size:7cqh;color:var(--teal);font-weight:900}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:1cqh 0 2.4cqh}
+.flow div{background:var(--light);border-radius:1.8cqh;padding:2.2cqh 1.4cqw;font-size:2.5cqh;color:var(--gray)}
+.flow b{display:block;color:var(--navy);font-size:2.8cqh;margin-bottom:.6cqh}
+.check li{list-style:none;position:relative;padding-left:4.6cqh}
+.check{padding-left:0}.check li::before{content:"✓";position:absolute;left:0;color:var(--okb);font-weight:900}
+.cross li::before{content:"✕";color:var(--stopb)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:0 6cqw 3cqh;font-size:2cqh;color:#9aa8b5}
+.dark .foot{color:#7f93ab}
+.links{display:flex;gap:1.4cqw;flex-wrap:wrap;margin-top:2cqh}
+.links a{background:var(--mint);color:var(--navy);text-decoration:none;font-weight:900;font-size:2.5cqh;padding:1.4cqh 1.8cqw;border-radius:1.2cqh}
+.links a.g{background:transparent;color:#fff;border:1px solid #75879e}
+/* Navigation */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid #33476a;background:#1b2b47cc;color:#fff;font-size:22px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.nav:hover{border-color:var(--mint)}.nav:disabled{opacity:.25;cursor:default}
+#prevBtn{left:10px}#nextBtn{right:10px}
+.bottom{position:fixed;inset:auto 0 0 0;height:46px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#b9c8d8;font-size:12px}
+.bar{flex:1;height:5px;background:#24365a;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.dots{display:flex;gap:6px}.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#3a4e72;padding:0;cursor:pointer}.dots button.on{background:var(--mint)}
+.hint{white-space:nowrap}
+body.fs .top,body.fs .bottom{opacity:0;transition:opacity .3s}body.fs:hover .top,body.fs:hover .bottom{opacity:1}
+body.fs .stage{inset:8px}body.fs .deck{width:min(100%,calc((100vh - 16px)*16/9))}
+@media(max-width:700px){.hint,.dots,.top .brand{display:none}.nav{width:38px;height:38px;font-size:18px;top:auto;bottom:54px;transform:none}.stage{padding:0 8px}}
+@media print{html,body{overflow:visible;height:auto;background:#fff}.top,.bottom,.nav{display:none}.stage{position:static;padding:0}.deck{width:100%;aspect-ratio:auto}.slide{position:relative;opacity:1;visibility:visible;transform:none;aspect-ratio:16/9;page-break-after:always;border:1px solid #ccc;margin-bottom:10px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;flex:1;min-height:0}
+.tool{border:1px solid var(--line);border-top:1.1cqh solid #c8643c;border-radius:2.2cqh;padding:2.4cqh 2cqw;background:#fff}
+.tool.g{border-top-color:#1d5a8a}.tool .steps li{font-size:2.65cqh;margin-bottom:1.5cqh}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqh 1.8cqw;flex:1;min-height:0}
+.idea{background:var(--light);border-radius:1.8cqh;padding:2.2cqh 1.6cqw}.idea .e{font-size:4.6cqh;line-height:1.1}.idea h3{font-size:3cqh;margin:.8cqh 0 .6cqh}.idea p{font-size:2.5cqh;color:var(--gray);margin:0}
+.slide .box h3,.slide .tool h3{font-size:4cqh;margin-bottom:1.8cqh}.slide .box li{font-size:3.35cqh;margin-bottom:1.9cqh;color:#46566a}
+.slide .tool .steps li{font-size:3.3cqh;margin-bottom:2.6cqh;padding-left:7cqh}.slide .tool .muted{font-size:2.8cqh!important}.slide .tool p{font-size:3.3cqh}
+.slide .idea{padding:3cqh 1.8cqw}.slide .idea h3{font-size:3.5cqh}.slide .idea p{font-size:3cqh}.slide .brick p{font-size:3.3cqh}.slide .brick h3{font-size:4.2cqh}
+.slide .note{font-size:3cqh}.vs pre{font-size:3cqh}.slide.dark .steps li::before{background:var(--mint);color:var(--navy)}
+.cmd{display:inline-block;background:var(--navy);color:var(--mint);font:800 4.4cqh ui-monospace,Menlo,Consolas,monospace;border-radius:1.2cqh;padding:1cqh 1.4cqw}
+.copy{border:0;background:var(--mint);color:var(--navy);font:900 2.4cqh system-ui,sans-serif;padding:1.2cqh 1.6cqw;border-radius:1.2cqh;cursor:pointer;margin-top:1.6cqh}
+</style>
+</head>
+<body>
+<div class='top'>
+<a class='brand' href='../../index.html#nouveautes'>← ✳ IA <span>ADMINISTRATIVE 2.0</span></a>
+<div class='tools'><span class='counter' id='counter'>1 / 1</span><button type='button' id='fsBtn' title='Plein écran (touche F)'>⛶ Plein écran</button></div>
+</div>
+
+<button class='nav' id='prevBtn' type='button' aria-label='Diapositive précédente'>‹</button>
+<button class='nav' id='nextBtn' type='button' aria-label='Diapositive suivante'>›</button>
+
+<main class='stage'><div class='deck' id='deck' aria-live='polite'>
+
+<!-- 1 -->
+<section class='slide dark'><div class='pad' style='justify-content:center'>
+<div class='kicker'>Nouveautés · Claude et ChatGPT</div>
+<h1>Les skills :<br>écrire une fois,<br>réutiliser toujours</h1>
+<p class='muted' style='font-size:3.4cqh;max-width:80%'>Une bonne consigne ne devrait pas être réécrite chaque semaine. Rangez-la, donnez-lui un nom, appelez-la.</p>
+</div><div class='foot'><span>Formation niveau 2 · IRF ZESE · AEFE</span><span>→ pour avancer</span></div></section>
+
+<!-- 2 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Une situation connue</div>
+<h2>Chaque semaine, la même consigne à réécrire.</h2>
+<div class='grid2'>
+<div class='box alt'><h3>📝 Lundi, après la réunion de direction</h3><ul><li>Vos notes sont prises, en vrac.</li><li>Vous cherchez le prompt de la semaine dernière.</li><li>Vous le recopiez, vous oubliez une règle.</li><li>Le relevé n'a pas la même forme que le précédent.</li></ul></div>
+<div class='box alt'><h3>👥 Et dans le service</h3><ul><li>Votre collègue a son propre prompt.</li><li>La proviseure reçoit deux présentations différentes.</li><li>Si vous êtes absente, votre méthode l'est aussi.</li></ul></div></div>
+<div class='note' style='margin-top:2.4cqh'>Le problème n'est pas le prompt. C'est qu'il <b>n'est rangé nulle part</b>.</div>
+</div></section>
+
+<!-- 3 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>L'idée</div>
+<h2>Une skill, c'est une fiche de procédure que l'IA sait appliquer.</h2>
+<div class='vs'>
+<div class='box alt'><h3>📒 Au secrétariat</h3><ul><li>Une fiche dans le classeur du service.</li><li>Un titre, pour la retrouver.</li><li>Des étapes, dans l'ordre.</li><li>Une remplaçante peut la suivre.</li></ul></div>
+<div class='arrow'>=</div>
+<div class='box' style='border-color:var(--teal)'><h3>🧭 Dans l'IA</h3><ul><li>Un texte enregistré dans votre compte.</li><li>Un nom, pour l'appeler.</li><li>Des étapes et des interdits.</li><li>L'IA l'ouvre quand la demande y correspond.</li></ul></div></div>
+<div class='note ok' style='margin-top:2.4cqh'>Pas de programmation : une skill simple, c'est <b>du texte</b>. « Skill » signifie « savoir-faire ».</div>
+</div></section>
+
+<!-- 4 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Ce qui change</div>
+<h2>Avant, un long prompt. Après, un nom et vos notes.</h2>
+<div class='vs'>
+<div><h3>Avant</h3><pre>Tu es assistante de direction. À partir de mes notes, rédige un relevé de décisions. Fais un tableau : décision, responsable, échéance. N'invente rien. Si une information manque, signale-la. Reste sobre. Pas plus d'une page. Voici mes notes : …</pre></div>
+<div class='arrow'>→</div>
+<div><h3>Après</h3><pre><span class='c'>releve-decisions</span>
+
+Voici mes notes : …</pre><p class='muted' style='margin-top:2.4cqh'>Les règles sont déjà dans la skill. Vous n'apportez que ce qui change : <b>vos notes</b>.</p></div></div>
+</div></section>
+
+<!-- 5 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>À l'intérieur</div>
+<h2>Quatre éléments suffisent.</h2>
+<div class='grid2'>
+<pre><span class='c'>---
+name: releve-decisions
+description: Rédige un relevé de décisions à partir de notes de réunion. À utiliser après une réunion de direction ou de service.
+---</span>
+1. Repérer chaque décision prise.
+2. Faire un tableau : décision, responsable, échéance.
+3. Si une information manque, écrire « à préciser ».
+4. Finir par les points à valider.
+
+Ne jamais inventer un nom ni une date.
+Ne jamais envoyer le document.</pre>
+<div><ul class='check'><li><b>Un nom</b> court, sans accent ni espace.</li><li><b>Une description</b> : à quoi elle sert et quand l'utiliser.</li><li><b>Les étapes</b>, comme dans une procédure.</li><li><b>Les interdits</b>, écrits noir sur blanc.</li></ul>
+<div class='note' style='margin-top:2cqh'><b>La description décide de tout.</b> C'est elle que l'IA lit pour savoir si la skill convient. Employez vos mots de tous les jours.</div></div></div>
+</div></section>
+
+<!-- 6 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>La créer</div>
+<h2>Le même geste dans les deux outils : demandez-lui.</h2>
+<div class='two'>
+<div class='tool'><h3>✳ Dans Claude</h3><ol class='steps'>
+<li>Décrivez votre tâche, ou collez un prompt qui marche bien.</li>
+<li>Écrivez : <b>« Transforme ce prompt en skill. »</b></li>
+<li>Relisez la carte proposée, puis enregistrez.</li></ol>
+<p class='muted' style='font-size:2.4cqh'>Pour la retrouver : menu <span class='ui'>Plugins</span> (ou <span class='ui'>Personnaliser</span> › <span class='ui'>Skills</span>).</p></div>
+<div class='tool g'><h3>◎ Dans ChatGPT</h3><ol class='steps'>
+<li>Tapez <span class='ui'>@skill-creator</span> dans une conversation.</li>
+<li>Collez votre prompt et répondez à ses questions.</li>
+<li>Relisez la skill, puis enregistrez.</li></ol>
+<p class='muted' style='font-size:2.4cqh'>Autre chemin : <span class='ui'>Plugins</span> › <span class='ui'>Skills</span> › <span class='ui'>Add</span>.</p></div></div>
+<div class='note' style='margin-top:2cqh'>Avant d'enregistrer, remplacez ce qui change (date, réunion, nom) par <b>« demande-moi… »</b>.</div>
+</div></section>
+
+<!-- 7 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>L'appeler</div>
+<h2>Une barre oblique ou une arobase.</h2>
+<div class='two'>
+<div class='tool'><h3>✳ Claude</h3><p><span class='cmd'>/releve-decisions</span></p><p>Tapez <b>/</b> et choisissez la skill dans la liste.</p></div>
+<div class='tool g'><h3>◎ ChatGPT</h3><p><span class='cmd'>@releve-decisions</span></p><p>Tapez <b>@</b> et choisissez la skill dans la liste.</p></div></div>
+<div class='grid2' style='margin-top:2.2cqh;flex:none'><div class='note ok' style='margin:0'><b>Ou sans rien taper :</b> si votre demande correspond à la description, l'IA peut l'utiliser d'elle-même.</div>
+<div class='note' style='margin:0'><b>Pas de skills sur votre compte ?</b> Collez le même texte dans les instructions d'un <b>projet</b>.</div></div>
+<p class='muted' style='font-size:2.3cqh;margin:1.8cqh 0 0'>L'accès dépend de l'offre et des réglages de l'établissement. Dans ChatGPT, si la skill n'apparaît pas sur le web, essayez l'application pour ordinateur.</p>
+</div></section>
+
+<!-- 8 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Au secrétariat</div>
+<h2>Six skills utiles dès lundi.</h2>
+<div class='grid3'><div class='idea'><div class='e'>📋</div><h3>Relevé de décisions</h3><p>Notes en vrac → tableau décision, responsable, échéance.</p></div><div class='idea'><div class='e'>📨</div><h3>Convocation</h3><p>Date, lieu, ordre du jour → convocation au format du service.</p></div><div class='idea'><div class='e'>✉️</div><h3>Réponse à une famille</h3><p>Demande reçue → brouillon courtois, points à valider.</p></div><div class='idea'><div class='e'>📢</div><h3>Note de service</h3><p>Trois idées → note d'une page, toujours la même trame.</p></div><div class='idea'><div class='e'>🗂️</div><h3>Contrôle d'un dossier</h3><p>Pièces reçues → liste de ce qui manque.</p></div><div class='idea'><div class='e'>🧳</div><h3>Ordre de mission</h3><p>Informations du déplacement → fiche complète, blancs signalés.</p></div></div>
+<div class='note ok' style='margin-top:2.2cqh'>Le bon candidat : une tâche qui <b>revient souvent</b>, avec une <b>forme attendue</b>.</div>
+</div></section>
+
+<!-- 9 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Bien choisir</div>
+<h2>Prompt, projet ou skill ?</h2>
+<div class='grid3'>
+<div class='brick'><div class='ico'>💬</div><b class='q'>Une seule fois</b><h3>Le prompt</h3><p>« Résume ce courriel. »<br>Vous l'écrivez, il sert, c'est fini.</p></div>
+<div class='brick b3'><div class='ico'>📁</div><b class='q'>Un dossier suivi</b><h3>Le projet</h3><p>« Les intervenants extérieurs. »<br>Des documents et des règles réunis au même endroit.</p></div>
+<div class='brick b2'><div class='ico'>🧭</div><b class='q'>Une méthode</b><h3>La skill</h3><p>« Faire un relevé de décisions. »<br>Utilisable dans toutes vos conversations.</p></div></div>
+<div class='note' style='margin-top:2.4cqh'>Les deux se complètent : le projet garde <b>le dossier</b>, la skill garde <b>le savoir-faire</b>. L'atelier 04 utilise un projet.</div>
+</div></section>
+
+<!-- 10 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Les réflexes</div>
+<h2>Une skill bien tenue, comme une procédure.</h2>
+<div class='grid2'>
+<div class='box'><h3>✓ Toujours</h3><ul class='check'><li>La tester sur deux ou trois cas, dont un incomplet.</li><li>Relire le résultat avant tout envoi.</li><li>La mettre à jour quand la procédure change.</li><li>Garder une copie du texte dans le dossier du service.</li></ul></div>
+<div class='box'><h3>✕ Jamais</h3><ul class='check cross'><li>De données personnelles dans la skill.</li><li>De mot de passe ni de code d'accès.</li><li>De skill trouvée en ligne installée sans l'avoir lue.</li><li>D'envoi ni de signature sans votre validation.</li></ul></div></div>
+<div class='note' style='margin-top:2.2cqh'>Vos notes contiennent des noms ? Passez d'abord par le <a href='../../pseudonymiseur/index.html'><b>pseudonymiseur</b></a>.</div>
+</div></section>
+
+<!-- 11 -->
+<section class='slide dark'><div class='pad'>
+<div class='kicker'>À vous</div>
+<h2 style='color:#fff;margin-bottom:2cqh'>Créez votre première skill.</h2>
+<div class='grid2'>
+<div><ol class='steps' style='color:#dfe8f1'>
+<li>Dans votre outil, faites créer la skill <b>releve-decisions</b>, avec vos propres règles.</li>
+<li>Ouvrez une <b>nouvelle</b> conversation.</li>
+<li>Appelez la skill et collez les notes ci-contre.</li>
+<li>Vérifiez : a-t-elle signalé ce qui manque, ou l'a-t-elle inventé ?</li>
+<li>Corrigez une règle, puis recommencez.</li></ol></div>
+<div><pre id='notes' style='background:#1b2b47'>Réunion de direction, lundi 9 novembre
+- portes ouvertes : samedi 6 février, ok pour tous
+- plaquette à refaire, M. Aubertin demande un devis avant le 20/11
+- salle polyvalente : réserver, qui ?
+- Mme Mercier prévient les familles du primaire
+- badges visiteurs : on en reparle</pre><button type='button' class='copy' id='copyBtn'>Copier les notes</button></div></div>
+<div class='links' style='margin-top:1.2cqh'><a href='../../index.html#nouveautes'>Retour aux nouveautés</a><a class='g' href='../creer-un-agent/index.html'>Suite · Créer un agent</a></div>
+<p class='muted' style='margin:1.6cqh 0 0;font-size:2.1cqh'>Notes fictives. Les menus évoluent vite : vérifiez l'aide de Claude et de ChatGPT avant chaque session.</p>
+</div><div class='foot'><span>Formation créée par Fehmi Klabi et Cédric Deanaz · Contenu élaboré avec l'outil d'IA Claude</span><span>Fin</span></div></section>
+
+</div></main>
+
+<div class='bottom'><div class='dots' id='dots'></div><div class='bar'><span id='bar'></span></div><span class='hint'>← → pour naviguer · F plein écran</span></div>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')),n=slides.length,i=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+function go(k){
+ i=Math.max(0,Math.min(n-1,k));
+ slides.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i);s.setAttribute('aria-hidden',j===i?'false':'true')});
+ [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+ document.getElementById('counter').textContent=(i+1)+' / '+n;
+ document.getElementById('bar').style.width=((i+1)/n*100)+'%';
+ document.getElementById('prevBtn').disabled=i===0;document.getElementById('nextBtn').disabled=i===n-1;
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+document.getElementById('prevBtn').onclick=function(){go(i-1)};
+document.getElementById('nextBtn').onclick=function(){go(i+1)};
+function fs(){if(document.fullscreenElement){document.exitFullscreen()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()}}
+var fb=document.getElementById('fsBtn');fb.onclick=fs;
+if(!document.documentElement.requestFullscreen)fb.style.display='none';
+document.addEventListener('fullscreenchange',function(){var on=!!document.fullscreenElement;document.body.classList.toggle('fs',on);fb.textContent=on?'✕ Quitter':'⛶ Plein écran'});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+ else if(e.key==='f'||e.key==='F')fs();
+});
+document.getElementById('deck').addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=this.getBoundingClientRect();go(e.clientX-r.left<r.width/3?i-1:i+1)});
+var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?i+1:i-1);x0=null});
+function fromHash(){var h=parseInt(location.hash.slice(1),10);if(h>0&&h-1!==i)go(h-1)}
+window.addEventListener('hashchange',fromHash);var h0=parseInt(location.hash.slice(1),10);go(h0>0?h0-1:0);
+})();
+</script>
+<script>
+document.getElementById('copyBtn').onclick=function(){var b=this,t=document.getElementById('notes').textContent;
+function ok(){b.textContent='✓ Copié';setTimeout(function(){b.textContent='Copier les notes'},1800)}
+function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old()};
+</script>
+</body>
+</html>
