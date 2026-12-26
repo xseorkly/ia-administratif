@@ -96,8 +96,8 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <strong>Ressources</strong><a href="../dossiers.html">Les neuf mallettes</a>
 <a href="../ressources/contexte-etablissement-LFI-Marie-Curie.pdf">Dossier de contexte (PDF)</a><a href="../ressources/banque-de-prompts.pdf">Banque de prompts (PDF)</a>
 <a href="../index.html#passeport">Passeport d'agent IA</a>
-<strong>Espace formateur</strong><a href="../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main"><header class="cover short" style="background-image:url('../assets/img/pseudo.jpg')"><div class="logos"><img src="../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt"><p class="kicker">00 · Présentation · 30 min · Jour 1</p><h1>Le pseudonymiseur hors ligne<b>Faire travailler l'IA sans lui donner les noms</b></h1>
-<p class="chapo">Un petit logiciel qui masque les noms, les dates, les adresses et les numéros d'un fichier Excel ou Word avant de le confier à une IA, puis qui remet les vraies informations dans le travail rendu. Un seul fichier, ouvert dans le navigateur : rien ne part sur Internet.</p><p><a class="btn light" href="#logiciel">Ouvrir le logiciel ↓</a><a class="btn ghost" href="pseudonymiseur-hors-ligne.html" download>↧ Télécharger le logiciel</a></p></div></header>
+<strong>Espace formateur</strong><a href="../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main"><header class="cover short" style="background-image:url('../assets/img/pseudo.jpg')"><div class="logos"><img src="../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt"><p class="kicker">00 · Présentation · 30 min · Jour 1</p><h1>Le pseudonymiseur hors ligne<b>Faire travailler l'IA en protégeant les données personnelles</b></h1>
+<p class="chapo">Un petit logiciel qui masque les données personnelles (noms, dates de naissance, adresses, téléphones…) d'un fichier Excel ou Word avant de le confier à une IA, puis qui remet les vraies informations dans le travail rendu. Un seul fichier, ouvert dans le navigateur : rien ne part sur Internet.</p><p><a class="btn light" href="#logiciel">Ouvrir le logiciel ↓</a><a class="btn ghost" href="pseudonymiseur-hors-ligne.html" download>↧ Télécharger le logiciel</a></p></div></header>
 
 
 
@@ -106,8 +106,8 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <!-- ============ À QUOI IL SERT ============ -->
 <section class='section'><div class='wrap'>
 <div class='eyebrow'>À quoi il sert</div>
-<h2>Faire travailler l'IA sans lui donner les noms.</h2>
-<p class='intro'>Vous voulez qu'une IA prépare un courrier aux familles, trie une liste d'élèves ou résume un compte rendu. Le problème : le fichier contient des noms, des dates de naissance, des courriels, des téléphones. Le pseudonymiseur remplace chacune de ces informations par un <b>code</b>, par exemple <span class='tok'>[NOM_001]</span>. L'IA travaille sur les codes. Vous seule gardez la correspondance entre les codes et les vraies informations.</p>
+<h2>Faire travailler l'IA en protégeant les données personnelles.</h2>
+<p class='intro'>Vous voulez qu'une IA prépare un courrier aux familles, trie une liste d'élèves ou résume un compte rendu. Le problème : le fichier contient des données personnelles : noms, dates de naissance, courriels, téléphones. Le pseudonymiseur remplace chacune de ces informations par un <b>code</b>, par exemple <span class='tok'>[NOM_001]</span>. L'IA travaille sur les codes. Vous seule gardez la correspondance entre les codes et les vraies informations.</p>
 
 <div class='ba'>
 <div class='card'><div class='num'>Ce que vous avez</div><h3>Liste de la 4e B</h3>
@@ -122,7 +122,11 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 </div>
 <p class='intro'>Remarquez que « Hugo » dans les observations devient le même code que dans la colonne Prénom. C'est voulu : l'IA comprend qu'il s'agit de la même personne et peut raisonner juste, sans jamais savoir qui elle est.</p>
 
-<div class='note'><b>Pseudonymiser n'est pas anonymiser.</b> Pseudonymiser, c'est remplacer les noms par des codes en gardant de quoi revenir en arrière : c'est ce que fait ce logiciel. Anonymiser, c'est rendre la personne impossible à retrouver, définitivement. Un fichier pseudonymisé reste soumis au RGPD, et le contexte peut suffire à reconnaître quelqu'un (« la seule élève de 4e arrivée de Tokyo en janvier »). Relisez toujours le fichier avant de l'envoyer.</div>
+<div class='note'><b>Pseudonymiser n'est pas anonymiser.</b> Pseudonymiser, c'est remplacer les données personnelles par des codes en gardant de quoi revenir en arrière : c'est ce que fait ce logiciel. Anonymiser, c'est rendre la personne impossible à retrouver, définitivement. Un fichier pseudonymisé reste soumis au RGPD, et le contexte peut suffire à reconnaître quelqu'un (« la seule élève de 4e arrivée de Tokyo en janvier »). Relisez toujours le fichier avant de l'envoyer.</div>
+
+<div class='note stop' id='rgpd'><b>Rappel · Ce que dit le RGPD.</b> Le RGPD est le règlement européen qui protège les données personnelles. Une <b>donnée personnelle</b>, c'est toute information qui permet de reconnaître une personne, directement (nom, photo) ou par recoupement (date de naissance, adresse, classe…). Élèves, familles, collègues : votre service en manipule tous les jours.
+<ul><li><b>Données personnelles :</b> retirez celles qui ne servent pas à la tâche, et remplacez les autres par des codes.</li><li><b>Données sensibles</b> (santé, religion, opinions, origine…) : elles sont encore plus protégées. Supprimez-les : elles ne partent pas, même codées.</li></ul>
+Un doute ? Demandez au référent RGPD de votre établissement avant d'envoyer. Pour en savoir plus : <a href='https://www.cnil.fr/fr/identifier-les-donnees-personnelles' target='_blank' rel='noopener'>la fiche de la CNIL ↗</a></div>
 </div></section>
 
 <!-- ============ LE CYCLE ============ -->
@@ -134,7 +138,7 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <div class='st'><h3>Ma clé</h3><p>Le logiciel génère une clé secrète (un mot de passe de 20 caractères). Vous la notez et la rangez à part.</p></div>
 <div class='st'><h3>Masquer les données</h3><p>Vous déposez le fichier, vous vérifiez ce qui sera codé, vous téléchargez la copie <span class='mono'>_PSEUDO</span> et la sauvegarde <span class='mono'>.json</span>.</p></div>
 <div class='st ia'><h3>Travailler avec l'IA</h3><p>Vous donnez à l'IA uniquement la copie masquée, avec la consigne que le logiciel a préparée.</p></div>
-<div class='st'><h3>Retrouver mon fichier</h3><p>Clé + sauvegarde JSON + fichier rendu par l'IA : un bouton remet les vrais noms et télécharge un fichier <span class='mono'>_REIDENTIFIE</span>.</p></div>
+<div class='st'><h3>Retrouver mon fichier</h3><p>Clé + sauvegarde JSON + fichier rendu par l'IA : un bouton remet les vraies données et télécharge un fichier <span class='mono'>_REIDENTIFIE</span>.</p></div>
 </div>
 <div class='zones'>
 <div class='zone home'><h3>🔒 Reste sur votre ordinateur</h3><ul><li>le fichier d'origine ;</li><li>la clé secrète (jamais dans le même dossier que le JSON) ;</li><li>la sauvegarde JSON des correspondances.</li></ul></div>
@@ -151,11 +155,11 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <div class='engine'>
 <div class='menu' role='tablist' aria-label='Fonctionnement du logiciel'>
 <button role='tab' aria-selected='true' data-pane='p1'>1. Rien ne sort<small>un fichier, zéro connexion</small></button>
-<button role='tab' aria-selected='false' data-pane='p2'>2. Les codes<small>comment un nom devient un jeton</small></button>
+<button role='tab' aria-selected='false' data-pane='p2'>2. Les codes<small>comment une donnée devient un jeton</small></button>
 <button role='tab' aria-selected='false' data-pane='p3'>3. Dans Excel<small>colonnes, repérage, conservation</small></button>
 <button role='tab' aria-selected='false' data-pane='p4'>4. Dans Word<small>la mise en forme comme repère</small></button>
 <button role='tab' aria-selected='false' data-pane='p5'>5. La clé et le JSON<small>le coffre-fort des correspondances</small></button>
-<button role='tab' aria-selected='false' data-pane='p6'>6. Le retour<small>remettre les vrais noms</small></button>
+<button role='tab' aria-selected='false' data-pane='p6'>6. Le retour<small>remettre les vraies données</small></button>
 </div>
 
 <div class='pane' id='p1' role='tabpanel'>
@@ -172,13 +176,13 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 </div>
 
 <div class='pane' id='p2' role='tabpanel' hidden>
-<h3>Un nom devient un jeton</h3>
+<h3>Une donnée devient un jeton</h3>
 <p>Chaque information à masquer est remplacée par un <b>jeton</b> : une catégorie en majuscules et un numéro à trois chiffres, entre crochets.</p>
 <div class='chips'><span class='tok'>[NOM_001]</span><span class='tok'>[PRENOM_001]</span><span class='tok'>[PERSONNE_001]</span><span class='tok'>[DATE_001]</span><span class='tok'>[EMAIL_001]</span><span class='tok'>[TEL_001]</span><span class='tok'>[ADRESSE_001]</span><span class='tok'>[LIEU_001]</span><span class='tok'>[ID_001]</span><span class='tok'>[AUTRE_001]</span></div>
 <p>Trois règles rendent ces jetons utiles à l'IA :</p>
 <ul>
 <li><b>Une même valeur donne toujours le même jeton.</b> « MARTIN », « Martin » ou « martin » avec un espace de trop : c'est la même personne, donc <span class='tok'>[NOM_001]</span> partout. L'IA peut croiser les informations.</li>
-<li><b>Les numéros continuent.</b> Si vous masquez un deuxième fichier dans la même séance, les nouveaux noms prennent la suite (<span class='tok'>[NOM_007]</span>, <span class='tok'>[NOM_008]</span>…), et les noms déjà connus gardent leur code.</li>
+<li><b>Les numéros continuent.</b> Si vous masquez un deuxième fichier dans la même séance, les nouvelles données prennent la suite (<span class='tok'>[NOM_007]</span>, <span class='tok'>[NOM_008]</span>…), et les données déjà connues gardent leur code.</li>
 <li><b>Le logiciel retient chaque correspondance</b> dans une table (jeton ↔ vraie valeur), visible dans l'onglet « 1. Ma clé », valeurs floutées par défaut.</li>
 </ul>
 <p>Le logiciel repère aussi, dans le texte libre (observations, commentaires, corps d'un courrier), trois types d'informations grâce à leur forme :</p>
@@ -207,13 +211,13 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <li><b>Les autres colonnes :</b> une fois les noms connus, le logiciel les cherche aussi dans les observations et les remplace par le même jeton (option cochée par défaut).</li>
 </ul>
 <h4>Pourquoi le classeur garde sa présentation</h4>
-<p>Un fichier .xlsx est un dossier compressé qui contient des fichiers XML : un par feuille, plus un « dictionnaire » de tous les textes du classeur. Au lieu de reconstruire le classeur (ce qui ferait perdre couleurs, largeurs, tableaux), le logiciel <b>modifie uniquement les cellules concernées</b> dans ces XML. Il <b>supprime aussi l'ancien dictionnaire des textes</b>, sinon les vrais noms y resteraient cachés à l'intérieur du fichier. Les colonnes à supprimer sont <b>vidées sur place</b>, sans décaler les autres, pour ne pas casser les formules.</p>
+<p>Un fichier .xlsx est un dossier compressé qui contient des fichiers XML : un par feuille, plus un « dictionnaire » de tous les textes du classeur. Au lieu de reconstruire le classeur (ce qui ferait perdre couleurs, largeurs, tableaux), le logiciel <b>modifie uniquement les cellules concernées</b> dans ces XML. Il <b>supprime aussi l'ancien dictionnaire des textes</b>, sinon les vraies données y resteraient cachées à l'intérieur du fichier. Les colonnes à supprimer sont <b>vidées sur place</b>, sans décaler les autres, pour ne pas casser les formules.</p>
 <div class='note'>Les feuilles non cochées, les commentaires (notes) de cellule, les liens hypertextes, les formules, les graphiques, les noms de plages et les propriétés du fichier ne sont pas vérifiés. Ouvrez la copie <span class='mono'>_PSEUDO</span> et parcourez-la avant tout envoi.</div>
 </div>
 
 <div class='pane' id='p4' role='tabpanel' hidden>
 <h3>Dans un document Word</h3>
-<p>Dans un courrier, impossible de deviner seul ce qui est un nom. Le principe est donc inverse : <b>c'est vous qui marquez</b> les informations à masquer, avec une mise en forme repère. Par défaut : <b><i><u style='color:#0070C0'>gras, italique, souligné, bleu</u></i></b>. La règle est réglable (couleur rouge ou verte, taille de police, « toutes les conditions » ou « au moins une »).</p>
+<p>Dans un courrier, impossible de deviner seul ce qui est une donnée personnelle. Le principe est donc inverse : <b>c'est vous qui marquez</b> les informations à masquer, avec une mise en forme repère. Par défaut : <b><i><u style='color:#0070C0'>gras, italique, souligné, bleu</u></i></b>. La règle est réglable (couleur rouge ou verte, taille de police, « toutes les conditions » ou « au moins une »).</p>
 <ul>
 <li>Le logiciel ouvre le .docx, lit le corps du texte <b>et</b> les en-têtes, pieds de page, notes de bas de page et commentaires.</li>
 <li>Il liste les passages repérés, devine leur catégorie (courriel, date, téléphone, numéro, personne) et vous laisse décocher ou corriger.</li>
@@ -225,7 +229,7 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 
 <div class='pane' id='p5' role='tabpanel' hidden>
 <h3>La clé et la sauvegarde JSON</h3>
-<p>La table des correspondances est ce qui permet de revenir en arrière. C'est donc aussi la donnée la plus sensible : elle contient tous les vrais noms. Le logiciel l'enregistre dans un petit fichier <span class='mono'>table-correspondance-AAAAMMJJ-HHMM.json</span>, <b>chiffré</b>.</p>
+<p>La table des correspondances est ce qui permet de revenir en arrière. C'est donc aussi le fichier à protéger en priorité : il contient toutes les vraies données. Le logiciel l'enregistre dans un petit fichier <span class='mono'>table-correspondance-AAAAMMJJ-HHMM.json</span>, <b>chiffré</b>.</p>
 <table class='kv'>
 <tr><td>La clé</td><td>20 caractères tirés au hasard par le navigateur, en 4 groupes de 5 (sans les caractères qui se confondent : 0/O, 1/l/I). Vous pouvez aussi saisir votre propre clé, 12 caractères minimum.</td></tr>
 <tr><td>Le chiffrement</td><td>AES-256-GCM, la norme utilisée par les banques et les messageries sécurisées.</td></tr>
@@ -237,7 +241,7 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 </div>
 
 <div class='pane' id='p6' role='tabpanel' hidden>
-<h3>Remettre les vrais noms</h3>
+<h3>Remettre les vraies données</h3>
 <p>Dans l'onglet « 3. Retrouver mon fichier », il faut trois éléments : <b>la clé</b>, <b>la sauvegarde JSON</b> et <b>le fichier rendu par l'IA</b>. Le fichier d'origine n'est pas nécessaire.</p>
 <ul>
 <li>Le logiciel déchiffre le JSON avec la clé, puis parcourt le fichier de l'IA à la recherche de jetons.</li>
@@ -245,7 +249,7 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <li>Il est <b>tolérant</b> : il retrouve <span class='tok'>[NOM_001]</span> même si l'IA a écrit <span class='mono'>NOM_001</span> sans crochets ou <span class='mono'>NOM_1</span>.</li>
 <li>Une cellule Excel qui ne contient qu'un jeton de date redevient une vraie date.</li>
 <li>Si l'IA a <b>inventé</b> un jeton qui n'existe pas dans la table (<span class='tok'>[NOM_099]</span>), il est laissé tel quel et signalé : c'est un indice que l'IA a mal travaillé.</li>
-<li>Pour une réponse de l'IA copiée dans la conversation, une zone permet de coller le texte et de récupérer la version avec les vrais noms.</li>
+<li>Pour une réponse de l'IA copiée dans la conversation, une zone permet de coller le texte et de récupérer la version avec les vraies données.</li>
 </ul>
 </div>
 </div>
@@ -276,15 +280,15 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <!-- ============ ESSAI ============ -->
 <section class='section' id='essai'><div class='wrap'>
 <div class='eyebrow'>À vous · 5 min</div>
-<h2>Masquez un fichier, puis retrouvez les noms.</h2>
+<h2>Masquez les données personnelles, puis retrouvez-les.</h2>
 <p class='intro'>Tout se passe dans le logiciel ci-dessus, avec une liste de classe fictive. Vous n'avez pas besoin de l'IA pour cet essai.</p>
 <ol>
 <li>Onglet « 1. Ma clé » : cliquez sur <b>Générer une clé</b>, puis notez-la.</li>
 <li>Onglet « 2. Masquer les données » : cliquez sur <b>Exemple Excel</b>. Un fichier arrive dans vos téléchargements. Déposez-le dans le logiciel.</li>
 <li>Regardez les colonnes cochées, puis cliquez sur <b>Pseudonymiser les feuilles cochées et télécharger le classeur</b>.</li>
 <li>Cliquez sur <b>Sauvegarder les correspondances (JSON)</b>.</li>
-<li>Ouvrez le fichier <span class='mono'>_PSEUDO</span> dans Excel : reste-t-il un nom, une date de naissance ou un téléphone ?</li>
-<li>Onglet « 3. Retrouver mon fichier » : vérifiez votre clé, donnez la sauvegarde JSON et le fichier <span class='mono'>_PSEUDO</span>, puis cliquez sur <b>Rétablir les vrais noms et télécharger mon fichier</b>.</li>
+<li>Ouvrez le fichier <span class='mono'>_PSEUDO</span> dans Excel : reste-t-il une donnée personnelle (nom, date de naissance, téléphone…) ?</li>
+<li>Onglet « 3. Retrouver mon fichier » : vérifiez votre clé, donnez la sauvegarde JSON et le fichier <span class='mono'>_PSEUDO</span>, puis cliquez sur <b>Rétablir les vraies données et télécharger mon fichier</b>.</li>
 </ol>
 <div class='note ok'><b>C'est réussi quand</b> le dernier fichier affiche de nouveau « MARTIN Léa » sur la première ligne.</div>
 <div class='note stop'><b>La règle pour toute la formation, et après.</b> Un fichier Excel ou Word qui contient des données personnelles passe d'abord par ce logiciel, et vous relisez la copie avant de l'envoyer à l'IA. Le logiciel ne masque pas les PDF : un PDF qui contient des données personnelles ne se dépose pas dans l'IA. Les dossiers des ateliers sont fictifs.</div>

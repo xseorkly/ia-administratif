@@ -157,7 +157,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
 
     <div class="card">
       <h2>Sauvegarde des noms et des codes (JSON)</h2>
-      <p class="lead">Ce petit fichier JSON permet, avec votre clé, de retrouver les vrais noms après le travail de l’IA. Il doit être conservé sur votre ordinateur, jamais partagé avec l’IA.</p>
+      <p class="lead">Ce petit fichier JSON permet, avec votre clé, de retrouver les vraies données après le travail de l’IA. Il doit être conservé sur votre ordinateur, jamais partagé avec l’IA.</p>
       <div class="stats">
         <div class="stat"><b id="stN">0</b><span>jetons</span></div>
         <div class="stat"><b id="stC">–</b><span>catégories</span></div>
@@ -228,7 +228,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
       <label class="chk"><input type="checkbox" id="xTel" checked> Détecter les numéros de téléphone dans le texte libre</label>
       <label class="chk"><input type="checkbox" id="xDate"> Détecter toutes les dates (jj/mm/aaaa) dans le texte libre</label>
       <div class="note info" id="xPreserveNotice"><b>Conservation maximale (.xlsx) :</b> les cellules traitées sont modifiées dans les fichiers XML du classeur d’origine. Les styles, largeurs, tableaux, feuilles non traitées et autres composants sont conservés autant que possible. Les lignes et colonnes sensibles sont <b>vidées sur place</b> plutôt que décalées pour protéger les formules et la mise en page. Les anciennes valeurs de la table de chaînes partagées sont retirées du fichier.</div>
-      <div class="note warn"><b>Confidentialité :</b> les feuilles non cochées restent inchangées et peuvent contenir des informations personnelles. Les formules, notes, graphiques, noms de plages, propriétés et objets intégrés peuvent aussi contenir des données sensibles : vérifiez le fichier avant tout envoi à une IA.</div>
+      <div class="note warn"><b>Confidentialité :</b> les feuilles non cochées restent inchangées et peuvent contenir des informations personnelles. Les formules, notes, graphiques, noms de plages, propriétés et objets intégrés peuvent aussi contenir des données personnelles : vérifiez le fichier avant tout envoi à une IA.</div>
       <button class="btn primary" id="xGo" type="button">Pseudonymiser les feuilles cochées et télécharger le classeur</button>
     </div>
 
@@ -265,19 +265,19 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
   <!-- ============ 3. RESTAURER LE FICHIER ============ -->
   <section class="panel" id="panel-reid" hidden>
     <div class="card">
-      <h2>Retrouver mon fichier avec les vrais noms</h2>
+      <h2>Retrouver mon fichier avec les vraies données</h2>
       <p class="lead">Vous avez terminé votre travail avec l'IA ? Donnez simplement votre clé, la sauvegarde JSON et le fichier modifié par l'IA. Vous récupérerez un nouveau fichier avec les informations d'origine et les modifications de l'IA.</p>
       <div class="note info"><b>Il vous faut 3 éléments :</b> votre clé (celle du départ), le petit fichier <b>.json</b> de sauvegarde, et votre <b>fichier modifié par l’IA</b>. Le fichier Excel original n'est pas nécessaire.</div>
       <form id="reidSimpleForm" onsubmit="return false">
         <h3><label for="reidKey">1. Ma clé secrète</label></h3>
         <div class="row"><input id="reidKey" class="grow mono" type="password" autocomplete="off" spellcheck="false" placeholder="Collez ici votre clé d'origine" aria-label="Clé secrète utilisée pour masquer les données"><button type="button" class="btn" id="reidKeyToggle">Afficher</button></div>
         <h3><label for="reidJson">2. Ma sauvegarde JSON</label></h3>
-        <p class="kbd">C'est le fichier contenant les correspondances entre les vrais noms et les codes, protégé par votre clé.</p>
+        <p class="kbd">C'est le fichier contenant les correspondances entre les vraies données et les codes, protégé par votre clé.</p>
         <input type="file" id="reidJson" accept=".json,.pseudo,application/json" style="width:100%">
         <h3><label for="reidFile">3. Mon fichier travaillé par l’IA</label></h3>
         <p class="kbd">Sélectionnez la dernière version du document Excel, Word ou texte renvoyé par l'IA.</p>
         <input type="file" id="reidFile" accept=".xlsx,.xls,.ods,.xlsm,.csv,.docx,.txt,.md" style="width:100%">
-        <div class="row" style="margin-top:18px"><button type="button" class="btn primary" id="reidSimpleGo">Rétablir les vrais noms et télécharger mon fichier</button></div>
+        <div class="row" style="margin-top:18px"><button type="button" class="btn primary" id="reidSimpleGo">Rétablir les vraies données et télécharger mon fichier</button></div>
         <div id="reidSimpleMsg" role="status" aria-live="polite"></div>
       </form>
       <div class="note warn"><b>Confidentialité :</b> la clé et le JSON doivent rester sur votre ordinateur. Aucun des deux ne doit être donné à l’IA. Si un code a été modifié ou supprimé par l'IA, le logiciel ne pourra pas le retrouver automatiquement.</div>
@@ -286,10 +286,10 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
       <h2>Autre possibilité : rétablir un texte copié</h2>
       <p class="lead">Après avoir récupéré vos correspondances avec les trois éléments ci-dessus, vous pouvez aussi coller un texte contenant des codes.</p>
       <textarea id="rIn" placeholder="Collez ici la réponse de l'IA qui contient des codes comme [NOM_001]"></textarea>
-      <div class="row" style="margin-top:8px"><button class="btn" id="rGo" type="button">Rétablir les noms dans le texte</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="rGo" type="button">Rétablir les données dans le texte</button></div>
       <div id="rTxtMsg"></div>
       <div id="rOutWrap" class="hidden">
-        <h3>Texte avec les vrais noms</h3>
+        <h3>Texte avec les vraies données</h3>
         <textarea id="rOut" readonly></textarea>
         <div class="row" style="margin-top:8px"><button class="btn" id="rCopy" type="button">Copier</button><button class="btn" id="rDl" type="button">Télécharger (.txt)</button></div>
       </div>
@@ -305,7 +305,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
         <li><b>Pseudonymiser.</b> Excel : cochez les colonnes (ou les lignes) sensibles, et/ou repérez les cellules par leur mise en forme. Word : mettez les données en <span class="sample">gras italique souligné bleu</span> avant d'importer. L'outil remplace chaque donnée par un jeton, par exemple <span class="token">[NOM_001]</span>.</li>
         <li><b>Sauvegardez aussi le JSON.</b> Il contient les correspondances protégées par votre clé. Conservez-le sur votre ordinateur.</li>
         <li><b>Travailler avec l'IA.</b> Donnez-lui uniquement le fichier pseudonymisé et la consigne proposée.</li>
-        <li><b>Retrouver vos vrais noms.</b> Dans l’étape 3, entrez la clé, choisissez le JSON et choisissez le fichier modifié par l’IA. Un seul bouton restaure les valeurs.</li>
+        <li><b>Retrouver vos vraies données.</b> Dans l’étape 3, entrez la clé, choisissez le JSON et choisissez le fichier modifié par l’IA. Un seul bouton restaure les valeurs.</li>
       </ol>
     </div>
     <div class="card">
@@ -1396,7 +1396,7 @@ Consignes :
 
 Tâche : `;
   $('#pReport').innerHTML = `<div class="note ok"><b>${esc(name)}</b> téléchargé.<br>${lines.filter(Boolean).map(esc).join(' · ')}.</div>` +
-    (T.dirty ? `<div class="note warn"><b>IMPORTANT : sauvegardez maintenant le fichier JSON avec le bouton ci-dessous.</b> Avec votre clé, il permettra de récupérer les vrais noms après le travail de l’IA. Gardez ce JSON privé.</div>` : '');
+    (T.dirty ? `<div class="note warn"><b>IMPORTANT : sauvegardez maintenant le fichier JSON avec le bouton ci-dessous.</b> Avec votre clé, il permettra de récupérer les vraies données après le travail de l’IA. Gardez ce JSON privé.</div>` : '');
   $('#pDone').classList.remove('hidden');
   $('#pDone').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -1498,7 +1498,7 @@ $('#reidSimpleGo').addEventListener('click', async () => {
     note('#reidSimpleMsg','info',`<b>${n} correspondances chargées.</b> Rétablissement du document…`);
     await handleReid(file);
   } catch(e){ note('#reidSimpleMsg','err',esc(e.message)); }
-  finally{ btn.disabled = false; btn.textContent = 'Rétablir les vrais noms et télécharger mon fichier'; }
+  finally{ btn.disabled = false; btn.textContent = 'Rétablir les vraies données et télécharger mon fichier'; }
 });
 
 $('#rGo').addEventListener('click', () => {
