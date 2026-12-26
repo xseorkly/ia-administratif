@@ -91,12 +91,12 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <small>Formation des assistantes et assistants de direction · Réseau AEFE<br>Fehmi KLABI · Cédric DEANAZ</small>
 <nav><a href="../index.html">Accueil</a><a href="../index.html#programme">Programme des deux jours</a>
 <a href="../index.html#nouveautes">Nouveautés ChatGPT et Claude</a><a href="../diaporamas/les-skills/index.html">Diaporama · Les skills</a><a href="../diaporamas/creer-un-agent/index.html">Diaporama · Créer un agent</a>
-<a href="../pseudonymiseur/index.html" class=active>Le pseudonymiseur hors ligne</a>
+<a href="../pseudonymiseur/index.html" class=active>00 · Le pseudonymiseur hors ligne</a>
 <strong>Les neuf ateliers</strong><a href="../ateliers/01-radar-contrats/index.html">01 · Radar contrats</a><a href="../ateliers/02-computer-use/index.html">02 · L&#x27;IA prend mon ordinateur en main</a><a href="../ateliers/03-passation/index.html">03 · Passation du savoir-faire du service</a><a href="../ateliers/04-assistant-metier/index.html">04 · Je confie une procédure du service à un assistant IA</a><a href="../ateliers/05-automatisation/index.html">05 · Mon agent travaille sans moi</a><a href="../ateliers/06-pilotage-excel/index.html">06 · Je fais construire ma fenêtre de pilotage dans Excel</a><a href="../ateliers/07-application/index.html">07 · Je crée mon logiciel administratif</a><a href="../ateliers/08-grand-defi/index.html">08 · Grand défi · Horizon 2030</a><a href="../ateliers/09-conseil-etablissement/index.html">09 · Je prépare le conseil d&#x27;établissement</a>
 <strong>Ressources</strong><a href="../dossiers.html">Les neuf mallettes</a>
 <a href="../ressources/contexte-etablissement-LFI-Marie-Curie.pdf">Dossier de contexte (PDF)</a><a href="../ressources/banque-de-prompts.pdf">Banque de prompts (PDF)</a>
 <a href="../index.html#passeport">Passeport d'agent IA</a>
-<strong>Espace formateur</strong><a href="../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main"><header class="cover short" style="background-image:url('../assets/img/pseudo.jpg')"><div class="logos"><img src="../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt"><p class="kicker">Présentation · 30 min · Jour 1</p><h1>Le pseudonymiseur hors ligne<b>Faire travailler l'IA sans lui donner les noms</b></h1>
+<strong>Espace formateur</strong><a href="../formateur/index.html">🔒 Corrigés et cartes surprise</a></nav></aside><main id="main"><header class="cover short" style="background-image:url('../assets/img/pseudo.jpg')"><div class="logos"><img src="../ressources/logos/logo-aefe.png" alt="AEFE – Agence pour l'enseignement français à l'étranger"><img src="../ressources/logos/logo-irf-zese-aefe.png" alt="Institut régional de formation Europe du Sud-Est – AEFE"></div><div class="txt"><p class="kicker">00 · Présentation · 30 min · Jour 1</p><h1>Le pseudonymiseur hors ligne<b>Faire travailler l'IA sans lui donner les noms</b></h1>
 <p class="chapo">Un petit logiciel qui masque les noms, les dates, les adresses et les numéros d'un fichier Excel ou Word avant de le confier à une IA, puis qui remet les vraies informations dans le travail rendu. Un seul fichier, ouvert dans le navigateur : rien ne part sur Internet.</p><p><a class="btn light" href="#logiciel">Ouvrir le logiciel ↓</a><a class="btn ghost" href="pseudonymiseur-hors-ligne.html" download>↧ Télécharger le logiciel</a></p></div></header>
 
 
@@ -271,6 +271,23 @@ main .eyebrow{letter-spacing:.17em;color:#0A7D66}.alt{background:#F6F4F1}
 <div class='bar'><b>Pseudonymiseur hors ligne</b><div class='btns'><button type='button' class='sec' id='fs' hidden>⛶ Plein écran</button><a class='sec' href='pseudonymiseur-hors-ligne.html' target='_blank' rel='noopener'>↗ Nouvel onglet</a><a href='pseudonymiseur-hors-ligne.html' download>↧ Télécharger</a></div></div>
 <div class='start' id='start'><p><b>Le logiciel pèse 1 Mo.</b> Il se charge seulement quand vous le demandez.</p><button type='button' class='btn dark' id='open'>▶ Ouvrir le logiciel dans la page</button></div>
 </div>
+</div></section>
+
+<!-- ============ ESSAI ============ -->
+<section class='section' id='essai'><div class='wrap'>
+<div class='eyebrow'>À vous · 5 min</div>
+<h2>Masquez un fichier, puis retrouvez les noms.</h2>
+<p class='intro'>Tout se passe dans le logiciel ci-dessus, avec une liste de classe fictive. Vous n'avez pas besoin de l'IA pour cet essai.</p>
+<ol>
+<li>Onglet « 1. Ma clé » : cliquez sur <b>Générer une clé</b>, puis notez-la.</li>
+<li>Onglet « 2. Masquer les données » : cliquez sur <b>Exemple Excel</b>. Un fichier arrive dans vos téléchargements. Déposez-le dans le logiciel.</li>
+<li>Regardez les colonnes cochées, puis cliquez sur <b>Pseudonymiser les feuilles cochées et télécharger le classeur</b>.</li>
+<li>Cliquez sur <b>Sauvegarder les correspondances (JSON)</b>.</li>
+<li>Ouvrez le fichier <span class='mono'>_PSEUDO</span> dans Excel : reste-t-il un nom, une date de naissance ou un téléphone ?</li>
+<li>Onglet « 3. Retrouver mon fichier » : vérifiez votre clé, donnez la sauvegarde JSON et le fichier <span class='mono'>_PSEUDO</span>, puis cliquez sur <b>Rétablir les vrais noms et télécharger mon fichier</b>.</li>
+</ol>
+<div class='note ok'><b>C'est réussi quand</b> le dernier fichier affiche de nouveau « MARTIN Léa » sur la première ligne.</div>
+<div class='note stop'><b>La règle pour toute la formation, et après.</b> Un fichier Excel ou Word qui contient des données personnelles passe d'abord par ce logiciel, et vous relisez la copie avant de l'envoyer à l'IA. Le logiciel ne masque pas les PDF : un PDF qui contient des données personnelles ne se dépose pas dans l'IA. Les dossiers des ateliers sont fictifs.</div>
 </div></section>
 
 <!-- ============ ET ENSUITE ============ -->
