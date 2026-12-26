@@ -4,8 +4,8 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true"></script>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Diaporama · Créer un agent avec Claude – IA administrative 2.0</title>
-<meta name='description' content="Diaporama : comment créer un agent avec Claude en assemblant un projet, une skill, des connecteurs et une tâche programmée.">
+<title>Diaporama · Créer un agent avec Claude ou ChatGPT – IA administrative 2.0</title>
+<meta name='description' content="Diaporama : comment créer un agent avec Claude ou ChatGPT en assemblant un projet, une skill, des connecteurs et une tâche programmée.">
 <style>
 :root{--navy:#101c31;--navy2:#16243c;--mint:#cafd70;--light:#f4f7f5;--gray:#5d6b7b;--teal:#078879;--line:#dce4e4;--warn:#fff7e0;--warnb:#c49317;--ok:#e7f6ec;--okb:#2f8a52;--stop:#fdeceb;--stopb:#b23a2a}
 *{box-sizing:border-box}
@@ -70,6 +70,12 @@ pre .c{color:var(--mint);font-weight:700}
 .links{display:flex;gap:1.4cqw;flex-wrap:wrap;margin-top:2cqh}
 .links a{background:var(--mint);color:var(--navy);text-decoration:none;font-weight:900;font-size:2.5cqh;padding:1.4cqh 1.8cqw;border-radius:1.2cqh}
 .links a.g{background:transparent;color:#fff;border:1px solid #75879e}
+/* Deux outils côte à côte */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.tool{border:1px solid var(--line);border-top:1.1cqh solid #c8643c;border-radius:2.2cqh;padding:2.6cqh 2cqw 1.6cqh;background:#fff}
+.tool.g{border-top-color:#1d5a8a}.tool h3{font-size:3.8cqh;margin-bottom:2cqh}
+.tool .steps li{font-size:3cqh;margin-bottom:2cqh;padding-left:6.6cqh}
+.lead{font-size:3cqh;margin-bottom:2.4cqh}
 /* Navigation */
 .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid #33476a;background:#1b2b47cc;color:#fff;font-size:22px;font-weight:900;cursor:pointer;display:grid;place-items:center}
 .nav:hover{border-color:var(--mint)}.nav:disabled{opacity:.25;cursor:default}
@@ -98,8 +104,8 @@ body.fs .stage{inset:8px}body.fs .deck{width:min(100%,calc((100vh - 16px)*16/9))
 <!-- 1 -->
 <section class='slide dark'><div class='pad' style='justify-content:center'>
 <div class='kicker'>Diaporama · IA administrative 2.0</div>
-<h1>Créer un agent<br>avec Claude</h1>
-<p class='muted' style='font-size:3.4cqh;max-width:80%'>Il n'existe pas de bouton « Créer un agent ». Un agent s'assemble à partir de quatre briques que vous connaissez déjà, ou presque.</p>
+<h1>Créer un agent avec<br>Claude ou ChatGPT</h1>
+<p class='muted' style='font-size:3.4cqh;max-width:80%'>Dans les deux outils, un agent s'assemble à partir des quatre mêmes briques. Vous les connaissez déjà, ou presque.</p>
 </div><div class='foot'><span>Formation niveau 2 · IRF ZESE · AEFE</span><span>→ pour avancer</span></div></section>
 
 <!-- 2 -->
@@ -107,7 +113,7 @@ body.fs .stage{inset:8px}body.fs .deck{width:min(100%,calc((100vh - 16px)*16/9))
 <div class='kicker'>Point de départ</div>
 <h2>Un assistant répond. Un agent agit.</h2>
 <div class='vs'>
-<div class='box alt'><h3>💬 La conversation</h3><ul><li>Vous expliquez le contexte à chaque fois.</li><li>Vous copiez-collez les documents.</li><li>Claude répond, vous faites le reste.</li><li>Rien ne se passe si vous n'êtes pas là.</li></ul></div>
+<div class='box alt'><h3>💬 La conversation</h3><ul><li>Vous expliquez le contexte à chaque fois.</li><li>Vous copiez-collez les documents.</li><li>L'IA répond, vous faites le reste.</li><li>Rien ne se passe si vous n'êtes pas là.</li></ul></div>
 <div class='arrow'>→</div>
 <div class='box' style='border-color:var(--teal)'><h3>🤖 L'agent</h3><ul><li>Il connaît déjà son rôle et ses règles.</li><li>Il a ses documents de référence.</li><li>Il va chercher l'information dans vos outils.</li><li>Il peut travailler seul, à heure fixe.</li></ul></div>
 </div>
@@ -124,26 +130,32 @@ body.fs .stage{inset:8px}body.fs .deck{width:min(100%,calc((100vh - 16px)*16/9))
 <div class='brick b4'><div class='ico'>⏰</div><b class='q'>Quand agir ?</b><h3>La tâche programmée</h3><p>Il se lance seul, chaque lundi, chaque soir…</p></div>
 </div>
 <div class='formula'><span>📁 Projet</span>+<span>🧭 Skill</span>+<span>🔌 Connecteurs</span>+<span>⏰ Planification</span>=<span class='eq'>🤖 Agent</span></div>
+<p class='muted' style='font-size:2.4cqh;margin:2.2cqh 0 0;text-align:center'>ChatGPT Business, Enterprise et Edu ont aussi un menu <b>Agents</b> pour réunir ces briques au même endroit, si l'administrateur l'a activé.</p>
 </div></section>
 
 <!-- 4 -->
 <section class='slide'><div class='pad'>
 <div class='kicker'>Brique 1 · 📁 Le projet</div>
-<h2>Donner un rôle et une mémoire de travail.</h2>
-<div class='grid2'>
-<div><ol class='steps'>
-<li>Barre latérale : <span class='ui'>Projets</span>, puis <span class='ui'>Nouveau projet</span>. Donnez-lui un nom clair.</li>
-<li>Cliquez sur <span class='ui'>Définir les instructions du projet</span> : rôle, ton, règles, ce qu'il doit refuser.</li>
-<li>Déposez les documents de référence dans les <b>connaissances</b> : procédures, modèles, règlement.</li>
-<li>Partagez-le si besoin : <span class='ui'>Peut utiliser</span> ou <span class='ui'>Peut modifier</span>.</li>
+<h2>Donner un rôle et des documents.</h2>
+<p class='lead'>Les instructions et les documents du projet servent à <b>toutes les conversations ouvertes dans ce projet</b>.</p>
+<div class='two'>
+<div class='tool'><h3>✳ Dans Claude</h3><ol class='steps'>
+<li>Barre latérale : <span class='ui'>Projets</span>, puis <span class='ui'>Nouveau projet</span>.</li>
+<li>Cliquez sur <span class='ui'>Définir les instructions du projet</span> : rôle, ton, règles, interdits.</li>
+<li>Déposez les documents de référence : procédures, modèles, règlement.</li>
 </ol></div>
-<div class='box alt'><h3>Ce qu'il faut retenir</h3><p>Les instructions et les documents du projet s'appliquent à <b>toutes les conversations ouvertes dans ce projet</b>. Vous n'expliquez plus le contexte : il le connaît.</p><p>Un projet = un métier ou un dossier. Pas un projet « fourre-tout ».</p></div>
+<div class='tool g'><h3>◎ Dans ChatGPT</h3><ol class='steps'>
+<li>Barre latérale : à côté de <span class='ui'>Projets</span>, cliquez sur <span class='ui'>+</span>.</li>
+<li>Menu <span class='ui'>•••</span> › <span class='ui'>Paramètres du projet</span> : écrivez les mêmes instructions.</li>
+<li>Ajoutez les mêmes documents de référence.</li>
+</ol></div>
 </div>
+<div class='note'>Un projet = un métier ou un dossier. Pas un projet « fourre-tout ».</div>
 </div></section>
 
 <!-- 5 -->
 <section class='slide'><div class='pad'>
-<div class='kicker'>Brique 1 · 📁 Le projet</div>
+<div class='kicker'>Brique 1 · 📁 Le projet · le même texte dans les deux outils</div>
 <h2>Des instructions qui marchent.</h2>
 <div class='grid2'>
 <pre><span class='c'>RÔLE</span>
@@ -158,7 +170,7 @@ Tu prépares les réponses aux courriers adressés à la proviseure, à partir d
 - Si une information manque, tu poses la question.
 - Tu ne fais jamais d'envoi : tu proposes un brouillon.</pre>
 <div><ul class='check'><li><b>Un rôle précis</b>, pas « sois utile ».</li><li><b>Une mission</b> en une phrase.</li><li><b>Des règles</b> vérifiables.</li><li><b>Ce qu'il ne doit pas faire</b>, écrit noir sur blanc.</li><li><b>Quoi faire quand il ne sait pas</b> : demander, pas inventer.</li></ul>
-<div class='note ok' style='margin-top:2cqh'>Astuce : demandez à Claude de critiquer vos instructions avant de les enregistrer.</div></div>
+<div class='note ok' style='margin-top:2cqh'>Astuce : demandez à l'IA de critiquer vos instructions avant de les enregistrer.</div></div>
 </div>
 </div></section>
 
@@ -166,55 +178,65 @@ Tu prépares les réponses aux courriers adressés à la proviseure, à partir d
 <section class='slide'><div class='pad'>
 <div class='kicker'>Brique 2 · 🧭 La skill</div>
 <h2>Écrire une fois la façon de faire.</h2>
-<div class='grid2'>
-<div><p>Une skill est une <b>procédure écrite</b> (un fichier <span class='ui'>SKILL.md</span>) que Claude applique automatiquement quand la situation se présente. Pas besoin de programmer : c'est du texte.</p>
-<ol class='steps'>
-<li><b>Le plus simple :</b> décrivez votre procédure à Claude en conversation et demandez-lui d'en faire une skill.</li>
-<li><b>À la main :</b> menu <span class='ui'>Plugins</span> › <span class='ui'>Add</span> › <span class='ui'>Upload plugin</span>, puis importez le dossier en ZIP.</li>
-<li><b>Testez-la</b> avec plusieurs demandes différentes.</li>
+<p class='lead'>Une skill est une <b>procédure écrite</b>, que l'IA applique quand la situation se présente. Pas besoin de programmer : c'est du texte.</p>
+<div class='two'>
+<div class='tool'><h3>✳ Dans Claude</h3><ol class='steps'>
+<li>Décrivez votre procédure dans une conversation.</li>
+<li>Demandez : « Fais-en une skill. »</li>
+<li>Relisez, enregistrez, puis testez avec <span class='ui'>/</span>.</li>
 </ol></div>
-<pre><span class='c'>---
-name: accuse-reception
-description: À utiliser quand on doit répondre à un courrier de parent adressé à la direction.
----</span>
-1. Identifier l'objet et le service concerné.
-2. Vérifier le délai de réponse (règlement, art. 12).
-3. Rédiger l'accusé de réception (modèle AR-02).
-4. Lister ce qui doit être validé par la proviseure.</pre>
+<div class='tool g'><h3>◎ Dans ChatGPT</h3><ol class='steps'>
+<li>Tapez <span class='ui'>@skill-creator</span> et décrivez votre procédure.</li>
+<li>Répondez à ses questions.</li>
+<li>Relisez, enregistrez, puis testez avec <span class='ui'>@</span>.</li>
+</ol></div>
 </div>
-<div class='note'>La <b>description</b> est décisive : c'est elle que Claude lit pour savoir <b>quand</b> utiliser la skill. Soyez précis.</div>
+<div class='note'>Soignez la <b>description</b> : elle dit à l'IA <b>quand</b> se servir de la skill. Exemple : « À utiliser pour répondre à un courrier de parent adressé à la direction. » <a href='../les-skills/index.html'>Voir le diaporama Les skills</a></div>
 </div></section>
 
 <!-- 7 -->
 <section class='slide'><div class='pad'>
 <div class='kicker'>Brique 3 · 🔌 Les connecteurs</div>
 <h2>Lui donner accès aux bons outils.</h2>
-<div class='grid2'>
-<div><p>Un connecteur relie Claude à une application : <b>Google Drive, messagerie, agenda</b>… L'agent ne vous demande plus de copier-coller : il va lire lui-même la source.</p>
-<ul><li>Les <b>connecteurs</b> donnent l'accès aux outils.</li><li>Les <b>skills</b> apprennent à s'en servir correctement.</li><li>Les deux ensemble font un agent efficace.</li></ul></div>
-<div class='box alt'><h3>Le principe du moindre accès</h3><ul class='check'><li>Uniquement les sources nécessaires à la mission.</li><li>Lecture d'abord, écriture seulement si indispensable.</li><li>Des réponses <b>sourcées</b> : quel courriel, quel document.</li></ul><ul class='check cross'><li>Pas de messagerie entière « au cas où ».</li></ul></div>
+<p class='lead'>L'IA va lire elle-même la source : <b>Drive, messagerie, agenda</b>… Vous ne copiez-collez plus. ChatGPT parle d'« applications », rangées dans les plugins.</p>
+<div class='two'>
+<div class='tool'><h3>✳ Dans Claude</h3><ol class='steps'>
+<li>Ouvrez le menu <span class='ui'>Plugins</span> (ou <span class='ui'>Personnaliser</span> › <span class='ui'>Connecteurs</span>).</li>
+<li>Choisissez l'application et connectez le compte.</li>
+<li>Demandez-lui de citer le courriel ou le document utilisé.</li>
+</ol></div>
+<div class='tool g'><h3>◎ Dans ChatGPT</h3><ol class='steps'>
+<li>Ouvrez <span class='ui'>Paramètres</span> › <span class='ui'>Plugins</span>.</li>
+<li>Choisissez l'application et connectez le compte.</li>
+<li>Demandez-lui de citer le courriel ou le document utilisé.</li>
+</ol></div>
 </div>
-<div class='note'>Les connecteurs disponibles dépendent de votre offre et des réglages de l'établissement. Vous les avez manipulés dans l'atelier 01.</div>
+<div class='note'><b>Le moins d'accès possible :</b> seulement les sources utiles, en lecture d'abord. Les connecteurs disponibles dépendent de votre offre et des réglages de l'établissement.</div>
 </div></section>
 
 <!-- 8 -->
 <section class='slide'><div class='pad'>
 <div class='kicker'>Brique 4 · ⏰ La tâche programmée</div>
 <h2>Le laisser travailler sans vous.</h2>
-<div class='grid2'>
-<div><ol class='steps'>
+<p class='lead'>Vous donnez la consigne et la fréquence. Prévoyez aussi le cas « rien à signaler » : un bon agent sait se taire.</p>
+<div class='two'>
+<div class='tool'><h3>✳ Dans Claude</h3><ol class='steps'>
 <li>Barre latérale : <span class='ui'>Scheduled</span>, puis <span class='ui'>New task</span>.</li>
-<li>Choisissez <span class='ui'>Create with Claude</span> (il vous aide à rédiger) ou la configuration manuelle.</li>
-<li>Indiquez la consigne et la fréquence : chaque jour, chaque lundi à 8 h…</li>
-<li>Relisez les premiers résultats dans la liste des tâches.</li>
+<li>Choisissez <span class='ui'>Create with Claude</span> : il vous aide à rédiger.</li>
+<li>Relisez les premiers résultats. Offres payantes seulement.</li>
 </ol></div>
-<div class='box alt'><h3>Bon à savoir</h3><ul><li>Chaque exécution est une tâche à part, que vous relisez.</li><li>Elle utilise les mêmes connecteurs et skills que vous.</li><li>Fonction réservée aux offres payantes.</li><li>Prévoyez le cas « rien à signaler » : un bon agent sait se taire.</li></ul></div>
+<div class='tool g'><h3>◎ Dans ChatGPT</h3><ol class='steps'>
+<li>Barre latérale : <span class='ui'>Scheduled</span>, puis <span class='ui'>New task</span>.</li>
+<li>Ou demandez-le dans une conversation : « Chaque lundi à 8 h… »</li>
+<li>Relisez les premiers résultats. Le nombre de tâches dépend de l'offre.</li>
+</ol></div>
 </div>
+<div class='note'><b>Attention dans ChatGPT :</b> une tâche programmée ne lit pas les fichiers déposés dans le projet. Rangez les modèles dans Drive et connectez-le.</div>
 </div></section>
 
 <!-- 9 -->
 <section class='slide alt'><div class='pad'>
-<div class='kicker'>On assemble</div>
+<div class='kicker'>On assemble · dans Claude ou dans ChatGPT</div>
 <h2>Exemple : l'agent « Courrier de la direction ».</h2>
 <div class='flow'>
 <div><b>📁 Projet</b>Rôle de secrétariat, charte rédactionnelle, modèles de lettres, règlement intérieur.</div>
@@ -247,7 +269,7 @@ description: À utiliser quand on doit répondre à un courrier de parent adress
 <li>🤖 <b>Atelier 08</b> · Grand défi : trois agents, un seul rapport</li>
 </ul>
 <div class='links'><a href='../../ateliers/04-assistant-metier/index.html'>Commencer par l'atelier 04 ↗</a><a class='g' href='../../index.html#ateliers'>Tous les ateliers</a></div>
-<p class='muted' style='margin-top:3cqh;font-size:2.3cqh'>Les noms des menus évoluent vite : vérifiez sur support.claude.com avant chaque session.</p>
+<p class='muted' style='margin-top:3cqh;font-size:2.3cqh'>Les noms des menus évoluent vite : vérifiez sur support.claude.com et help.openai.com avant chaque session.</p>
 </div><div class='foot'><span>Formation créée par Fehmi Klabi et Cédric Deanaz · Contenu élaboré avec l'outil d'IA Claude</span><span>Fin</span></div></section>
 
 </div></main>
