@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true"></script>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Diaporama · Pourquoi un agent ? 12 exemples – IA administrative 2.0</title>
+<meta name='description' content="Diaporama : pourquoi confier une tâche à un agent IA, avec douze exemples de gestion et de secrétariat dans un établissement scolaire.">
+<style>
+:root{--navy:#101c31;--navy2:#16243c;--mint:#cafd70;--light:#f4f7f5;--gray:#5d6b7b;--teal:#078879;--line:#dce4e4;--warn:#fff7e0;--warnb:#c49317;--ok:#e7f6ec;--okb:#2f8a52;--stop:#fdeceb;--stopb:#b23a2a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--navy);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+a{color:inherit}
+/* Barre */
+.top{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;color:#dfe8f1;z-index:10;font-size:13px}
+.top a{text-decoration:none;font-weight:800}.top .brand{color:#fff}.top .brand span{color:var(--mint)}
+.top .tools{display:flex;gap:8px;align-items:center}
+.top button{border:1px solid #33476a;background:#1b2b47;color:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-weight:800;cursor:pointer}
+.top button:hover{border-color:var(--mint)}
+.counter{font-variant-numeric:tabular-nums;color:#b9c8d8;min-width:52px;text-align:right}
+/* Scène */
+.stage{position:fixed;inset:52px 0 46px 0;display:grid;place-items:center;padding:0 16px}
+.deck{position:relative;width:min(100%,calc((100vh - 120px)*16/9));aspect-ratio:16/9;max-height:100%}
+.slide{position:absolute;inset:0;background:#fff;border-radius:18px;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility 0s .35s;display:flex;flex-direction:column;container-type:size}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.slide.prev{transform:translateX(-30px)}
+/* Typographie relative à la diapositive */
+.pad{padding:5.5cqh 6cqw;flex:1;display:flex;flex-direction:column;min-height:0}
+.kicker{font-size:2.3cqh;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--teal)}
+h1{font-size:9cqh;line-height:1.05;letter-spacing:-.04em;margin:2.5cqh 0}
+h2{font-size:6.2cqh;line-height:1.08;letter-spacing:-.035em;margin:1.2cqh 0 3cqh}
+h3{font-size:3.4cqh;margin:0 0 1cqh;letter-spacing:-.02em}
+p,li{font-size:2.95cqh}p{margin:0 0 1.6cqh}
+ul,ol{margin:0;padding-left:3.4cqh}li{margin:0 0 1.1cqh}
+.muted{color:var(--gray)}
+small{font-size:2.3cqh}
+.dark{background:var(--navy);color:#fff}.dark .kicker{color:var(--mint)}.dark .muted{color:#b9c8d8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqh 2.6cqw;flex:1;min-height:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.box{border:1px solid var(--line);border-radius:2.2cqh;padding:2.8cqh 2.2cqw;background:#fff}
+.box p,.box li{font-size:2.6cqh;color:var(--gray)}
+.alt{background:var(--light)}
+.num{display:inline-grid;place-items:center;width:5.4cqh;height:5.4cqh;border-radius:50%;background:var(--navy);color:var(--mint);font-weight:900;font-size:2.8cqh;margin-bottom:1.4cqh}
+.brick{border-radius:2.2cqh;padding:4cqh 1.8cqw 5cqh;display:flex;flex-direction:column;border-top:1.1cqh solid var(--teal);background:var(--light)}
+.brick .ico{font-size:7.5cqh;line-height:1;margin-bottom:1.4cqh}
+.brick p{font-size:2.9cqh;color:var(--gray);margin:0}
+.brick b.q{display:block;font-size:2.4cqh;color:var(--teal);margin-bottom:1cqh;text-transform:uppercase;letter-spacing:.08em}
+.b2{border-color:#6b3fa0}.b2 b.q{color:#6b3fa0}.b3{border-color:#1d5a8a}.b3 b.q{color:#1d5a8a}.b4{border-color:var(--warnb)}.b4 b.q{color:#9a6a00}
+.formula{display:flex;align-items:center;justify-content:center;gap:1.4cqw;flex-wrap:wrap;margin-top:auto;font-weight:900;font-size:3cqh}
+.formula span{background:var(--light);border:1px solid var(--line);border-radius:1.4cqh;padding:1.2cqh 1.6cqw}
+.formula span.eq{background:var(--mint);border-color:var(--mint)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:6.4cqh;margin-bottom:2cqh;min-height:4.6cqh}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.2cqh;width:4.6cqh;height:4.6cqh;border-radius:50%;background:var(--navy);color:var(--mint);font-weight:900;display:grid;place-items:center;font-size:2.5cqh}
+.ui{font-weight:800;background:#eef2f5;border:1px solid #d6dee5;border-radius:.8cqh;padding:0 .8cqh;white-space:nowrap}
+pre{margin:0;white-space:pre-wrap;background:var(--navy);color:#e1fbe7;border-radius:1.8cqh;padding:2.6cqh 2.2cqw;font:2.45cqh/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+pre .c{color:var(--mint);font-weight:700}
+.note{background:var(--warn);border-left:.8cqh solid var(--warnb);border-radius:1cqh;padding:1.8cqh 2cqw;font-size:2.6cqh;margin-top:auto}
+.note.ok{background:var(--ok);border-color:var(--okb)}.note.stop{background:var(--stop);border-color:var(--stopb)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:2cqw;align-items:stretch;flex:1;min-height:0}
+.vs .arrow{display:grid;place-items:center;font-size:7cqh;color:var(--teal);font-weight:900}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:1cqh 0 2.4cqh}
+.flow div{background:var(--light);border-radius:1.8cqh;padding:2.2cqh 1.4cqw;font-size:2.5cqh;color:var(--gray)}
+.flow b{display:block;color:var(--navy);font-size:2.8cqh;margin-bottom:.6cqh}
+.check li{list-style:none;position:relative;padding-left:4.6cqh}
+.check{padding-left:0}.check li::before{content:"✓";position:absolute;left:0;color:var(--okb);font-weight:900}
+.cross li::before{content:"✕";color:var(--stopb)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:0 6cqw 3cqh;font-size:2cqh;color:#9aa8b5}
+.dark .foot{color:#7f93ab}
+.links{display:flex;gap:1.4cqw;flex-wrap:wrap;margin-top:2cqh}
+.links a{background:var(--mint);color:var(--navy);text-decoration:none;font-weight:900;font-size:2.5cqh;padding:1.4cqh 1.8cqw;border-radius:1.2cqh}
+.links a.g{background:transparent;color:#fff;border:1px solid #75879e}
+/* Deux outils côte à côte */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.tool{border:1px solid var(--line);border-top:1.1cqh solid #c8643c;border-radius:2.2cqh;padding:2.6cqh 2cqw 1.6cqh;background:#fff}
+.tool.g{border-top-color:#1d5a8a}.tool h3{font-size:3.8cqh;margin-bottom:2cqh}
+.tool .steps li{font-size:3cqh;margin-bottom:2cqh;padding-left:6.6cqh}
+.lead{font-size:3cqh;margin-bottom:2.4cqh}
+/* Pourquoi un agent : compléments */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}.pleine{flex:1;min-height:0}
+.box.alt{background:var(--light)}
+.tab{width:100%;border-collapse:collapse}.tab th{text-align:left;font-size:2.5cqh;color:var(--teal);padding:0 1.4cqw 1.2cqh 0;border-bottom:.35cqh solid var(--navy)}
+.tab td{font-size:2.8cqh;line-height:1.35;vertical-align:top;padding:1.7cqh 1.4cqw 1.7cqh 0;border-bottom:1px solid var(--line)}
+.tab .fort td{font-weight:800;background:var(--ok);padding-left:1cqw}
+.gros{display:block;font-size:7.6cqh;line-height:1.1;letter-spacing:-.04em;color:var(--teal);margin-bottom:1.6cqh;white-space:nowrap}.gros.amb{color:#9a6a00}
+.src{font-size:2.3cqh;margin:auto 0 0;padding-top:1.6cqh}
+.box .et{font-size:2.3cqh;font-weight:800;color:var(--teal);margin:0 0 .3cqh}
+.cas,.grid2>.box{display:flex;flex-direction:column}.cas h3{font-size:3.2cqh;line-height:1.2;margin-bottom:1.6cqh}
+.cas h3 span{display:inline-grid;place-items:center;min-width:5cqh;height:5cqh;padding:0 .8cqh;border-radius:2.5cqh;background:var(--navy);color:var(--mint);font-size:2.5cqh;margin-right:1.2cqh}
+.box .vous{margin-top:auto;background:var(--teal);color:#fff;border-radius:1.4cqh;padding:1.6cqh 1.6cqw;font-size:2.6cqh;line-height:1.35}.box .vous b{display:block;font-size:2.3cqh}
+.liste .box p{color:var(--navy);margin-bottom:1.3cqh}.liste .box b{display:inline-block;min-width:4cqh;color:var(--teal)}
+.brick b.q{text-transform:none;letter-spacing:0;font-size:2.5cqh}
+.brick.stopb{background:var(--teal);color:#fff}.brick.stopb p,.brick.stopb b.q{color:#fff}
+.brick.rouge{border-color:var(--stopb);background:var(--stop)}.brick.rouge b.q{color:var(--stopb)}
+.steps.larges li{display:grid;grid-template-columns:27% 1fr;font-size:3cqh;margin-bottom:3cqh}.steps.larges span{color:var(--gray)}
+.tab:not(.fiche) td{font-size:3.1cqh;padding-top:2cqh;padding-bottom:2cqh}.cas p:not(.et),.grid2>.box p:not(.et),.grid2>.box li{font-size:2.85cqh;color:#3f4c5c}.cas .vous{font-size:2.8cqh}.liste .box p{font-size:3cqh}.pleine .cas p:not(.et){font-size:2.7cqh}
+.fiche td{padding-top:1.2cqh;padding-bottom:1.2cqh}
+.fiche textarea{width:100%;height:6cqh;resize:none;border:1px solid #b9c8d8;border-radius:1cqh;background:#fff;color:var(--navy);font-family:inherit;font-size:2.4cqh;line-height:1.4;padding:1cqh 1cqw}
+.fiche textarea:focus{outline:.4cqh solid var(--mint);border-color:var(--teal)}
+/* Navigation */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid #33476a;background:#1b2b47cc;color:#fff;font-size:22px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.nav:hover{border-color:var(--mint)}.nav:disabled{opacity:.25;cursor:default}
+#prevBtn{left:10px}#nextBtn{right:10px}
+.bottom{position:fixed;inset:auto 0 0 0;height:46px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#b9c8d8;font-size:12px}
+.bar{flex:1;height:5px;background:#24365a;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.dots{display:flex;gap:6px}.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#3a4e72;padding:0;cursor:pointer}.dots button.on{background:var(--mint)}
+.hint{white-space:nowrap}
+body.fs .top,body.fs .bottom{opacity:0;transition:opacity .3s}body.fs:hover .top,body.fs:hover .bottom{opacity:1}
+body.fs .stage{inset:8px}body.fs .deck{width:min(100%,calc((100vh - 16px)*16/9))}
+@media(max-width:700px){.hint,.dots,.top .brand{display:none}.nav{width:38px;height:38px;font-size:18px;top:auto;bottom:54px;transform:none}.stage{padding:0 8px}}
+@media print{html,body{overflow:visible;height:auto;background:#fff}.top,.bottom,.nav{display:none}.stage{position:static;padding:0}.deck{width:100%;aspect-ratio:auto}.slide{position:relative;opacity:1;visibility:visible;transform:none;aspect-ratio:16/9;page-break-after:always;border:1px solid #ccc;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class='top'>
+<a class='brand' href='../../index.html#nouveautes'>← ✳ IA <span>ADMINISTRATIVE 2.0</span></a>
+<div class='tools'><span class='counter' id='counter'>1 / 1</span><button type='button' id='fsBtn' title='Plein écran (touche F)'>⛶ Plein écran</button></div>
+</div>
+
+<button class='nav' id='prevBtn' type='button' aria-label='Diapositive précédente'>‹</button>
+<button class='nav' id='nextBtn' type='button' aria-label='Diapositive suivante'>›</button>
+
+<main class='stage'><div class='deck' id='deck' aria-live='polite'>
+
+<!-- 1 -->
+<section class='slide dark'><div class='pad' style='justify-content:center'>
+<div class='kicker'>Diaporama · IA administrative 2.0</div>
+<h1>Pourquoi un agent ?<br>12 exemples de gestion</h1>
+<p class='muted' style='font-size:3.4cqh;max-width:80%'>Des tâches du quotidien à confier à l'IA, en gardant la décision.</p>
+</div><div class='foot'><span>Formation niveau 2 · IRF ZESE · AEFE</span><span>→ pour avancer</span></div></section>
+
+<!-- 2 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>L'objectif</div>
+<h2>Ce que vous aurez en main à la fin.</h2>
+<p class='lead'>Passer de « l'IA m'aide à écrire » à « l'IA prépare le travail, je valide ».</p>
+<div class='grid3'>
+<div class='brick'><div class='ico'>💡</div><b class='q'>Comprendre</b><h3>Ce qu'est un agent</h3><p>Ce qu'il fait de plus qu'une conversation avec ChatGPT ou Claude.</p></div>
+<div class='brick b3'><div class='ico'>🔎</div><b class='q'>Repérer</b><h3>Une tâche de votre service</h3><p>Répétitive, avec des règles claires, et facile à vérifier.</p></div>
+<div class='brick b4'><div class='ico'>✋</div><b class='q'>Décider</b><h3>Les limites que vous fixez</h3><p>Ce que l'agent prépare, ce qu'il ne fait jamais, et qui valide.</p></div>
+</div>
+</div></section>
+
+<!-- 3 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Pourquoi</div>
+<h2>Le temps part dans les petits gestes.</h2>
+<p class='lead'>Prenons une seule relance d'impayé. Écrire le mail n'est qu'une partie du travail.</p>
+<table class='tab'><thead><tr><th style='width:41%'>Le geste</th><th style='width:27%'>Ce qu'il demande</th><th>Qui peut le préparer ?</th></tr></thead><tbody>
+<tr><td>Ouvrir le tableau et repérer les retards</td><td>De la régularité</td><td>🤖 L'agent</td></tr>
+<tr><td>Vérifier si le paiement est arrivé</td><td>De croiser deux sources</td><td>🤖 L'agent, puis vous contrôlez</td></tr>
+<tr><td>Retrouver la dernière relance envoyée</td><td>De la mémoire</td><td>🤖 L'agent</td></tr>
+<tr><td>Adapter le ton et écrire le mail</td><td>Un modèle et du tact</td><td>🤖 L'agent, puis vous relisez</td></tr>
+<tr class='fort'><td>Décider d'attendre, d'appeler ou d'insister</td><td>Votre jugement</td><td>👤 Vous seul·e</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 4 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Premiers retours</div>
+<h2>Ce que l'on observe dans l'administration.</h2>
+<p class='lead'>Ces chiffres portent sur des <b>assistants</b> IA. Ils ne mesurent pas encore des agents qui agissent seuls.</p>
+<div class='grid3'>
+<div class='box alt'><b class='gros'>66 %</b><p>des testeurs de l'Assistant IA de l'État déclarent gagner du temps. 19&nbsp;% ne voient pas d'effet et 6&nbsp;% disent en perdre.</p></div>
+<div class='box alt'><b class='gros'>19 → 3 jours</b><p>de délai moyen de réponse aux usagers sur « Services publics&nbsp;+ », avec des outils d'IA documentaire.</p></div>
+<div class='box alt'><b class='gros amb'>76 %</b><p>citent le risque d'erreur, première inquiétude des testeurs. D'où la validation humaine.</p></div>
+</div>
+<p class='muted src'>Sources : <a href='https://www.modernisation.gouv.fr/files/2026-06/Synthese-evaluation-experimentation-Assistant-IA.pdf' target='_blank' rel='noopener'>DITP, évaluation de l'Assistant IA</a>, juin 2026 (déclaratif, deux ministères) ; <a href='https://www.igas.gouv.fr/sites/igas/files/2026-07/Rapport%20IGF-IGAS-IGA%20D%C3%A9ploiement%20IA%20dans%20AP%20%28synth%C3%A8se%20et%20recommandations%29_0.pdf' target='_blank' rel='noopener'>rapport IGF-IGAS-IGA</a>, juillet 2026.</p>
+</div></section>
+
+<!-- 5 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Trois façons de travailler · l'exemple des impayés</div>
+<h2>De la conversation à l'agent.</h2>
+<table class='tab'><thead><tr><th style='width:17%'></th><th style='width:25%'>💬 La conversation</th><th style='width:27%'>🧭 L'assistant (atelier 04)</th><th>🤖 L'agent</th></tr></thead><tbody>
+<tr><td><b>Ce qu'il sait</b></td><td>Ce que vous collez</td><td>Vos règles et vos modèles</td><td>Vos règles, vos modèles et vos sources à jour</td></tr>
+<tr><td><b>Qui le lance</b></td><td>Vous, à chaque fois</td><td>Vous, à chaque dossier</td><td>Une heure fixe, chaque jour ou chaque semaine</td></tr>
+<tr><td><b>Ce qu'il rend</b></td><td>Un texte</td><td>Un dossier vérifié, règle citée</td><td>Les brouillons prêts et la liste des cas à voir</td></tr>
+<tr><td><b>Votre rôle</b></td><td>Tout le reste</td><td>Donner les pièces, contrôler</td><td>Valider, corriger, décider</td></tr>
+</tbody></table>
+<div class='note ok'>L'agent, c'est l'assistant de l'atelier 04, plus l'accès à vos outils et une heure de départ.</div>
+</div></section>
+
+<!-- 6 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Comment il travaille</div>
+<h2>Quatre temps, un point d'arrêt.</h2>
+<p class='lead'>Le même circuit sert pour les douze exemples.</p>
+<div class='grid4'>
+<div class='brick'><div class='ico'>⏰</div><b class='q'>1 · Il démarre</b><h3>Le déclencheur</h3><p>Chaque lundi à 8 h, ou plusieurs fois par jour pour une boîte mail.</p></div>
+<div class='brick b3'><div class='ico'>📂</div><b class='q'>2 · Il lit</b><h3>Les sources</h3><p>Le tableau, la messagerie, le dossier partagé. Seulement ceux que vous autorisez.</p></div>
+<div class='brick b2'><div class='ico'>📝</div><b class='q'>3 · Il prépare</b><h3>Les brouillons</h3><p>Mail, tableau, document, avec la règle appliquée et la source.</p></div>
+<div class='brick stopb'><div class='ico'>✋</div><b class='q'>4 · Vous validez</b><h3>Le point d'arrêt</h3><p>Rien ne part, ne se paie et ne se signe sans vous.</p></div>
+</div>
+</div></section>
+
+<!-- 7 -->
+<section class='slide alt'><div class='pad'>
+<div class='kicker'>12 exemples</div>
+<h2>Lequel vous prend le plus de temps ?</h2>
+<p class='lead'>Notez son numéro : il servira à la fin.</p>
+<div class='grid3 liste'>
+<div class='box'><h3>💶 L'argent</h3><p><b>1</b> Relancer les impayés</p><p><b>2</b> Comparer des devis</p><p><b>3</b> Rapprocher facture et commande</p><p><b>4</b> Répondre à une demande de devis</p><p><b>5</b> Préparer une facture</p><p><b>6</b> Surveiller les contrats</p></div>
+<div class='box'><h3>🗂️ Les dossiers</h3><p><b>7</b> Compléter les inscriptions</p><p><b>8</b> Instruire les conventions d'intervenants</p><p><b>9</b> Suivre les pièces d'un voyage scolaire</p></div>
+<div class='box'><h3>📬 Le quotidien</h3><p><b>10</b> Trier la boîte du secrétariat</p><p><b>11</b> Suivre les décisions de réunion</p><p><b>12</b> Faire le point sur la maintenance</p></div>
+</div>
+</div></section>
+
+<!-- 8 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Exemple 1 · vu de près</div>
+<h2>Relancer les impayés.</h2>
+<div class='grid2'>
+<div class='box alt'><h3>🤖 Lundi, 8 h 05 : le compte rendu de l'agent</h3><ul><li>14 factures échues, dont 3 réglées ce week-end : je les écarte.</li><li>8 brouillons prêts : 5 premiers rappels, 3 seconds rappels.</li><li><b>3 situations à voir avec vous :</b> une contestation, une demande d'échéancier, une adresse mail en erreur.</li></ul>
+<div class='vous'><b>Vous</b>Relire les 8 brouillons, traiter les 3 situations, puis envoyer.</div></div>
+<div class='box'><p class='et'>Brouillon n° 3 · premier rappel</p><p><b>Objet : facture 2026-0412, échéance du 15 octobre</b></p><p>Madame, Monsieur,</p><p>Sauf erreur de notre part, la facture 2026-0412 de 1 240 €, échue le 15 octobre, reste à régler.</p><p>Si votre paiement est parti ces derniers jours, ne tenez pas compte de ce message. En cas de difficulté, le service de gestion est à votre écoute.</p><p class='et'>Source : tableau de suivi, ligne 27 · Modèle : rappel 1</p></div>
+</div>
+<p class='muted src'>Exemple fictif. Le calendrier et les modèles suivent le règlement financier de l'établissement et les consignes de l'agent comptable.</p>
+</div></section>
+
+<!-- 9 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Acheter</div>
+<h2>Comparer, puis contrôler.</h2>
+<div class='grid2'>
+<div class='box alt cas'><h3><span>2</span>Comparer des devis fournisseurs</h3><p class='et'>Aujourd'hui</p><p>Trois devis, trois présentations. On recopie les prix dans un tableau et on relance celui qui n'a pas répondu.</p><p class='et'>🤖 L'agent</p><p>Il prépare la relance des devis manquants, aligne prix, délais et garanties, et signale ce qui n'est pas comparable : port, installation, TVA.</p><div class='vous'><b>Vous</b>Vous proposez le fournisseur et faites signer la commande.</div></div>
+<div class='box alt cas'><h3><span>3</span>Rapprocher facture et commande</h3><p class='et'>Aujourd'hui</p><p>On cherche le bon de commande, puis le bon de livraison, et on compare ligne à ligne.</p><p class='et'>🤖 L'agent</p><p>Il réunit les trois pièces et liste les écarts : quantité, prix, facture en double, livraison non signée, RIB différent.</p><div class='vous'><b>Vous</b>Vous faites trancher chaque écart et transmettez au paiement.</div></div>
+</div>
+<p class='muted src'>Un RIB modifié se vérifie toujours par téléphone, au numéro déjà connu, jamais à celui indiqué dans le mail.</p>
+</div></section>
+
+<!-- 10 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Facturer</div>
+<h2>Du mail reçu à la facture prête.</h2>
+<div class='grid2'>
+<div class='box alt cas'><h3><span>4</span>Répondre à une demande de devis</h3><p class='et'>Aujourd'hui</p><p>Une association veut louer l'auditorium. Il manque la date, l'horaire ou le nombre de personnes : trois mails avant de chiffrer.</p><p class='et'>🤖 L'agent</p><p>Il repère ce qui manque et prépare la question en un seul mail. Quand tout y est, il remplit le devis avec votre grille de tarifs.</p><div class='vous'><b>Vous</b>Vous vérifiez la disponibilité et envoyez le devis validé.</div></div>
+<div class='box alt cas'><h3><span>5</span>Préparer une facture</h3><p class='et'>Aujourd'hui</p><p>On ressaisit le devis accepté : client, dates, montants, références.</p><p class='et'>🤖 L'agent</p><p>Il reprend le devis accepté, prépare les lignes et signale ce qui a changé depuis : durée, remise, prestation ajoutée.</p><div class='vous'><b>Vous</b>Vous validez. Le logiciel comptable donne le numéro et émet la facture.</div></div>
+</div>
+<p class='muted src'>Règle à écrire noir sur blanc : hors de la grille de tarifs, l'agent ne propose aucun prix. Il vous transmet la demande.</p>
+</div></section>
+
+<!-- 11 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Anticiper</div>
+<h2>Échéances et pièces manquantes.</h2>
+<div class='grid2'>
+<div class='box alt cas'><h3><span>6</span>Surveiller les contrats</h3><p class='et'>Aujourd'hui</p><p>On découvre qu'un contrat s'est reconduit tout seul, une fois le préavis passé.</p><p class='et'>🤖 L'agent</p><p>Chaque mois, il relit le registre, calcule les dates limites de préavis et annonce celles qui tombent dans les 90 jours.</p><div class='vous'><b>Vous</b>Vous proposez à la direction : reconduire, renégocier ou arrêter.</div></div>
+<div class='box alt cas'><h3><span>7</span>Compléter les inscriptions</h3><p class='et'>Aujourd'hui</p><p>On ouvre chaque dossier pour voir ce qui manque, puis on écrit à chaque famille.</p><p class='et'>🤖 L'agent</p><p>À partir d'un tableau de pièces cochées, il prépare un mail par famille avec la seule liste de ce qui manque et la date limite.</p><div class='vous'><b>Vous</b>Vous relisez et envoyez. Les cas délicats restent pour vous.</div></div>
+</div>
+<p class='muted src'>Exemple 6 : voir l'<a href='../../ateliers/01-radar-contrats/index.html'>atelier 01</a>. Exemple 7 : l'agent lit le tableau « reçu / manquant », jamais les pièces d'identité ni les documents médicaux.</p>
+</div></section>
+
+<!-- 12 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Instruire</div>
+<h2>Appliquer la procédure à chaque dossier.</h2>
+<div class='grid2'>
+<div class='box alt cas'><h3><span>8</span>Instruire les conventions</h3><p class='et'>Aujourd'hui</p><p>Délai, assurance, honorabilité, coût, signataire : les mêmes vérifications à refaire pour chaque intervenant.</p><p class='et'>🤖 L'agent</p><p>Il contrôle chaque point, cite la règle appliquée, classe la demande et prépare la convention sans la signer.</p><div class='vous'><b>Vous</b>Vous vérifiez les pièces sensibles et transmettez au signataire.</div></div>
+<div class='box alt cas'><h3><span>9</span>Suivre un voyage scolaire</h3><p class='et'>Aujourd'hui</p><p>Autorisations, acomptes, réservations, budget : l'information est répartie entre plusieurs personnes.</p><p class='et'>🤖 L'agent</p><p>Il tient un état unique : reçu, manquant, en retard, dépensé. Il prépare le rappel au professeur organisateur.</p><div class='vous'><b>Vous</b>Vous alertez la direction si le budget ou les délais dérapent.</div></div>
+</div>
+<p class='muted src'>Exemple 8 : c'est la procédure travaillée à l'<a href='../../ateliers/04-assistant-metier/index.html'>atelier 04</a>.</p>
+</div></section>
+
+<!-- 13 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Suivre</div>
+<h2>Ne rien laisser passer au quotidien.</h2>
+<div class='grid3 pleine'>
+<div class='box alt cas'><h3><span>10</span>Trier la boîte du secrétariat</h3><p class='et'>Aujourd'hui</p><p>L'urgent se perd au milieu du reste.</p><p class='et'>🤖 L'agent</p><p>Il classe : à traiter, à transmettre, pour information. Il prépare les accusés de réception.</p><div class='vous'><b>Vous</b>Vous traitez l'urgent et relisez les réponses.</div></div>
+<div class='box alt cas'><h3><span>11</span>Suivre les décisions de réunion</h3><p class='et'>Aujourd'hui</p><p>Une décision est prise, puis personne ne sait où elle en est.</p><p class='et'>🤖 L'agent</p><p>Il tire du relevé qui fait quoi et pour quand, puis prépare un rappel avant l'échéance.</p><div class='vous'><b>Vous</b>Vous validez la liste avant sa diffusion.</div></div>
+<div class='box alt cas'><h3><span>12</span>Faire le point sur la maintenance</h3><p class='et'>Aujourd'hui</p><p>On compare deux exports de demandes à la main.</p><p class='et'>🤖 L'agent</p><p>Chaque lundi, il compare et tient une page : urgences, retards, demandes rouvertes.</p><div class='vous'><b>Vous</b>Vous vérifiez les alertes et relancez l'équipe.</div></div>
+</div>
+<p class='muted src'>Exemple 12 : c'est l'<a href='../../ateliers/05-automatisation/index.html'>atelier 05</a>, Mon agent travaille sans moi.</p>
+</div></section>
+
+<!-- 14 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Les limites</div>
+<h2>Jusqu'où le laisser aller ?</h2>
+<p class='lead'>On ouvre un droit après l'autre, quand le précédent a fait ses preuves.</p>
+<div class='grid3'>
+<div class='brick'><div class='ico'>📝</div><b class='q'>Dès le premier jour</b><h3>Il lit et prépare</h3><p>Des brouillons, des tableaux, des alertes. Vous relisez tout.</p></div>
+<div class='brick b4'><div class='ico'>📤</div><b class='q'>Plus tard, si la direction l'accepte</b><h3>Il envoie le plus simple</h3><p>Un accusé de réception type, par exemple, avec une trace de chaque envoi. Dans la formation, il n'envoie rien.</p></div>
+<div class='brick rouge'><div class='ico'>⛔</div><b class='q'>Jamais</b><h3>Il n'engage pas l'établissement</h3><p>Ni signer, ni payer, ni changer un RIB, ni supprimer, ni obéir à une consigne trouvée dans un mail.</p></div>
+</div>
+<div class='note stop'><b>Données réelles de familles, d'élèves ou de personnels :</b> seulement dans un outil autorisé, après accord du référent RGPD.</div>
+</div></section>
+
+<!-- 15 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>Parlons-en</div>
+<h2>Les questions que l'on se pose tous.</h2>
+<table class='tab'><tbody>
+<tr><td style='width:35%'><b>« Et s'il se trompe ? »</b></td><td>Cela arrivera. C'est pourquoi il prépare des brouillons et cite sa source : vous pouvez voir l'erreur avant l'envoi.</td></tr>
+<tr><td><b>« Va-t-il me remplacer ? »</b></td><td>Il prend la recherche, la recopie et les rappels. Il ne connaît ni les familles, ni les équipes, ni l'histoire d'un dossier.</td></tr>
+<tr><td><b>« Est-ce que je gagne vraiment du temps ? »</b></td><td>Pas la première semaine : il faut écrire les règles et tester. Mesurez avant et après, sur une seule tâche.</td></tr>
+<tr><td><b>« Faut-il savoir programmer ? »</b></td><td>Non. Il faut savoir expliquer sa procédure à un nouveau collègue, par écrit.</td></tr>
+<tr><td><b>« Nos données sont-elles protégées ? »</b></td><td>Cela dépend de l'outil et du contrat. La question se pose au référent RGPD avant de commencer.</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 16 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>La méthode</div>
+<h2>Une tâche, cinq étapes.</h2>
+<ol class='steps larges'>
+<li><b>Choisir</b><span>Une tâche fréquente, avec des règles écrites, dont l'erreur se rattrape.</span></li>
+<li><b>Écrire les règles</b><span>Le rôle, les sources, les étapes, le format attendu et les interdits.</span></li>
+<li><b>Tester sur du connu</b><span>Des dossiers déjà traités, dont un incomplet et un piégé. On corrige les règles.</span></li>
+<li><b>Brancher et planifier</b><span>Les sources utiles, en lecture d'abord, puis le jour et l'heure.</span></li>
+<li><b>Faire le point</b><span>Après un mois : temps gagné, erreurs vues, droits à ouvrir ou à retirer.</span></li>
+</ol>
+<div class='note'>Le détail des menus, dans Claude et dans ChatGPT : <a href='../creer-un-agent/index.html'>diaporama Créer un agent</a>.</div>
+</div></section>
+
+<!-- 17 -->
+<section class='slide'><div class='pad'>
+<div class='kicker'>À vous · par deux ou trois du même service</div>
+<h2>La fiche de votre premier agent.</h2>
+<table class='tab fiche'><thead><tr><th style='width:21%'>À remplir</th><th style='width:36%'>Exemple : les impayés</th><th>Votre tâche</th></tr></thead><tbody>
+<tr><td><b>Il démarre quand ?</b></td><td>Chaque lundi à 8 h</td><td><textarea rows='1' aria-label='Il démarre quand ?'></textarea></td></tr>
+<tr><td><b>Il lit quoi ?</b></td><td>Le tableau de suivi et les modèles de rappel</td><td><textarea rows='1' aria-label='Il lit quoi ?'></textarea></td></tr>
+<tr><td><b>Il prépare quoi ?</b></td><td>Un brouillon par facture échue, la liste des cas à voir</td><td><textarea rows='1' aria-label='Il prépare quoi ?'></textarea></td></tr>
+<tr><td><b>Il s'arrête quand ?</b></td><td>Contestation, difficulté, information manquante</td><td><textarea rows='1' aria-label="Il s'arrête quand ?"></textarea></td></tr>
+<tr><td><b>Il ne fait jamais quoi ?</b></td><td>Envoyer, accorder un délai, modifier un montant</td><td><textarea rows='1' aria-label='Il ne fait jamais quoi ?'></textarea></td></tr>
+<tr><td><b>Qui valide ?</b></td><td>La secrétaire de gestion, puis l'agente comptable</td><td><textarea rows='1' aria-label='Qui valide ?'></textarea></td></tr>
+</tbody></table>
+<p class='muted src'>Vos réponses restent sur votre appareil : rien n'est envoyé. N'écrivez aucun nom de famille ni d'élève.</p>
+</div></section>
+
+<!-- 18 -->
+<section class='slide dark'><div class='pad' style='justify-content:center'>
+<div class='kicker'>À retenir</div>
+<h2 style='color:#fff'>L'agent prépare. Vous décidez.</h2>
+<p style='color:#dfe8f1;max-width:85%'>Commencez par une seule tâche, avec des brouillons, et mesurez le temps avant et après.</p>
+<ul style='color:#dfe8f1'>
+<li><b>Atelier 04</b> · écrire les règles et tester les refus</li>
+<li><b>Atelier 01</b> · connecter ses sources, suivre les contrats</li>
+<li><b>Atelier 05</b> · faire travailler l'agent chaque lundi</li>
+<li><b>Atelier 08</b> · coordonner trois agents sur un dossier</li>
+</ul>
+<div class='links'><a href='../creer-un-agent/index.html'>Suite · Créer un agent</a><a class='g' href='../../ateliers/04-assistant-metier/index.html'>Atelier 04</a><a class='g' href='../../index.html#nouveautes'>Retour aux nouveautés</a></div>
+</div><div class='foot'><span>Formation créée par Fehmi Klabi et Cédric Deanaz · Contenu élaboré avec l'outil d'IA Claude</span><span>Fin</span></div></section>
+
+</div></main>
+
+<div class='bottom'><div class='dots' id='dots'></div><div class='bar'><span id='bar'></span></div><span class='hint'>← → pour naviguer · F plein écran</span></div>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')),n=slides.length,i=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+function go(k){
+ i=Math.max(0,Math.min(n-1,k));
+ slides.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i);s.setAttribute('aria-hidden',j===i?'false':'true')});
+ [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+ document.getElementById('counter').textContent=(i+1)+' / '+n;
+ document.getElementById('bar').style.width=((i+1)/n*100)+'%';
+ document.getElementById('prevBtn').disabled=i===0;document.getElementById('nextBtn').disabled=i===n-1;
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+document.getElementById('prevBtn').onclick=function(){go(i-1)};
+document.getElementById('nextBtn').onclick=function(){go(i+1)};
+function fs(){if(document.fullscreenElement){document.exitFullscreen()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()}}
+var fb=document.getElementById('fsBtn');fb.onclick=fs;
+if(!document.documentElement.requestFullscreen)fb.style.display='none';
+document.addEventListener('fullscreenchange',function(){var on=!!document.fullscreenElement;document.body.classList.toggle('fs',on);fb.textContent=on?'✕ Quitter':'⛶ Plein écran'});
+document.addEventListener('keydown',function(e){
+ if(e.target.closest&&e.target.closest('textarea'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+ else if(e.key==='f'||e.key==='F')fs();
+});
+document.getElementById('deck').addEventListener('click',function(e){if(e.target.closest('a,button,textarea'))return;var r=this.getBoundingClientRect();go(e.clientX-r.left<r.width/3?i-1:i+1)});
+var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?i+1:i-1);x0=null});
+// Fiche : les réponses restent dans ce navigateur
+[].forEach.call(document.querySelectorAll('.fiche textarea'),function(t,k){var c='pourquoi-agent-fiche-'+k;try{t.value=localStorage.getItem(c)||''}catch(e){}t.addEventListener('input',function(){try{localStorage.setItem(c,t.value)}catch(e){}})});
+function fromHash(){var h=parseInt(location.hash.slice(1),10);if(h>0&&h-1!==i)go(h-1)}
+window.addEventListener('hashchange',fromHash);var h0=parseInt(location.hash.slice(1),10);go(h0>0?h0-1:0);
+})();
+</script>
+</body>
+</html>
